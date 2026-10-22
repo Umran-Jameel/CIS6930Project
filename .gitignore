@@ -1,0 +1,14 @@
+# Keep generated images, model weights, and machine-specific environments out of Git.
+outputs/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
+*.pt
+*.pth
+*.ckpt
+.env
+
