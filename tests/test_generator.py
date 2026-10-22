@@ -9,6 +9,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
+from PIL import Image
+
 from common import ROOT, load_config, sha256_file
 from generate import generate_dataset
 
@@ -29,6 +31,9 @@ class GeneratorControlsTest(unittest.TestCase):
                 self.assertEqual(len(row["circles"]), row["count"])
                 self.assertEqual(row["image_sha256"], sha256_file(first / row["image_path"]))
                 self.assertEqual(row["image_sha256"], sha256_file(second / row["image_path"]))
+                with Image.open(first / row["image_path"]) as image:
+                    self.assertEqual(image.size, (224, 224))
+                    self.assertEqual(image.mode, "RGB")
                 for index, circle in enumerate(row["circles"]):
                     x, y, radius = circle["x"], circle["y"], circle["radius"]
                     self.assertGreaterEqual(min(x - radius, y - radius), 0)
