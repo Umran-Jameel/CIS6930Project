@@ -1,4 +1,4 @@
-# Target Python 3.11. Direct dependencies are pinned; each run also saves pip freeze.
+# Target Python 3.11. Each run also records installed versions and VCS metadata.
 torch==2.6.0
 torchvision==0.21.0
 numpy==2.2.4
