@@ -1,6 +1,11 @@
 # Understanding the CLIP counting experiment
 
-**Status: initial implementation; no experiment has been run and no measured results exist yet.** The commands in this repository are instructions for a later run. Runtime estimates and fallback targets remain unverified.
+**Execution status:** installation, automated checks, the smoke run, and the full
+two-model experiment passed. See [the validation record](VALIDATION.md)
+for completed runs and measured timings, and [the dataset audit](DATA_AUDIT.md)
+for the actual image checks, and [the results snapshot](../results/2026-10-22/README.md)
+for measured findings. This document describes the prespecified design;
+its proposal estimates and fallback targets are distinct from measured runtimes.
 
 This plan follows `jameel_proposal.pdf`. The course requirements come from `CIS6930_Project_Guidelines (1).pdf` and its companion slides. Those documents describe the proposed experiment and grading requirements; they do not establish that a run has happened or that proposal approval has been received.
 
@@ -94,11 +99,11 @@ The area equality is geometric. Drawing circles onto a pixel grid and applying a
 
 The full image count is `5 counts * 4 conditions * 100 samples * 3 seeds = 6,000`. Each of the two models evaluates the same 6,000 images, giving **12,000 image-model predictions**, not 12,000 distinct images. There are 1,500 matched A-D groups in the full dataset.
 
-The smoke configuration checks the complete path on a tiny dataset. Its accuracy is not evidence for the research question, and its single seed cannot estimate seed variability. The proposal targets a smoke run under 10 minutes and a fallback run under two hours on one GPU; neither target has been measured. Initial weight downloads can add substantial setup time.
+The smoke configuration checks the complete path on a tiny dataset. Its accuracy is not evidence for the research question, and its single seed cannot estimate seed variability. The smoke pipeline completed in 32.08 seconds on an Apple M2 GPU, including its first model download. The proposal's separate reduced-fallback target of under two hours has not been timed. Initial weight downloads can add substantial setup time.
 
 The separate backbone-fallback configuration is available for the proposal's dated ViT-L/14 reliability decision. It is an explicit alternative study configuration, not an automatic retry after a failure.
 
-When running is authorized, the planned entry points are:
+The entry points are:
 
 ```bash
 python run.py --config configs/smoke.json

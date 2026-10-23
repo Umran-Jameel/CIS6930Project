@@ -25,15 +25,20 @@ The primary paper's counting-aware training method is not reproduced here.
 
 ChatGPT helped scope the question, design the experiment, and draft the proposal.
 OpenAI Codex, including its delegated coding agents, wrote the initial generator,
-inference harness, analysis code, configurations, and documentation, and performed
-a static code review. This assistance includes the evaluation code itself.
+inference harness, analysis code, configurations, and documentation. With the
+author's authorization, Codex also installed dependencies, ran automated checks
+and model evaluation locally, fixed installation/provenance issues, and audited
+generated data and saved predictions. This assistance includes the evaluation
+code and its validation.
 
-**Initial implementation status:** the project has not been executed, dependencies
-have not been installed, and no experiments or tests have been run. There are no
-measured results or verified runtime claims. The author still needs to read and
-understand every function, run and verify the pipeline, inspect generated labels
-and controls, and interpret the actual results. Update this declaration when those
-steps happen; do not describe AI-written evaluation code as unaided work.
+**Execution and verification:** see [the validation record](docs/VALIDATION.md)
+for measured runs and [the data audit](docs/DATA_AUDIT.md) for image checks.
+Recorded model scores come from actual frozen CLIP inference, not generated
+example numbers. Synthetic known-answer scores exist only in temporary unit-test
+fixtures. The author still needs to read and understand every function, review
+the evidence, interpret the findings, and explain the work independently. Update
+this declaration as that review and later experiments occur; do not describe
+AI-written evaluation code as unaided work.
 
 The commits describe actual implementation stages. They do not imply development
 over multiple weeks. Future runs and revisions should be committed as they occur.

@@ -1,0 +1,63 @@
+{
+  "status": "completed",
+  "model": "ViT-L/14",
+  "captions": [
+    "one circle",
+    "two circles",
+    "three circles",
+    "four circles",
+    "five circles"
+  ],
+  "caption_counts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "score_type": "cosine_similarity",
+  "prediction_rule": "argmax; ties choose the lowest count",
+  "frozen_weights": true,
+  "config_fingerprint": "7a34e29ea96daf06e149fd41b91ce84514b9d5c5a27ccbf593d2f000da0767a2",
+  "manifest_sha256": "ed51dac36edb93f6b05803390d3ff1592c6df7fb0a57e416feb878435c49079a",
+  "requested_device": "auto",
+  "device": "mps",
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M2",
+    "gpu": "Apple M2 integrated GPU (MPS)"
+  },
+  "seed_control": {
+    "inference_seed": 17,
+    "dataset_seeds": [
+      17,
+      29,
+      43
+    ],
+    "libraries": [
+      "random",
+      "numpy",
+      "torch"
+    ],
+    "deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cross_device_identical_results_guaranteed": false
+  },
+  "checkpoint": {
+    "path": "/Users/umranrazack02/.cache/clip/ViT-L-14.pt",
+    "expected_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+    "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+  },
+  "batch_size": 64,
+  "expected_images": 6000,
+  "completed_images": 6000,
+  "started_at": "2026-10-23T02:26:26.484319+00:00",
+  "torch_version": "2.6.0",
+  "model_load_seconds": 64.67337816697545,
+  "parameter_dtype": "torch.float32",
+  "inference_seconds": 696.6516117920401,
+  "predictions_file": "predictions/vit_l_14.csv",
+  "finished_at": "2026-10-23T02:39:08.290902+00:00",
+  "elapsed_seconds": 761.786986000021
+}

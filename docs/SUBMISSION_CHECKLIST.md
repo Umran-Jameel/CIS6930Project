@@ -1,6 +1,9 @@
 # Submission checklist
 
-This checklist records the supplied Fall 2026 course requirements. It is not evidence that approval, execution, validation, submission, or a presentation-slot reservation has occurred. **The initial implementation has not been run.** Unchecked items remain to be completed or verified.
+This checklist records the supplied Fall 2026 course requirements. Approval,
+submission, and a presentation-slot reservation are not established here.
+Installation, tests, and pipeline execution are recorded in [VALIDATION.md](VALIDATION.md).
+Unchecked items remain to be completed or verified.
 
 Sources: `CIS6930_Project_Guidelines (1).pdf`, especially Sections 1.4-1.5, 3, and 4; the companion `Project-guidelines-slides (1).pdf`; and `jameel_proposal.pdf` for this experiment's particular plan. If Canvas or the instructor announces a change, update this checklist from that announcement.
 
@@ -41,14 +44,14 @@ The existing `jameel_proposal.pdf` is two content pages plus references and decl
 ## Code before final submission
 
 - [ ] A clean clone installs using the README and pinned dependency file.
-- [ ] The exact upstream CLIP commit is pinned and accurately named in `CONTRIBUTIONS.md`.
-- [ ] One documented command reproduces the headline result, including any required analysis.
-- [ ] The smoke command runs end to end, produces predictions and analysis artifacts, and is **measured** to finish under 10 minutes on the stated CPU or single GPU. Note first-run setup/download time separately.
+- [x] The exact upstream CLIP commit is pinned and accurately named in `CONTRIBUTIONS.md`.
+- [x] One documented command reproduces the headline result, including any required analysis.
+- [x] The smoke command runs end to end, produces predictions and analysis artifacts, and is **measured** to finish under 10 minutes on the stated CPU or single GPU. Note first-run setup/download time separately.
 - [ ] The fallback configuration runs end to end on one GPU in under two hours, or the unfulfilled timing target is reported honestly.
-- [ ] The full configuration evaluates 6,000 generated images with both proposed backbones; any omission or model substitution is explained.
-- [ ] Configurable seeds are set and saved. Each reported run records its resolved configuration, seed, Git commit, actual hardware/GPU, package versions, and result.
-- [ ] Counts, A-D pairing, non-overlap, image bounds, colors, geometric area preservation, and generated metadata have been checked.
-- [ ] Evaluation matches the documented cosine-score rule, caption labels, official preprocessing, and confusion-matrix orientation.
+- [x] The full configuration evaluates 6,000 generated images with both proposed backbones; any omission or model substitution is explained.
+- [x] Configurable seeds are set and saved. Each reported run records its resolved configuration, seed, Git commit, actual hardware/GPU, package versions, and result.
+- [x] Counts, A-D pairing, non-overlap, image bounds, colors, geometric area preservation, and generated metadata have been checked.
+- [x] Evaluation matches the documented cosine-score rule, caption labels, official preprocessing, and confusion-matrix orientation.
 - [ ] There is no tuning on the final reported dataset. Any revised probe uses fresh evaluation seeds and retains the original run record.
 - [ ] `CONTRIBUTIONS.md` distinguishes upstream work, student work, and AI assistance accurately. Do not claim AI-assisted implementation was written unaided.
 - [ ] The repository has genuine, meaningful commits. Continue recording work as it occurs; do not fabricate a history across weeks.

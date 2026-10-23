@@ -1,0 +1,9 @@
+model,comparison,n_seeds,mean_delta,std_delta,negative_in_every_seed
+ViT-B/32,layout_B_minus_A,3,-0.18533333333333332,0.014468356276140484,True
+ViT-B/32,size_C_minus_A,3,-0.062,0.015620499351813323,True
+ViT-B/32,combined_D_minus_A,3,-0.176,0.022715633383201116,True
+ViT-B/32,interaction_D_minus_B_minus_C_plus_A,3,0.07133333333333335,0.0219393102292058,False
+ViT-L/14,layout_B_minus_A,3,-0.06600000000000002,0.036660605559646724,True
+ViT-L/14,size_C_minus_A,3,-0.010000000000000009,0.0020000000000000018,True
+ViT-L/14,combined_D_minus_A,3,-0.08066666666666668,0.020033305601755643,True
+ViT-L/14,interaction_D_minus_B_minus_C_plus_A,3,-0.004666666666666652,0.01677299416721215,False

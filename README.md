@@ -4,10 +4,13 @@ Initial implementation for **Umran Jameel's CIS6930 project, Fall 2026**.
 The code creates a controlled circle-counting dataset, evaluates frozen OpenAI
 CLIP models, and produces tables and figures for two ablations: layout and size.
 
-**Status: written and statically reviewed only. No project code or tests have
-been executed, no dependencies installed, and no model weights downloaded.**
-There are no experimental results yet. Installation compatibility and runtime
-targets still need to be checked. The commands below are for the next stage.
+**Validated locally on October 22, 2026:** installation, all 8 tests, the
+20-image smoke pipeline, and the full experiment passed on an Apple M2. The full run
+evaluated 6,000 images with both models in **13 minutes 48 seconds**. The smoke
+run took 32.08 seconds, including its first checkpoint download.
+See [the measured results](results/2026-10-22/README.md) and
+[the validation record](docs/VALIDATION.md) for hardware, timings, and code revisions,
+and [the data audit](docs/DATA_AUDIT.md) for checks on the actual 6,000-image dataset.
 
 ## What the experiment does
 
@@ -40,7 +43,7 @@ Uniform random prediction provides an analytic 20% reference.
 Read [the experiment walkthrough](docs/EXPERIMENT.md) for explanations of the
 concepts, controls, seed uncertainty, hypothesis, and limitations.
 
-## Installation, when ready to run
+## Installation
 
 Use **Python 3.11**, Git, and an internet connection for package installation and
 the initial checkpoint downloads. On macOS/Linux, start in this repository:
@@ -66,7 +69,7 @@ copy or clone the repository, then install the requirements. Colab's preinstalle
 packages are not assumed to match this environment. A local CPU can run the tiny
 configuration, subject to the timing check below. Full-run CPU timing is unknown.
 
-## Commands, for later execution
+## Run the experiment
 
 The **smoke command** runs the complete pipeline on 20 images with ViT-B/32:
 
@@ -74,10 +77,10 @@ The **smoke command** runs the complete pipeline on 20 images with ViT-B/32:
 python run.py --config configs/smoke.json
 ```
 
-The target is under 10 minutes on a CPU or single GPU; **this has not been
-measured**. The first run downloads the pretrained checkpoint into `~/.cache/clip`.
-Download time depends on the connection and must be measured separately from
-cached execution when reporting runtime.
+The measured smoke run took **32.08 seconds on the Apple M2 GPU**, meeting the
+10-minute target and including its first checkpoint download. CPU timing has not
+been measured. The first run downloads weights into `~/.cache/clip`; download
+time depends on the connection and is included in the model-loading time.
 
 The **headline reproduction command** generates the full dataset, evaluates both
 models sequentially, and produces all analysis:
@@ -109,14 +112,14 @@ preserved. Completed model CSVs survive interruptions; partial model results end
 in `.partial.csv` and are rejected by analysis. Automatic resume is not implemented;
 use a fresh output directory after a failed run. Cached weights are reused.
 
-The geometry and metric checks can later be run without loading CLIP:
+The geometry and metric checks run without loading CLIP:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
 Those tests use temporary fixtures to check pairing, geometry, reproducibility,
-seed SD, paired differences, and saved-prediction validation. **They have not been run.**
+seed SD, paired differences, and saved-prediction validation. **All 8 tests passed.**
 
 ## Files to read
 
@@ -128,7 +131,7 @@ seed SD, paired differences, and saved-prediction validation. **They have not be
 | `analyze.py` | Validates saved predictions; computes metrics, plots, and example galleries |
 | `common.py` | Configuration validation, JSON writing, checksums, shared names |
 | `configs/` | Full, smoke, compute fallback, and backbone fallback settings |
-| `tests/` | Scientific control and metric checks to run later |
+| `tests/` | Scientific control and metric checks |
 
 Comments explain why each scientific step is needed, including normalization,
 caption selection, matched controls, and dataset seeds. Start with `run.py`, then
@@ -185,8 +188,10 @@ Generated data and checkpoints are excluded from Git. The documented command
 regenerates the dataset. Before final submission, publish a versioned archive of
 the final dataset/run artifacts as an accessible release or download link and
 record it here, especially for any files above 100 MB. Preserve the run records
-that produced each report number. No archive or remote repository exists yet.
+that produced each report number. A [compact results snapshot](results/2026-10-22/README.md)
+is versioned in this repository, including compressed per-image scores and labels.
+The full generated PNG dataset remains locally under `outputs/full/`.
 
 The [submission checklist](docs/SUBMISSION_CHECKLIST.md) tracks the remaining
-course deliverables. The final report, slides, measured results, runtime checks,
-and explanation of the work still need to be completed after validation.
+course deliverables. The final report, slides, publication of submission artifacts,
+and preparation to explain the work remain separate course deliverables.
