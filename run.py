@@ -65,7 +65,7 @@ def main() -> None:
     snapshot = output / "source"
     snapshot.mkdir()
     source_hashes = {}
-    for path in sorted(ROOT.glob("*.py")) + [ROOT / "requirements.txt"]:
+    for path in sorted(ROOT.glob("*.py")) + sorted(ROOT.glob("requirements*.txt")):
         (snapshot / path.name).write_bytes(path.read_bytes())
         source_hashes[path.name] = sha256_file(path)
     record = {

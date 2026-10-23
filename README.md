@@ -48,7 +48,8 @@ the initial checkpoint downloads. On macOS/Linux, start in this repository:
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-build.txt
+python -m pip install --no-build-isolation -r requirements.txt
 ```
 
 Direct dependencies are pinned in `requirements.txt`, including the exact
@@ -56,6 +57,9 @@ Direct dependencies are pinned in `requirements.txt`, including the exact
 The PyTorch/torchvision pair follows the
 [official version pairing](https://pytorch.org/get-started/previous-versions/#v260).
 The source code uses the official CLIP loader, tokenizer, and preprocessing.
+The separate build-tool step is required because this CLIP revision imports
+`pkg_resources` in its setup script. Disabling build isolation lets that script
+use the pinned setuptools version instead of an incompatible newer build tool.
 
 For Colab, use a Python 3.11 environment matching these pins and a GPU runtime;
 copy or clone the repository, then install the requirements. Colab's preinstalled
