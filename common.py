@@ -3,12 +3,27 @@
 import hashlib
 import json
 from pathlib import Path
+import platform
+import subprocess
 
 
 ROOT = Path(__file__).resolve().parent
 CONDITIONS = {"A": "Grid, constant", "B": "Random, constant",
               "C": "Grid, variable", "D": "Random, variable"}
 CLIP_COMMIT = "a1d071733d7111c9c014f024669f959182114e33"
+
+
+def processor_name() -> str:
+    """Record the chip name; macOS otherwise reports only 'arm' or 'arm64'."""
+    if platform.system() == "Darwin":
+        try:
+            return subprocess.check_output(
+                ["sysctl", "-n", "machdep.cpu.brand_string"], text=True,
+                stderr=subprocess.DEVNULL, timeout=5,
+            ).strip()
+        except (OSError, subprocess.SubprocessError):
+            pass
+    return platform.processor() or platform.machine()
 
 
 def write_json(path: Path, data: dict) -> None:

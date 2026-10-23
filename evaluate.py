@@ -17,7 +17,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from common import config_fingerprint, sha256_file, write_json
+from common import config_fingerprint, processor_name, sha256_file, write_json
 
 
 CAPTIONS = ["one circle", "two circles", "three circles", "four circles", "five circles"]
@@ -245,10 +245,12 @@ def _evaluate_one_model(
         device = _choose_device(torch, settings["device"])
         metadata["device"] = device
         metadata["torch_version"] = torch.__version__
-        metadata["hardware"]["processor"] = platform.processor()
+        metadata["hardware"]["processor"] = processor_name()
         if device == "cuda":
             metadata["hardware"]["gpu"] = torch.cuda.get_device_name(0)
             metadata["hardware"]["cuda_version"] = torch.version.cuda
+        elif device == "mps":
+            metadata["hardware"]["gpu"] = f"{processor_name()} integrated GPU (MPS)"
         _set_inference_seed(torch, np, inference_seed)
         loading_started = time.perf_counter()
         model, preprocess = clip.load(

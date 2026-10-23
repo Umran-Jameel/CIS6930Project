@@ -16,6 +16,7 @@ import time
 
 from common import CLIP_COMMIT, ROOT, config_fingerprint, load_config, sha256_file
 from common import validate_config, write_json
+from common import processor_name
 
 
 def utc_now() -> str:
@@ -76,7 +77,7 @@ def main() -> None:
         "git_status": git_output("status", "--porcelain"),
         "clip_base_commit": CLIP_COMMIT, "source_sha256": source_hashes,
         "python": sys.version, "platform": platform.platform(),
-        "processor": platform.processor(),
+        "processor": processor_name(),
     }
     (output / "source/git.diff").write_text(git_output("diff", "HEAD") + "\n")
     started = time.perf_counter()
