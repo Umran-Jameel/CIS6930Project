@@ -1,6 +1,6 @@
 """Checks for scientific controls, without loading or downloading CLIP.
 
-These tests are provided for the next validation stage; they have not been run.
+These checks do not load CLIP or download model weights.
 """
 
 import json

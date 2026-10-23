@@ -140,7 +140,10 @@ def make_figures(rows: list[dict], tables: dict, destination: Path, counts: list
         axis.set(xticks=range(4), xticklabels=[f"{c}\n{CONDITIONS[c]}" for c in CONDITIONS],
                  ylabel="Counting accuracy (%)", ylim=(0, 105), title=model)
         axis.legend(fontsize=8)
-    figure.suptitle("Mean accuracy; error bars = sample SD across dataset seeds")
+    if len({row["seed"] for row in rows}) > 1:
+        figure.suptitle("Mean accuracy; error bars = sample SD across dataset seeds")
+    else:
+        figure.suptitle("Counting accuracy (one dataset seed; SD unavailable)")
     figure.tight_layout()
     figure.savefig(destination / "accuracy.png", dpi=180)
     figure.savefig(destination / "accuracy.pdf")
@@ -168,8 +171,10 @@ def make_figures(rows: list[dict], tables: dict, destination: Path, counts: list
                      xlabel="Predicted count", ylabel="True count", title=f"{condition}: {CONDITIONS[condition]}")
         figure.suptitle(f"{model}: confusion matrices (% within true count; seeds pooled)")
         figure.tight_layout()
-        figure.savefig(destination / f"confusion_{slug}.png", dpi=180)
-        figure.savefig(destination / f"confusion_{slug}.pdf")
+        # Square heatmaps can push their labels below a short, wide figure.
+        # Include all labels when determining the exported image's bounds.
+        figure.savefig(destination / f"confusion_{slug}.png", dpi=180, bbox_inches="tight", pad_inches=0.15)
+        figure.savefig(destination / f"confusion_{slug}.pdf", bbox_inches="tight", pad_inches=0.15)
         plt.close(figure)
 
         figure, axis = plt.subplots(figsize=(6, 4))
@@ -279,7 +284,11 @@ def analyze_results(output_dir: Path) -> None:
               "examples.csv and the galleries select examples deterministically by ID within each",
               "model/condition/count/correctness group. They illustrate errors rather than estimate their frequency.", ""]
     (destination / "results.md").write_text("\n".join(lines))
-    write_json(destination / "status.json", {"status": "completed", "prediction_rows": len(rows)})
+    write_json(destination / "status.json", {
+        "status": "completed", "prediction_rows": len(rows),
+        "analysis_source_sha256": sha256_file(Path(__file__)),
+        "config_fingerprint": config_fingerprint(config),
+    })
 
 
 if __name__ == "__main__":
