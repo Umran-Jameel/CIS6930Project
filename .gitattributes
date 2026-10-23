@@ -1,0 +1,5 @@
+# Preserve the exact evidence bytes identified by the snapshot's SHA256SUMS.
+results/** -text
+
+# Python's standard CSV writer uses CRLF; the final CR is part of the format.
+*.csv -text whitespace=cr-at-eol
