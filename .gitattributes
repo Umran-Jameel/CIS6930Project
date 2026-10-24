@@ -3,3 +3,7 @@ results/** -text
 
 # Python's standard CSV writer uses CRLF; the final CR is part of the format.
 *.csv -text whitespace=cr-at-eol
+
+# Preserve the upstream CVPR template verbatim, including its trailing spaces.
+report/CVPR_TEMPLATE_README.md whitespace=-blank-at-eol
+report/ieeenat_fullname.bst whitespace=-blank-at-eol
