@@ -16,6 +16,8 @@ tokenizer, image transforms, and pretrained weights remain unchanged.
 | Evaluation harness | New project code, AI-assisted | Five fixed caption candidates, cosine scores and per-image predictions |
 | Analysis | New project code, AI-assisted | Per-seed metrics, paired condition deltas, sample SD, figures and examples |
 | Reproduction and documentation | New project code and text, AI-assisted | Configurations, run provenance, smoke/fallback commands, explanations |
+| Final report and literature review | New project text and analysis, AI-assisted | Primary-source research, scientific interpretation, count-specific failure analysis, post hoc counts-2–5 slice, tables and figures |
+| Report typesetting template | Official CVPR author kit, revision recorded in `report/README.md` | Upstream style files used for the course report; report text and figures are project-specific |
 
 The scientific contribution is the controlled synthetic probe and its evaluation
 protocol. Comparing checkpoint sizes alone is not claimed as an original method.
@@ -31,12 +33,19 @@ and model evaluation locally, fixed installation/provenance issues, and audited
 generated data and saved predictions. This assistance includes the evaluation
 code and its validation.
 
+For the report, Codex and delegated agents researched primary papers, drafted
+and reviewed the literature synthesis and scientific interpretation, computed
+the explicitly post hoc counts-2–5 slice from saved predictions, created figures
+and tables, and typeset and visually checked the PDF. No new model inference
+was performed during report preparation. See [report sources and build notes](report/README.md)
+and [literature reading notes](report/LITERATURE_NOTES.md).
+
 **Execution and verification:** see [the validation record](docs/VALIDATION.md)
 for measured runs and [the data audit](docs/DATA_AUDIT.md) for image checks.
 Recorded model scores come from actual frozen CLIP inference, not generated
 example numbers. Synthetic known-answer scores exist only in temporary unit-test
 fixtures. The author still needs to read and understand every function, review
-the evidence, interpret the findings, and explain the work independently. Update
+the evidence and AI-assisted interpretation, and explain the work independently. Update
 this declaration as that review and later experiments occur; do not describe
 AI-written evaluation code as unaided work.
 

@@ -1,6 +1,6 @@
 # Does spatial arrangement affect CLIP's ability to count?
 
-Initial implementation for **Umran Jameel's CIS6930 project, Fall 2026**.
+**Umran Jameel's CIS6930 project, Fall 2026**.
 The code creates a controlled circle-counting dataset, evaluates frozen OpenAI
 CLIP models, and produces tables and figures for two ablations: layout and size.
 
@@ -11,6 +11,15 @@ run took 32.08 seconds, including its first checkpoint download.
 See [the measured results](results/2026-10-22/README.md) and
 [the validation record](docs/VALIDATION.md) for hardware, timings, and code revisions,
 and [the data audit](docs/DATA_AUDIT.md) for checks on the actual 6,000-image dataset.
+
+**Report prepared October 24, 2026:** [read the report PDF](output/pdf/jameel_report.pdf)
+or edit its [LaTeX source](report/jameel_report.tex). It contains six pages of
+main text plus references, the literature review, results, ablations, and
+failure analysis. [Report build instructions](report/README.md) and
+[source-reading notes](report/LITERATURE_NOTES.md) accompany it.
+The report highlights a post hoc finding: ViT-L/14's layout effect changes from
+negative to positive when true count one is excluded. The original main result
+and all saved predictions remain unchanged.
 
 ## What the experiment does
 

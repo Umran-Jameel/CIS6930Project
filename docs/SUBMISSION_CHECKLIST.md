@@ -5,6 +5,11 @@ submission, and a presentation-slot reservation are not established here.
 Installation, tests, and pipeline execution are recorded in [VALIDATION.md](VALIDATION.md).
 Unchecked items remain to be completed or verified.
 
+The report writing package was completed on October 24, 2026; see
+[the PDF](../output/pdf/jameel_report.pdf), [source/build notes](../report/README.md),
+and [report validation](../report/VALIDATION.md). Checked report items reflect
+AI-assisted drafting and verification, not completed independent student review.
+
 Sources: `CIS6930_Project_Guidelines (1).pdf`, especially Sections 1.4-1.5, 3, and 4; the companion `Project-guidelines-slides (1).pdf`; and `jameel_proposal.pdf` for this experiment's particular plan. If Canvas or the instructor announces a change, update this checklist from that announcement.
 
 ## Deliverables and dates
@@ -65,29 +70,31 @@ The existing `jameel_proposal.pdf` is two content pages plus references and decl
 
 The graduate bar requires multiple baselines where they exist, at least **two ablations**, at least **three seeds with variance**, and a reason for comparisons omitted.
 
-- [ ] Report condition A for each backbone and the analytic uniform-random reference of 20%.
-- [ ] Report layout B-A and size C-A separately for each model and seed, plus means and sample standard deviations across seeds.
-- [ ] Report condition D, overall and per-count accuracy, and 5 by 5 confusion matrices.
-- [ ] Explain that the seeds vary generated data, not model training, and that size cannot vary for count 1 while preserving area.
-- [ ] State which results support or contradict the hypothesis without describing an untested significance claim.
-- [ ] Include traceable representative failure examples and a technically credible explanation of limits.
-- [ ] Explain comparisons not run, including any proposed second backbone or fallback that was dropped.
+- [x] Report condition A for each backbone and the analytic uniform-random reference of 20%.
+- [x] Report layout B-A and size C-A separately for each model and seed, plus means and sample standard deviations across seeds.
+- [x] Report condition D, overall and per-count accuracy, and 5 by 5 confusion matrices.
+- [x] Explain that the seeds vary generated data, not model training, and that size cannot vary for count 1 while preserving area.
+- [x] State which results support or contradict the hypothesis without describing an untested significance claim.
+- [x] Include traceable representative failure examples and a technically credible explanation of limits.
+- [x] Explain comparisons not run, including any proposed second backbone or fallback that was dropped.
 - [ ] Keep final numbers consistent across the saved outputs, report, and slides. Every claimed result must come from submitted code that was actually run.
+
 
 ## Final report
 
-- [ ] Name the PDF `jameel_report.pdf`, using the student's actual submission surname if different.
-- [ ] Use 4-6 pages excluding references, in two-column CVPR or NeurIPS style. Additional appendices are useful only if the main text points to them; the guidelines do not promise independent grading of appendices.
-- [ ] Include Abstract; Introduction and research question; Related work; Method; Experimental setup; Results; Ablations; Limitations and failure analysis; Conclusion; References; Contribution table; AI tool declaration.
-- [ ] State the question precisely in the first half page.
-- [ ] Explain the method and notation well enough for another student to reimplement it.
-- [ ] Specify all dataset settings, seeds, captions, model checkpoints, preprocessing, batch size, hardware, and code version needed to reproduce results.
-- [ ] Position the work against **12-20 references**, including competing approaches, as required for graduate students. The five entries in the proposal are a starting list, not enough for this final-report requirement.
-- [ ] Read and verify every cited source; do not invent references or describe an unread paper as established evidence.
-- [ ] Define axes, units, metrics, and uncertainty; provide readable standalone captions and reference every figure in the text.
-- [ ] Cite borrowed ideas, code, and images. Include an accurate contribution table and AI tool declaration.
-- [ ] Explain synthetic-domain, caption, area/rasterization, seed-count, and count-1 limitations as applicable to the observed results.
-- [ ] Report negative findings and failures honestly. Avoid claiming general counting ability from this synthetic probe.
+- [x] Name the PDF `jameel_report.pdf`, using the student's actual submission surname if different.
+- [x] Use 4-6 pages excluding references, in two-column CVPR or NeurIPS style. Additional appendices are useful only if the main text points to them; the guidelines do not promise independent grading of appendices.
+- [x] Include Abstract; Introduction and research question; Related work; Method; Experimental setup; Results; Ablations; Limitations and failure analysis; Conclusion; References; Contribution table; AI tool declaration.
+- [x] State the question precisely in the first half page.
+- [x] Explain the method and notation well enough for another student to reimplement it.
+- [x] Specify all dataset settings, seeds, captions, model checkpoints, preprocessing, batch size, hardware, and code version needed to reproduce results.
+- [x] Position the work against **12-20 references**, including competing approaches, as required for graduate students. The report contains 14 research papers plus the official CLIP implementation.
+- [x] Verify cited sources against primary publications or author manuscripts; AI-assisted reading notes are in report/LITERATURE_NOTES.md.
+- [ ] Personally read and understand the cited papers and review the report before submitting; the assistant's source checks do not establish the student's independent reading.
+- [x] Define axes, units, metrics, and uncertainty; provide readable standalone captions and reference every figure in the text.
+- [x] Cite borrowed ideas, code, and images. Include an accurate contribution table and AI tool declaration.
+- [x] Explain synthetic-domain, caption, area/rasterization, seed-count, and count-1 limitations as applicable to the observed results.
+- [x] Report negative findings and failures honestly. Avoid claiming general counting ability from this synthetic probe.
 
 ## Slides and live understanding
 

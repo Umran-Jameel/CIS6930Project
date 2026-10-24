@@ -1,0 +1,513 @@
+% Multi-file CVPR-style course report. See report/README.md for build instructions.
+% Tables and figures are generated from saved evidence by prepare_report.py.
+\documentclass[10pt,twocolumn,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[pagenumbers]{cvpr}
+\usepackage{microtype}
+\usepackage{tabularx}
+\usepackage{balance}
+\usepackage[breaklinks,colorlinks,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={CLIP Counting Probe: Sensitivity to Spatial Arrangement and Object Size},
+pdfauthor={Umran Jameel}}
+\newcommand{\B}{ViT-B/32}
+\newcommand{\Lmodel}{ViT-L/14}
+\newcommand{\sd}{\ensuremath{\pm}}
+% Report real overflow during QA instead of the template's permissive tolerance.
+\hfuzz=0pt
+\vfuzz=0pt
+\title{CLIP Counting Probe: Sensitivity to Spatial Arrangement and Object Size}
+\author{Umran Jameel\\
+University of South Florida\\
+CIS6930: Generative AI, Fall 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Does frozen CLIP's five-way counting accuracy decrease when circle positions
+are randomized or radii vary, relative to a fixed grid of equal-radius circles?
+Two pretrained checkpoints are evaluated on 6,000 synthetic images with
+counts one to five and three dataset seeds. Four paired conditions preserve
+count, colors, and continuous foreground area. Relative to the baseline,
+random positions reduce mean accuracy by
+18.53 percentage points for \B{} and 6.60 points for \Lmodel{}; variable radii
+reduce it by 6.20 and 1.00 points. Both primary effects are negative in every
+seed. However, these averages conceal different count-specific errors. In a
+post hoc analysis restricted to true counts two through five, \Lmodel{} gains
+2.25 points under random placement: its aggregate decline is driven by
+single-circle position sensitivity. The results support the proposed aggregate
+directional hypothesis, but not a uniform loss of multi-object counting ability.
+The findings characterize frozen caption ranking, without establishing a
+counting mechanism or generalization to photographs.
+\end{abstract}
+
+\section{Introduction and research question}
+\label{sec:intro}
+CLIP aligns images and text in a shared representation space and classifies
+images by ranking candidate captions \cite{radford2021clip}. A caption can name
+the right object but the wrong number. CLIP's original evaluation already
+reported synthetic counting weakness, and Paiss et al.\ developed counting-aware
+fine-tuning \cite{radford2021clip,paiss2023count}. This study asks when that known
+weakness changes.
+
+\textbf{Research question.} Does frozen CLIP's five-way counting accuracy
+decrease when circles are randomly positioned or vary in radius, relative to
+fixed-grid, equal-radius circles?
+The proposal predicted that both manipulations would lower accuracy
+consistently across dataset seeds. Its primary tests are paired differences
+$B-A$ for layout and $C-A$ for size. An effect that is zero or positive in any
+seed would fail that prespecified consistency criterion. This criterion concerns
+direction; it is not a statistical significance test.
+
+The contribution is a paired synthetic evaluation that separates layout and
+size interventions and examines count-specific errors in two unchanged
+checkpoints. Its central qualification is that a lower mean accuracy under
+random placement can reflect single-object location sensitivity rather than
+consistently poorer multi-object discrimination. No new architecture or
+training algorithm is introduced.
+
+\section{Related work}
+\label{sec:related}
+\textbf{Image--text matching and counting.}
+CLIP learns image and text encoders with a symmetric contrastive objective
+\cite{radford2021clip}. Its image encoders here use Vision Transformers:
+image patches plus positional information \cite{dosovitskiy2021vit}.
+Geometry is a relevant diagnostic variable, but B/32 and L/14 differ in both
+capacity and patch size; their comparison cannot isolate either cause.
+
+The primary paper, \emph{Teaching CLIP to Count to Ten}
+\cite{paiss2023count}, adds number-swapped counterfactual captions during
+fine-tuning and evaluates count discrimination on CountBench. Its 540
+image--caption pairs cover counts two through ten, with nine caption candidates.
+Our five-caption circle protocol studies original frozen checkpoints, without
+reproducing that training procedure or yielding comparable CountBench scores.
+
+\textbf{Dedicated counting alternatives.}
+FamNet predicts density maps from image/exemplar features and introduces
+FSC-147 \cite{ranjan2021count}. CounTR uses transformer interactions and a
+counting decoder, including an exemplar-free mode \cite{liu2022countr}.
+Xu et al.\ use a class name to select patches for a trained counter
+\cite{xu2023zeroshot}. These spatial counting approaches differ from global
+caption ranking in supervision, inputs, and MAE/RMSE metrics.
+
+CLIP-Count adds learned prompts, patch--text alignment, and a density decoder
+with density-map supervision while keeping the original CLIP encoder parameters frozen
+\cite{jiang2023clipcount}. CountGD adapts a grounding model for text and/or
+visual-exemplar counting with trained components around frozen encoders
+\cite{amininaieni2024countgd}. Their \emph{zero-shot} settings can concern novel
+categories or absence of exemplar boxes, whereas this study learns no
+task-specific component. Published scores from these alternatives are therefore
+not interchangeable baselines for our protocol.
+
+Zhang et al.\ show how normalized attention pooling can lose multiplicity in
+VQA and add a counting component \cite{zhang2018vqacount}. Their analysis
+motivates distinguishing recognition from enumeration, but does not explain
+our CLIP errors.
+
+\textbf{Controlled diagnostics.}
+Winoground tests paired natural images and reordered captions
+\cite{thrush2022winoground}; ARO evaluates attributes, relations, and order
+\cite{yuksekgonul2023aro}. VL-CheckList organizes image--text diagnostics by
+objects, attributes, and relations, including size and location
+\cite{zhao2022checklist}. These studies motivate targeted tests beyond broad
+retrieval accuracy. SugarCrepe shows that unintended distractor properties can
+distort compositional evaluations \cite{hsieh2023sugarcrepe}, so controlled
+generation should not be equated with freedom from shortcuts.
+Following the diagnostic rationale of CLEVR \cite{johnson2017clevr}, the
+present study uses synthetic scenes to control known factors. Its narrower
+contribution is a matched geometry probe, with an explicit account of remaining
+area and spatial-template cues.
+
+\section{Method}
+\label{sec:method}
+\subsection{Paired synthetic images}
+Each image has resolution $224\times224$ and a known count
+$n\in\{1,2,3,4,5\}$. For each seed and example index, the generator produces
+four images with identical count and colors:
+A uses fixed positions and equal radii; B uses random positions and equal
+radii; C uses fixed positions and variable radii; D combines random positions
+with variable radii. Figure~\ref{fig:conditions} illustrates a matched quartet.
+A/C share centers, B/D share centers, A/B share radii, and C/D share radii.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{figures/conditions.pdf}
+\caption{Matched conditions for two circles (seed 17, example 0000). A/B use
+equal radii; C/D use variable radii. A/C share grid centers and B/D share random
+centers. Count, colors, and summed continuous circle area remain constant within
+the quartet. These are the evaluated images, reconstructed from the saved
+manifest and verified against their original PNG checksums.}
+\label{fig:conditions}
+\end{figure*}
+
+The fixed templates use a $3\times3$ grid at coordinates 25\%, 50\%, and 75\%
+of the image width/height. Count one uses the center; two use the left and right
+middle positions; three use the middle row; four use the corners; five use the
+corners and center. Equal-radius circles have $r_0=16$ pixels. For variable
+sizes, independently sample $w_i\sim U(0.65,1.35)$ and set
+\begin{equation}
+r_i=r_0 w_i\sqrt{\frac{n}{\sum_{j=1}^{n}w_j^2}},
+\qquad
+\sum_{i=1}^{n}\pi r_i^2=n\pi r_0^2.
+\label{eq:radii}
+\end{equation}
+The interval bounds the sampled weights, not the final normalized radius
+ratios. For $n=1$, this constraint forces $r_1=r_0$: A=C and B=D.
+
+Random centers are sampled with sequential rejection. Each circle uses an
+envelope radius $\max(r_0,r_i)$; larger envelopes are placed first. A candidate
+center is uniform over the rectangle that keeps its envelope in bounds and is
+accepted only if envelope boundaries are separated by at least four pixels.
+The algorithm allows 1,000 candidate attempts per circle and 100 layout
+restarts. Reusing these centers in B/D keeps both conditions valid. This is a
+constrained sampling procedure, not uniform sampling over all possible layouts.
+
+Foreground RGB channels are independently sampled as integers 20--160 and
+background channels as integers 225--255. The same color pair is reused across
+counts for each seed/index, preventing count-dependent color distributions.
+Separate deterministic random streams are obtained from SHA-256 of
+seed, index, purpose, and, for geometry, count.
+Pillow draws each scene at $4\times$ resolution and downsamples with Lanczos
+filtering. Labels come from the generator; no external images or annotations
+are used. The generated data are assigned CC0, and project code uses MIT.
+
+\subsection{Frozen CLIP decision rule}
+The official OpenAI CLIP implementation, tokenizer, transforms, and checkpoints
+are used unchanged \cite{openai2021code}. Let $f(I)$ denote the image embedding
+and $g(c_k)$ the text embedding for caption $c_k$. An embedding is a vector
+representation, not a predicted count. The five captions are exactly
+\emph{one circle}, \emph{two circles}, \emph{three circles},
+\emph{four circles}, and \emph{five circles}.
+Define
+\begin{equation}
+\begin{aligned}
+s_k(I)&=
+\frac{f(I)^\top g(c_k)}{\|f(I)\|_2\,\|g(c_k)\|_2},
+\\
+\hat n(I)&=\mathop{\arg\max}_{k\in\{1,\ldots,5\}}s_k(I).
+\end{aligned}
+\label{eq:score}
+\end{equation}
+Ties select the lowest count. Text embeddings are cached once per model.
+The official transforms resize bicubically, center-crop to 224 pixels, convert
+to RGB, and normalize channels with CLIP's supplied constants.
+Input images are already square at the target size.
+
+CLIP's pretraining used symmetric image-to-text and text-to-image cross-entropy
+over matching pairs \cite{radford2021clip}. Here, all weights are frozen:
+there is no optimizer, new loss, training split, or parameter update.
+Cosine scores are not calibrated probabilities. A positive temperature scaling
+or softmax would preserve the ranking, so neither is needed for this decision.
+
+\section{Experimental setup}
+\label{sec:setup}
+\textbf{Data and prespecified comparisons.}
+Seeds 17, 29, and 43 each contribute 100 images per count and condition:
+$3\times100\times5\times4=6{,}000$ images, or 1,500 matched quartets.
+Each model scores every image, producing 12,000 image--model predictions.
+All data are for evaluation; prompts and generator settings were not tuned
+against the final results. A preceding 20-image smoke run checked execution
+and is not included as independent scientific evidence.
+The counts-2--5 analysis below was added after inspecting the final
+per-count results and is labeled post hoc.
+
+Both \B{} and \Lmodel{} under A are model-specific baselines. A uniform
+random choice among five captions has expected accuracy 20\%; any constant
+label also achieves 20\% on the balanced main dataset. This analytic reference
+requires no training or tuning. B and C isolate the designated layout and
+radius interventions relative to A, while D measures their combination.
+All comparisons within a checkpoint share prompts and preprocessing.
+
+\textbf{Metrics and uncertainty.}
+For model $m$, seed $s$, and condition $c$, top-1 accuracy is
+\begin{equation}
+a_{m,s,c}=\frac{1}{500}\sum_{j=1}^{500}
+\mathbf{1}\{\hat n_{m,s,c,j}=n_{s,c,j}\}.
+\end{equation}
+Accuracy is also computed separately for each count, with 100 images per
+seed/condition. Confusion matrices use true counts as rows and predictions as
+columns. Reported means and sample standard deviations (SD) use the three
+seed values, with SD denominator $3-1$. Primary effects are
+$\Delta_{\rm layout}=a_B-a_A$ and
+$\Delta_{\rm size}=a_C-a_A$, calculated within each model and seed before
+summarizing. Differences are reported in percentage points (pp).
+The interaction $a_D-a_B-a_C+a_A$ is exploratory.
+These seeds vary the generated data, not training; SD is neither a confidence
+interval nor a significance claim. Paired images and shared colors create
+dependence, so 12,000 predictions must not be treated as independent samples.
+
+\textbf{Execution and provenance.}
+The completed run used an Apple M2 integrated GPU with 24 GB unified memory,
+PyTorch MPS, float32, and batch size 64. Models ran sequentially in evaluation
+and inference modes with deterministic algorithms enabled.
+Python was 3.11.12, PyTorch 2.6.0, torchvision 0.21.0, and Pillow 11.1.0;
+full dependency pins are provided in the repository.
+The official CLIP dependency is pinned to revision \texttt{a1d0717}
+(full hash in \texttt{requirements.txt} and reference~\cite{openai2021code}).
+Image generation and inference ran from clean project commit
+\texttt{db008dd}; plot margins were subsequently corrected at
+\texttt{9fdb208} without changing scores or numeric summaries.
+The complete pipeline took 827.70 seconds, including the initial L/14
+checkpoint download and excluding dependency installation. The smoke run took
+32.08 seconds on the same machine. The proposal named Colab as the planned
+environment; actual execution was local MPS. No model or dataset fallback was
+needed, and the separate fallback configuration has not been timed.
+
+The compact snapshot in \texttt{results/2026-10-22/} retains compressed
+per-image scores, geometry, configurations, checksums, and metrics.
+After installation, the headline command is
+\texttt{python run.py --config configs/full.json}.
+A fresh output directory is required for a repeat.
+Report assets and the additional descriptive slice are rebuilt by
+\texttt{python report/prepare\_report.py} from saved predictions, with no
+new inference. A clean-clone reproduction remains a separate finalization
+step and is not claimed here.
+
+\section{Results}
+\label{sec:results}
+\begin{table}[t]
+\centering\small
+\input{tables/accuracy.tex}
+\caption{Main top-1 accuracy (\%), mean \sd{} sample SD across three dataset
+seeds. Each model/condition has 1,500 images, 500 per seed. A: grid/equal radii;
+B: random/equal; C: grid/variable; D: random/variable.
+The random row is an analytic expectation, not a sampled run.}
+\label{tab:accuracy}
+\end{table}
+
+Table~\ref{tab:accuracy} shows that A is the highest-accuracy condition for both
+models, but even its mean accuracy is below 50\%. L/14 exceeds B/32 in every
+aggregate condition, while both exceed the 20\% reference on average.
+This is limited evidence of count discrimination in this setting; above-chance
+accuracy does not establish a counting algorithm or exclude shortcut use.
+
+The two checkpoints make very different errors.
+Figure~\ref{fig:percount} shows that B/32 is accurate for two and four circles
+in A but fails on three; L/14 is accurate for one and four but weak for two
+and five. Thus, L/14's aggregate advantage is not a uniform advantage at each
+count. For example, its baseline accuracy for two circles is 2.33\%, versus
+92.33\% for B/32. The results are not consistent with a simple monotonic
+decline as the number of circles increases.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/per_count.pdf}
+\caption{Accuracy by true count and condition for the two frozen checkpoints.
+Points are means and error bars are sample SD over seeds 17, 29, and 43
+(100 images per count/condition/seed). The dotted line is the 20\% uniform-random
+reference among five captions. Lines connect discrete counts for readability.
+Count-one A/C and B/D coincide by construction.}
+\label{fig:percount}
+\end{figure*}
+
+\section{Ablations}
+\label{sec:ablations}
+\begin{table}[t]
+\centering\small
+\input{tables/effects.tex}
+\caption{Paired condition effects (pp), mean \sd{} sample SD over three seeds.
+B--A and C--A are primary; D--A describes the combined condition.
+D--B--C+A is an exploratory interaction. SD is calculated on paired seed
+differences, not by combining separate condition SDs.}
+\label{tab:effects}
+\end{table}
+
+\textbf{Layout and size separately.}
+Random positions reduce aggregate accuracy by $18.53\sd1.45$ pp for B/32
+and $6.60\sd3.67$ pp for L/14. Variable radii reduce it by
+$6.20\sd1.56$ and $1.00\sd0.20$ pp, respectively
+(Table~\ref{tab:effects}).
+Both primary differences are negative in all three seeds for both models,
+satisfying the proposal's directional criterion on the full five-count task.
+The larger mean layout decrement does not establish a general ranking of
+factor importance: these are two particular interventions, with different
+strengths and count-specific effects.
+
+\textbf{Combined manipulation.}
+D remains below A for both checkpoints. However, B/32 reaches 26.00\% in D
+versus 25.07\% in B. Its interaction is positive, $7.13\sd2.19$ pp,
+so an additive-worsening account is not supported.
+L/14's interaction is $-0.47\sd1.68$ pp, close to zero relative to its
+seed spread. Neither value establishes an internal causal mechanism.
+In particular, changing size can alter which incorrect caption wins rather
+than simply make every image harder.
+
+\textbf{Post hoc analysis of counts two through five.}
+Since area preservation prevents the size manipulation from changing
+count-one images, the saved results were also summarized with true count one
+excluded. This slice retains all five original candidate captions and
+predictions; it is not a newly run four-way classifier.
+Its uniform-random expectation is still 20\%, although a constant label from
+two through five would achieve 25\% on this restricted truth distribution.
+Table~\ref{tab:secondary} reports the descriptive result without replacing
+the prespecified main analysis.
+
+\begin{table}[t]
+\centering\small
+\input{tables/secondary.tex}
+\caption{Post hoc restriction to true counts 2--5; 400 images per
+seed/condition/model. Accuracy (\%) and paired layout effect (pp), mean
+\sd{} sample SD. The original five-caption decisions are unchanged.
+L/14's layout effect reverses sign compared with the main task.}
+\label{tab:secondary}
+\end{table}
+
+For L/14, B--A becomes $+2.25\sd2.65$ pp, with positive seed effects
+of $+0.25$, $+1.25$, and $+5.25$ pp. By contrast, its one-circle accuracy
+drops from 98.67\% in A to 56.67\% in B, a 42.00 pp loss.
+Because each count has weight $1/5$, that loss contributes $-8.40$ pp
+to the main average, exceeding the net $-6.60$ pp decline; improvements
+at other counts partly offset it. B/32 still loses $22.33\sd1.46$ pp
+on the restricted layout comparison. The count-specific evidence therefore
+supports different interpretations for the two checkpoints. In particular,
+L/14's aggregate layout drop should not be described as uniformly worse
+multi-object counting.
+
+\section{Limitations and failure analysis}
+\label{sec:limits}
+\subsection{Observed errors and possible explanations}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.85\textwidth]{figures/confusion_baseline.pdf}
+\caption{Baseline A confusion matrices, pooled over the three seeds.
+Rows are true counts and columns are predicted counts. Cells show row
+percentages; every row contains 300 images. Color runs from white (0\%) to dark
+blue (100\%). B/32 maps every three-circle image to four; L/14 maps every
+five-circle image to four. All A--D confusion counts remain in the result snapshot.}
+\label{fig:confusion}
+\end{figure*}
+
+The baseline confusion matrices (Figure~\ref{fig:confusion}) reveal systematic
+mistakes rather than only occasional failures. B/32 predicts four for all
+300 three-circle baseline images and two for 285 of 300 single-circle images.
+L/14 predicts three for 285 of 300 two-circle images and four for all
+300 five-circle images. In random-layout condition B, B/32 predicts four
+on 1,097 of 1,500 images (73.13\%), despite balanced true counts.
+These output preferences are observations. The experiment does not separate
+text-embedding preferences, visual feature limitations, and recognition of
+repeated spatial patterns as explanations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.88\textwidth]{figures/failures.pdf}
+\caption{Illustrative A/B pairs, using seed 17 and example index 0000 for
+each stated count. Left: B/32 changes from the correct two to four after
+repositioning two circles. Right: L/14 changes from one to three after moving
+a single circle. The pairs preserve count, color, radius, and area.
+Examples illustrate the aggregate patterns, not their frequency; IDs and
+all five cosine scores are retained in \texttt{report/evidence.json}.}
+\label{fig:failures}
+\end{figure*}
+
+Figure~\ref{fig:failures} makes the layout failure concrete. For the two-circle
+B/32 example, the correct-caption cosine score changes from 0.296399 in A
+to 0.298961 in B, yet B is wrong because \emph{four circles} scores 0.303441.
+A higher similarity for the correct caption is therefore insufficient:
+classification depends on relative ranking.
+For L/14's one-circle B example, \emph{one circle} scores 0.236235 and
+\emph{three circles} scores 0.237710. The small gap is a similarity difference,
+not a calibrated probability or confidence interval.
+These examples were selected by a fixed seed/index within the stated counts,
+not by searching for extreme score margins.
+
+\subsection{Controls, scope, and unresolved mechanisms}
+\textbf{Area and layout shortcuts.}
+Equation~\ref{eq:radii} matches continuous area within each quartet, but total
+area still increases with count. A model could therefore exploit area without
+enumerating objects. Each count also has one fixed template, so A may reward
+spatial-pattern matching. Moving centers simultaneously changes spacing,
+symmetry, eccentricity, and spatial extent. The intervention isolates a
+specified layout procedure, not a single abstract notion of randomness.
+The envelope-based sampler also couples admissible positions to variable
+radii, even in B.
+
+\textbf{Rasterization and duplicated conditions.}
+An independent audit verified all 6,000 image hashes, dimensions, balanced
+cells, paired geometric controls, bounds, and non-overlap. A separate
+four-neighbor connected-component check recovered the correct count in all
+600 sampled rendered images. Continuous-area error was below
+$4.3\times10^{-16}$ relative to its target.
+However, antialiasing does not guarantee equal raster area: the mean A--D
+within-quartet pixel-area spread was 0.59\%, with a maximum of 2.30\%.
+Small accuracy changes cannot be assumed independent of this residual.
+Count one gives A=C and B=D; two additional B/D pairs rasterize identically
+because their sampled radii are nearly equal. They remain in the original
+protocol. These repetitions are evaluation controls, not train/test leakage.
+
+\textbf{Uncertainty and generalization.}
+Only three dataset seeds, one prompt set, counts one through five, and
+unoccluded 2D circles were evaluated. Neither photographs, other objects,
+overlap, larger counts, nor prompt robustness was tested.
+The seeds vary colors and sampled geometry while reusing the fixed templates.
+Their SD measures variation within this generator configuration, not
+uncertainty across different task designs.
+The post hoc slice is explanatory evidence, not a separately confirmed
+hypothesis. A new seed set and a prespecified replication would be needed
+before treating its reversal as a general result.
+
+\textbf{Comparisons omitted and next experiments.}
+Counting-aware fine-tuning \cite{paiss2023count}, dedicated counting systems
+\cite{jiang2023clipcount,amininaieni2024countgd}, prompt ensembles, and additional
+vision--language architectures were not evaluated. They would answer questions
+about adaptation or comparative counting capability beyond this fixed-inference
+scope. Their omission limits the contribution to a diagnostic study, not a
+state-of-the-art claim. Neither the smaller-data nor B/16 fallback was used,
+because both proposed checkpoints completed and B/32's baseline exceeded the
+proposal's 30\% trigger.
+
+The most informative next experiment would prespecify a single-circle position
+sweep for L/14 and repeat it on fresh colors/seeds. This directly tests the
+observed location sensitivity without requiring multi-object enumeration.
+Subsequent tests should balance total area across counts, vary grid templates,
+and control spatial extent. A matched-capacity patch-size comparison and
+prespecified prompt variants would help distinguish architectural and
+caption-specific explanations. These are proposed tests, not completed work.
+
+\section{Conclusion}
+The paired probe supports the predicted aggregate direction: random positions
+and variable radii each lower five-count accuracy for both frozen CLIP
+checkpoints in every dataset seed. The detailed evidence limits that statement.
+The two checkpoints have different systematic count confusions, the combined
+condition is not uniformly more harmful, and L/14's layout decrement reverses
+when count one is excluded. A report of aggregate accuracy alone would obscure
+this distinction. The defensible contribution is a reproducible characterization
+of sensitivity under specified controls, with explicit remaining shortcuts and
+testable follow-up questions.
+
+\section*{Contribution table}
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{@{}p{.25\columnwidth}X@{}}
+\toprule
+Component & Origin and project contribution\\
+\midrule
+Encoders and transforms & OpenAI CLIP \cite{openai2021code}; unchanged frozen
+weights, tokenizer, and preprocessing.\\
+Synthetic probe & Project design, developed with ChatGPT: paired layout/size
+conditions, area constraint, seeded automatic labels.\\
+Evaluation and analysis & New AI-assisted code: cosine ranking, raw score
+logging, paired metrics, audits, figures, and post hoc count slice.\\
+Report and literature & New AI-assisted synthesis and interpretation of saved
+results; primary sources cited above.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section*{AI tool declaration}
+ChatGPT helped scope the question, design the experiment, and draft the
+proposal. OpenAI Codex, including delegated agents, implemented the generator,
+evaluation, analysis, tests, and documentation; installed dependencies; ran and
+debugged the experiments; audited data and scores; and researched, drafted,
+typeset, and checked this report and its figures.
+All reported model scores derive from the recorded frozen CLIP run; the
+post hoc slice uses the same predictions. This assistance includes evaluation
+code, interpretation, and writing. The author must independently review and
+understand the papers, code, results, and conclusions before submission;
+that personal verification is not claimed here.
+
+\clearpage
+\balance
+{\small
+\bibliographystyle{ieeenat_fullname}
+\bibliography{references}
+}
+\end{document}
