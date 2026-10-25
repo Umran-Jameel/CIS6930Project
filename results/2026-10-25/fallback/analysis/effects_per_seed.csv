@@ -1,0 +1,13 @@
+model,seed,comparison,delta
+ViT-B/32,17,layout_B_minus_A,-0.18
+ViT-B/32,29,layout_B_minus_A,-0.196
+ViT-B/32,43,layout_B_minus_A,-0.176
+ViT-B/32,17,size_C_minus_A,-0.05199999999999999
+ViT-B/32,29,size_C_minus_A,-0.07200000000000001
+ViT-B/32,43,size_C_minus_A,-0.064
+ViT-B/32,17,combined_D_minus_A,-0.15599999999999997
+ViT-B/32,29,combined_D_minus_A,-0.196
+ViT-B/32,43,combined_D_minus_A,-0.15599999999999997
+ViT-B/32,17,interaction_D_minus_B_minus_C_plus_A,0.07600000000000001
+ViT-B/32,29,interaction_D_minus_B_minus_C_plus_A,0.07200000000000001
+ViT-B/32,43,interaction_D_minus_B_minus_C_plus_A,0.08400000000000002

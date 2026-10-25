@@ -1,0 +1,36 @@
+{
+  "name": "smoke",
+  "output_dir": "outputs/smoke",
+  "dataset": {
+    "counts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "seeds": [
+      17
+    ],
+    "images_per_count": 1,
+    "image_size": 224,
+    "base_radius": 16.0,
+    "variable_radius_range": [
+      0.65,
+      1.35
+    ],
+    "min_gap": 4.0,
+    "antialias": 4
+  },
+  "evaluation": {
+    "models": [
+      "ViT-B/32"
+    ],
+    "batch_size": 4,
+    "device": "auto",
+    "model_cache": "~/.cache/clip"
+  },
+  "analysis": {
+    "examples_per_group": 1
+  }
+}

@@ -8,8 +8,10 @@ contribution table, and an explicit AI-assistance declaration.
 
 Prepared October 24, 2026, from the original October 22 experiment. The report
 is ready for the author's review; it does not claim that the author has already
-independently read the papers or verified every function. Clean-clone
-reproduction, repository publication/access, and submission remain separate
+independently read the papers or verified every function. Clean-clone reproduction and the
+reduced fallback were verified on October 25, 2026; see
+[the reproducibility record](../docs/REPRODUCIBILITY.md).
+Repository publication/access, personal review, and submission remain separate
 finalization tasks.
 
 ## Files to edit and inspect

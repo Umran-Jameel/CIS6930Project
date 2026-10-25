@@ -1,0 +1,5 @@
+model,condition,n_seeds,mean_accuracy,std_accuracy,chance_accuracy
+ViT-B/32,A,1,0.6,,0.2
+ViT-B/32,B,1,0.2,,0.2
+ViT-B/32,C,1,0.4,,0.2
+ViT-B/32,D,1,0.2,,0.2

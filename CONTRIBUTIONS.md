@@ -40,6 +40,15 @@ and tables, and typeset and visually checked the PDF. No new model inference
 was performed during report preparation. See [report sources and build notes](report/README.md)
 and [literature reading notes](report/LITERATURE_NOTES.md).
 
+On October 25, 2026, Codex created a clean local clone and a fresh environment,
+followed the README installation, ran the tests/smoke/full/fallback commands,
+and independently compared regenerated artifacts with the original evidence.
+Codex added a standard-library comparison checker, preserved the run/audit
+records, and updated documentation and report provenance. The full repeat
+matched the original model scores exactly; the fallback was a separate timing
+and correctness validation. This remains AI-assisted execution and verification,
+not a claim of independent student review.
+
 **Execution and verification:** see [the validation record](docs/VALIDATION.md)
 for measured runs and [the data audit](docs/DATA_AUDIT.md) for image checks.
 Recorded model scores come from actual frozen CLIP inference, not generated

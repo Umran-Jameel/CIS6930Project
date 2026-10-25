@@ -1,0 +1,61 @@
+{
+  "status": "completed",
+  "model": "ViT-B/32",
+  "captions": [
+    "one circle",
+    "two circles",
+    "three circles",
+    "four circles",
+    "five circles"
+  ],
+  "caption_counts": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "score_type": "cosine_similarity",
+  "prediction_rule": "argmax; ties choose the lowest count",
+  "frozen_weights": true,
+  "config_fingerprint": "0773b1131d69b139a7c93bcfc452cbdf45132d2aac931da68c1fe976c3b6174b",
+  "manifest_sha256": "55c641d42677d722ff4710177c28cb09b752395e1b00974004c4906057c42ae9",
+  "requested_device": "auto",
+  "device": "mps",
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M2",
+    "gpu": "Apple M2 integrated GPU (MPS)"
+  },
+  "seed_control": {
+    "inference_seed": 17,
+    "dataset_seeds": [
+      17
+    ],
+    "libraries": [
+      "random",
+      "numpy",
+      "torch"
+    ],
+    "deterministic_algorithms": true,
+    "cudnn_benchmark": false,
+    "cross_device_identical_results_guaranteed": false
+  },
+  "checkpoint": {
+    "path": "/Users/umranrazack02/.cache/clip/ViT-B-32.pt",
+    "expected_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+    "sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af"
+  },
+  "batch_size": 4,
+  "expected_images": 20,
+  "completed_images": 20,
+  "started_at": "2026-10-25T20:21:02.778869+00:00",
+  "torch_version": "2.6.0",
+  "model_load_seconds": 2.0714797920081764,
+  "parameter_dtype": "torch.float32",
+  "inference_seconds": 0.4700382499722764,
+  "predictions_file": "predictions/vit_b_32.csv",
+  "finished_at": "2026-10-25T20:21:14.709396+00:00",
+  "elapsed_seconds": 11.930364958010614
+}

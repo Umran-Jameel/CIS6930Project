@@ -1,0 +1,137 @@
+{
+  "status": "completed",
+  "started_utc": "2026-10-25T20:21:02.656268+00:00",
+  "stage": "analysis",
+  "config": {
+    "name": "smoke",
+    "output_dir": "outputs/smoke",
+    "dataset": {
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seeds": [
+        17
+      ],
+      "images_per_count": 1,
+      "image_size": 224,
+      "base_radius": 16.0,
+      "variable_radius_range": [
+        0.65,
+        1.35
+      ],
+      "min_gap": 4.0,
+      "antialias": 4
+    },
+    "evaluation": {
+      "models": [
+        "ViT-B/32"
+      ],
+      "batch_size": 4,
+      "device": "auto",
+      "model_cache": "~/.cache/clip"
+    },
+    "analysis": {
+      "examples_per_group": 1
+    }
+  },
+  "config_sha256": "0773b1131d69b139a7c93bcfc452cbdf45132d2aac931da68c1fe976c3b6174b",
+  "config_source": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/configs/smoke.json",
+  "argv": [
+    "run.py",
+    "--config",
+    "configs/smoke.json"
+  ],
+  "git_commit": "39d4bb5f23daf36fac0761816762ef91354b9aad",
+  "git_status": "",
+  "clip_base_commit": "a1d071733d7111c9c014f024669f959182114e33",
+  "source_sha256": {
+    "analyze.py": "085cd1b261eb9de583dcff5477ca6739f4fec214df9f83299b35fdc44454ad31",
+    "common.py": "3a765c8de053841d711f3aaeda0244616db1b3e01c71de66fc012c97f6f78b21",
+    "evaluate.py": "3b25213327a4b069473c5ebed9b12d8050c88c230c809278e4649954819ec753",
+    "generate.py": "b043555a7dff46590af98976dfbea6e8f2b3ea245d3269a7563106ed44794420",
+    "run.py": "5ca03d88abe477c723b27cb1b138e0a34ce97349f37e04a1b72a3797c79da103",
+    "requirements-build.txt": "4c31436cc5a02c0b417383c509d6d2043b3689e36ef737b2cf23d785eabb5739",
+    "requirements.txt": "3a68530b395657d76ccced440876197899f90d243e5e8563ab16f34973161bb4"
+  },
+  "python": "3.11.12 (main, Apr  8 2025, 14:15:29) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "processor": "Apple M2",
+  "result": {
+    "accuracy": [
+      {
+        "model": "ViT-B/32",
+        "condition": "A",
+        "n_seeds": 1,
+        "mean_accuracy": 0.6,
+        "std_accuracy": null,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "B",
+        "n_seeds": 1,
+        "mean_accuracy": 0.2,
+        "std_accuracy": null,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "C",
+        "n_seeds": 1,
+        "mean_accuracy": 0.4,
+        "std_accuracy": null,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "D",
+        "n_seeds": 1,
+        "mean_accuracy": 0.2,
+        "std_accuracy": null,
+        "chance_accuracy": 0.2
+      }
+    ],
+    "effects": [
+      {
+        "model": "ViT-B/32",
+        "comparison": "layout_B_minus_A",
+        "n_seeds": 1,
+        "mean_delta": -0.39999999999999997,
+        "std_delta": null,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "size_C_minus_A",
+        "n_seeds": 1,
+        "mean_delta": -0.19999999999999996,
+        "std_delta": null,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "combined_D_minus_A",
+        "n_seeds": 1,
+        "mean_delta": -0.39999999999999997,
+        "std_delta": null,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "interaction_D_minus_B_minus_C_plus_A",
+        "n_seeds": 1,
+        "mean_delta": 0.19999999999999996,
+        "std_delta": null,
+        "negative_in_every_seed": false
+      }
+    ],
+    "units": "fractions; multiply by 100 for percent or percentage-point effects",
+    "uncertainty": "sample SD across dataset seeds; not a confidence interval"
+  },
+  "finished_utc": "2026-10-25T20:21:17.723045+00:00",
+  "elapsed_seconds": 15.011062582954764
+}

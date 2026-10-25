@@ -1,0 +1,239 @@
+{
+  "checked_utc": "2026-10-25T20:39:06.963252+00:00",
+  "run": "full",
+  "method": "Independent standard-library comparison; no model inference or pipeline imports.",
+  "checker_sha256": "8debbfac909e542f09ac0a66980e06700f468cafbedbe9fdbc5d74914d1fc7da",
+  "reference": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project/results/2026-10-22",
+  "repeat": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/outputs/full",
+  "run_metadata_differences": [
+    {
+      "field": "config_source",
+      "original": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project/configs/full.json",
+      "repeat": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/configs/full.json"
+    },
+    {
+      "field": "elapsed_seconds",
+      "original": 827.7027886669384,
+      "repeat": 1031.2108787909383
+    },
+    {
+      "field": "finished_utc",
+      "original": "2026-10-23T02:39:12.122088+00:00",
+      "repeat": "2026-10-25T20:38:49.866770+00:00"
+    },
+    {
+      "field": "git_commit",
+      "original": "db008dd4432f729627a7471753805b51460be101",
+      "repeat": "39d4bb5f23daf36fac0761816762ef91354b9aad"
+    },
+    {
+      "field": "source_sha256.analyze.py",
+      "original": "6a11ea5bcca880f62bbd12650b03abaa755bbe2819a4d4a5d6e6d18b17eef422",
+      "repeat": "085cd1b261eb9de583dcff5477ca6739f4fec214df9f83299b35fdc44454ad31"
+    },
+    {
+      "field": "started_utc",
+      "original": "2026-10-23T02:25:24.345800+00:00",
+      "repeat": "2026-10-25T20:21:38.615593+00:00"
+    }
+  ],
+  "repeat_commit": "39d4bb5f23daf36fac0761816762ef91354b9aad",
+  "repeat_recorded_clean": true,
+  "repeat_elapsed_seconds": 1031.2108787909383,
+  "config_differences": [],
+  "manifest_byte_equal": true,
+  "manifest_sha256": "ed51dac36edb93f6b05803390d3ff1592c6df7fb0a57e416feb878435c49079a",
+  "png_hashes_checked": 6000,
+  "models": {
+    "ViT-B/32": {
+      "rows": 6000,
+      "csv_byte_equal": true,
+      "cosine_values_compared": 30000,
+      "changed_cosine_values": 0,
+      "maximum_absolute_score_difference": 0.0,
+      "changed_decisions": 0,
+      "changed_non_score_fields": 0,
+      "metadata_differences": [
+        {
+          "field": "elapsed_seconds",
+          "original": 48.95411583292298,
+          "repeat": 55.2807643749984
+        },
+        {
+          "field": "finished_at",
+          "original": "2026-10-23T02:26:26.417763+00:00",
+          "repeat": "2026-10-25T20:22:47.268918+00:00"
+        },
+        {
+          "field": "inference_seconds",
+          "original": 45.6826911669923,
+          "repeat": 52.072588708018884
+        },
+        {
+          "field": "model_load_seconds",
+          "original": 1.804930833983235,
+          "repeat": 1.9142629170091823
+        },
+        {
+          "field": "started_at",
+          "original": "2026-10-23T02:25:37.465705+00:00",
+          "repeat": "2026-10-25T20:21:51.989109+00:00"
+        }
+      ]
+    },
+    "ViT-L/14": {
+      "rows": 6000,
+      "csv_byte_equal": true,
+      "cosine_values_compared": 30000,
+      "changed_cosine_values": 0,
+      "maximum_absolute_score_difference": 0.0,
+      "changed_decisions": 0,
+      "changed_non_score_fields": 0,
+      "metadata_differences": [
+        {
+          "field": "elapsed_seconds",
+          "original": 761.786986000021,
+          "repeat": 957.7929628749844
+        },
+        {
+          "field": "finished_at",
+          "original": "2026-10-23T02:39:08.290902+00:00",
+          "repeat": "2026-10-25T20:38:45.140567+00:00"
+        },
+        {
+          "field": "inference_seconds",
+          "original": 696.6516117920401,
+          "repeat": 952.352519582957
+        },
+        {
+          "field": "model_load_seconds",
+          "original": 64.67337816697545,
+          "repeat": 4.957597624976188
+        },
+        {
+          "field": "started_at",
+          "original": "2026-10-23T02:26:26.484319+00:00",
+          "repeat": "2026-10-25T20:22:47.364293+00:00"
+        }
+      ]
+    }
+  },
+  "analysis_byte_comparisons": {
+    "confusion_vit_b_32_A.csv": true,
+    "confusion_vit_b_32_B.csv": true,
+    "confusion_vit_b_32_C.csv": true,
+    "confusion_vit_b_32_D.csv": true,
+    "confusion_vit_l_14_A.csv": true,
+    "confusion_vit_l_14_B.csv": true,
+    "confusion_vit_l_14_C.csv": true,
+    "confusion_vit_l_14_D.csv": true,
+    "effects_per_seed.csv": true,
+    "effects_summary.csv": true,
+    "examples.csv": true,
+    "per_count.csv": true,
+    "per_seed.csv": true,
+    "summary.csv": true,
+    "summary.json": true,
+    "results.md": true
+  },
+  "independent_metric_recomputation": true,
+  "post_hoc_counts_2_to_5": {
+    "ViT-B/32": {
+      "A": [
+        52.5,
+        55.00000000000001,
+        53.0
+      ],
+      "B": [
+        31.25,
+        31.0,
+        31.25
+      ],
+      "C": [
+        46.0,
+        48.25,
+        43.0
+      ],
+      "D": [
+        32.75,
+        31.0,
+        33.25
+      ],
+      "B_minus_A_pp": {
+        "by_seed": [
+          -21.25,
+          -24.000000000000007,
+          -21.75
+        ],
+        "mean": -22.333333333333336,
+        "sample_sd": 1.4648663192705829
+      }
+    },
+    "ViT-L/14": {
+      "A": [
+        33.75,
+        33.5,
+        31.5
+      ],
+      "B": [
+        34.0,
+        34.75,
+        36.75
+      ],
+      "C": [
+        32.75,
+        32.0,
+        30.25
+      ],
+      "D": [
+        33.75,
+        33.75,
+        32.5
+      ],
+      "B_minus_A_pp": {
+        "by_seed": [
+          0.25,
+          1.25,
+          5.25
+        ],
+        "mean": 2.25,
+        "sample_sd": 2.6457513110645907
+      }
+    }
+  },
+  "environment_original_only": [
+    "wcwidth==0.9.3"
+  ],
+  "environment_repeat_only": [
+    "wcwidth==0.9.4"
+  ],
+  "package_sources": {
+    "original": {
+      "clip": {
+        "url": "https://github.com/openai/CLIP.git",
+        "vcs_info": {
+          "commit_id": "a1d071733d7111c9c014f024669f959182114e33",
+          "requested_revision": "a1d071733d7111c9c014f024669f959182114e33",
+          "vcs": "git"
+        }
+      }
+    },
+    "repeat": {
+      "clip": {
+        "url": "https://github.com/openai/CLIP.git",
+        "vcs_info": {
+          "commit_id": "a1d071733d7111c9c014f024669f959182114e33",
+          "requested_revision": "a1d071733d7111c9c014f024669f959182114e33",
+          "vcs": "git"
+        }
+      }
+    }
+  },
+  "plot_policy": "Plot/PDF bytes are not compared; PDF creation metadata is nonsemantic.",
+  "status": "passed",
+  "scientific_equivalence": "exact",
+  "provenance_policy": "Timestamps, durations, source paths/commits, and environment differences are reported separately; they do not by themselves fail scientific equivalence.",
+  "checks": 151089,
+  "failed_checks": 0,
+  "failures": []
+}

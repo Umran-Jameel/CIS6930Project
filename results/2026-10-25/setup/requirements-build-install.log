@@ -1,0 +1,15 @@
+Collecting setuptools==75.8.0 (from -r requirements-build.txt (line 2))
+  Using cached setuptools-75.8.0-py3-none-any.whl.metadata (6.7 kB)
+Collecting wheel==0.45.1 (from -r requirements-build.txt (line 3))
+  Using cached wheel-0.45.1-py3-none-any.whl.metadata (2.3 kB)
+Using cached setuptools-75.8.0-py3-none-any.whl (1.2 MB)
+Using cached wheel-0.45.1-py3-none-any.whl (72 kB)
+Installing collected packages: wheel, setuptools
+  Attempting uninstall: setuptools
+    Found existing installation: setuptools 78.1.0
+    Uninstalling setuptools-78.1.0:
+      Successfully uninstalled setuptools-78.1.0
+Successfully installed setuptools-75.8.0 wheel-0.45.1
+
+[notice] A new release of pip is available: 25.0.1 -> 26.2.2
+[notice] To update, run: pip install --upgrade pip

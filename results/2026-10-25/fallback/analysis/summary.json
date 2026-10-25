@@ -1,0 +1,72 @@
+{
+  "accuracy": [
+    {
+      "model": "ViT-B/32",
+      "condition": "A",
+      "n_seeds": 3,
+      "mean_accuracy": 0.428,
+      "std_accuracy": 0.013856406460551031,
+      "chance_accuracy": 0.2
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "B",
+      "n_seeds": 3,
+      "mean_accuracy": 0.244,
+      "std_accuracy": 0.0040000000000000036,
+      "chance_accuracy": 0.2
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "C",
+      "n_seeds": 3,
+      "mean_accuracy": 0.36533333333333334,
+      "std_accuracy": 0.008326663997864539,
+      "chance_accuracy": 0.2
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "D",
+      "n_seeds": 3,
+      "mean_accuracy": 0.25866666666666666,
+      "std_accuracy": 0.00923760430703402,
+      "chance_accuracy": 0.2
+    }
+  ],
+  "effects": [
+    {
+      "model": "ViT-B/32",
+      "comparison": "layout_B_minus_A",
+      "n_seeds": 3,
+      "mean_delta": -0.184,
+      "std_delta": 0.010583005244258372,
+      "negative_in_every_seed": true
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "size_C_minus_A",
+      "n_seeds": 3,
+      "mean_delta": -0.06266666666666666,
+      "std_delta": 0.010066445913694343,
+      "negative_in_every_seed": true
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "combined_D_minus_A",
+      "n_seeds": 3,
+      "mean_delta": -0.1693333333333333,
+      "std_delta": 0.023094010767585053,
+      "negative_in_every_seed": true
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "interaction_D_minus_B_minus_C_plus_A",
+      "n_seeds": 3,
+      "mean_delta": 0.07733333333333335,
+      "std_delta": 0.0061101009266077925,
+      "negative_in_every_seed": false
+    }
+  ],
+  "units": "fractions; multiply by 100 for percent or percentage-point effects",
+  "uncertainty": "sample SD across dataset seeds; not a confidence interval"
+}

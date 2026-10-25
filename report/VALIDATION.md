@@ -1,7 +1,9 @@
 # Report validation
 
 Report preparation completed October 24, 2026. These checks concern the report
-and its evidence; they do not claim a clean-clone reproduction or publication.
+and its evidence. A subsequent clean-clone reproduction and reduced fallback
+completed on October 25, 2026; see [the measured record](../docs/REPRODUCIBILITY.md).
+Publication and independent student review are not established by these checks.
 
 - All archived snapshot checksums pass before report evidence is computed.
 - The report builder validates all 12,000 saved argmax decisions and correctness
@@ -29,5 +31,8 @@ and its evidence; they do not claim a clean-clone reproduction or publication.
 
 No model training, new model inference, prompt tuning, or changes to the
 original result snapshot were performed during report preparation.
-Reproducibility from a fresh clone, public hosting, student review, and final
-submission remain to be completed separately.
+A later fresh-clone run reproduced all original scores and report statistics
+exactly, and its report-asset builder passed. The reduced fallback completed in
+52.34 seconds. The report's provenance text and PDF were updated accordingly;
+the original result tables and figures were preserved. Public hosting, student
+review, and final submission remain to be completed separately.

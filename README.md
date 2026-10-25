@@ -12,6 +12,15 @@ See [the measured results](results/2026-10-22/README.md) and
 [the validation record](docs/VALIDATION.md) for hardware, timings, and code revisions,
 and [the data audit](docs/DATA_AUDIT.md) for checks on the actual 6,000-image dataset.
 
+**Clean-clone verification completed October 25, 2026:** the README installation
+and all eight tests passed in a new virtual environment. The repeated full run
+took **17 minutes 11 seconds** and reproduced all 12,000 predictions, 60,000
+cosine scores, and scientific result tables exactly. The smoke run took
+**15.01 seconds**, and the 3,000-image fallback took **52.34 seconds**, using
+cached official checkpoints on the same Apple M2 GPU.
+See [the reproducibility record](docs/REPRODUCIBILITY.md) and
+[the saved verification evidence](results/2026-10-25/README.md).
+
 **Report prepared October 24, 2026:** [read the report PDF](output/pdf/jameel_report.pdf)
 or edit its [LaTeX source](report/jameel_report.tex). It contains six pages of
 main text plus references, the literature review, results, ablations, and
@@ -90,6 +99,10 @@ The measured smoke run took **32.08 seconds on the Apple M2 GPU**, meeting the
 10-minute target and including its first checkpoint download. CPU timing has not
 been measured. The first run downloads weights into `~/.cache/clip`; download
 time depends on the connection and is included in the model-loading time.
+
+The fresh-clone smoke run completed in 15.01 seconds with cached weights.
+The reduced fallback below was also measured end to end: 52.34 seconds for
+3,000 images, ViT-B/32, batch size 16, and all three dataset seeds on MPS.
 
 The **headline reproduction command** generates the full dataset, evaluates both
 models sequentially, and produces all analysis:
@@ -202,5 +215,6 @@ is versioned in this repository, including compressed per-image scores and label
 The full generated PNG dataset remains locally under `outputs/full/`.
 
 The [submission checklist](docs/SUBMISSION_CHECKLIST.md) tracks the remaining
-course deliverables. The final report, slides, publication of submission artifacts,
-and preparation to explain the work remain separate course deliverables.
+course deliverables. The report, clean-clone verification, and reduced fallback
+are complete. Publishing the submission repository, reviewing the work
+personally, preparing slides/Q&A, and submitting the deliverables remain.

@@ -110,3 +110,17 @@ The separate [full dataset audit](DATA_AUDIT.md) checked the saved images used b
 Generated run directories and the virtual environment are excluded from Git. Preserve the run directories when collecting the final submission evidence.
 
 A compact [tracked results snapshot](../results/2026-10-22/) is retained separately from the generated run directories.
+
+## Subsequent clean-clone verification and fallback
+
+On October 25, 2026, a new clone at clean commit `39d4bb5` installed directly
+from the README and passed all eight tests. Its smoke run took 15.01 seconds,
+and its full run took 1,031.21 seconds, with cached official checkpoints.
+All 6,000 images, 12,000 predictions, 60,000 cosine values, and scientific
+result tables reproduced exactly. The reduced 3,000-image fallback completed
+in 52.34 seconds. These timings exclude dependency installation.
+
+See [the complete reproduction record](REPRODUCIBILITY.md) and the
+[tracked verification snapshot](../results/2026-10-25/README.md) for exact
+commands, independent comparisons, environment differences, and provenance.
+The original October 22 records above remain unchanged.

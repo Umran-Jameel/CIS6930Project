@@ -1,0 +1,31 @@
+{
+  "validation_date": "2026-10-25",
+  "timezone": "America/New_York",
+  "source_repository": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project",
+  "clone_command": [
+    "git",
+    "clone",
+    "--no-local",
+    "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project",
+    "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25"
+  ],
+  "source_commit": "39d4bb5f23daf36fac0761816762ef91354b9aad",
+  "clean_working_tree_before_smoke": true,
+  "setup_commands": [
+    "python3.11 -m venv .venv",
+    "source .venv/bin/activate",
+    "python -m pip install -r requirements-build.txt",
+    "python -m pip install --no-build-isolation -r requirements.txt",
+    "python -m pip check",
+    "python -m unittest discover -s tests -v"
+  ],
+  "setup_result": "success without source or dependency-file edits",
+  "pip_check": "No broken requirements found.",
+  "unit_tests_passed": 8,
+  "unit_test_seconds": 0.263,
+  "model_cache_reused": "/Users/umranrazack02/.cache/clip",
+  "pip_download_cache_reused": true,
+  "fresh_virtual_environment": true,
+  "installation_elapsed_seconds": null,
+  "installation_timing_note": "Not measured; pipeline elapsed times exclude installation."
+}

@@ -1,0 +1,58 @@
+{
+  "conditions": {
+    "A": {
+      "layout": "fixed",
+      "size": "constant"
+    },
+    "B": {
+      "layout": "random",
+      "size": "constant"
+    },
+    "C": {
+      "layout": "fixed",
+      "size": "variable"
+    },
+    "D": {
+      "layout": "random",
+      "size": "variable"
+    }
+  },
+  "external_assets": [],
+  "generator_version": "circles-v1",
+  "image_count": 6000,
+  "license": "CC0-1.0",
+  "manifest_sha256": "ed51dac36edb93f6b05803390d3ff1592c6df7fb0a57e416feb878435c49079a",
+  "matched_group_count": 1500,
+  "notes": [
+    "All four conditions in a matched group share count, colors, and continuous circle area.",
+    "A/C share fixed centers; B/D share random centers. A/B share radii; C/D share radii.",
+    "Colors are sampled by seed and example index, independently of count.",
+    "With one circle, constant and variable size must be identical to preserve total area.",
+    "Raster foreground area uses a 50% coverage threshold and is only approximately matched.",
+    "Reproduce PNG hashes with the same Python and Pillow versions recorded by the run."
+  ],
+  "schema_version": 1,
+  "settings": {
+    "antialias": 4,
+    "base_radius": 16.0,
+    "counts": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "image_size": 224,
+    "images_per_count": 100,
+    "min_gap": 4.0,
+    "seeds": [
+      17,
+      29,
+      43
+    ],
+    "variable_radius_range": [
+      0.65,
+      1.35
+    ]
+  }
+}

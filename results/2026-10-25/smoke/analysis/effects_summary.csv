@@ -1,0 +1,5 @@
+model,comparison,n_seeds,mean_delta,std_delta,negative_in_every_seed
+ViT-B/32,layout_B_minus_A,1,-0.39999999999999997,,True
+ViT-B/32,size_C_minus_A,1,-0.19999999999999996,,True
+ViT-B/32,combined_D_minus_A,1,-0.39999999999999997,,True
+ViT-B/32,interaction_D_minus_B_minus_C_plus_A,1,0.19999999999999996,,False

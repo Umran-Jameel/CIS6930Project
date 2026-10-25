@@ -99,7 +99,7 @@ The area equality is geometric. Drawing circles onto a pixel grid and applying a
 
 The full image count is `5 counts * 4 conditions * 100 samples * 3 seeds = 6,000`. Each of the two models evaluates the same 6,000 images, giving **12,000 image-model predictions**, not 12,000 distinct images. There are 1,500 matched A-D groups in the full dataset.
 
-The smoke configuration checks the complete path on a tiny dataset. Its accuracy is not evidence for the research question, and its single seed cannot estimate seed variability. The smoke pipeline completed in 32.08 seconds on an Apple M2 GPU, including its first model download. The proposal's separate reduced-fallback target of under two hours has not been timed. Initial weight downloads can add substantial setup time.
+The smoke configuration checks the complete path on a tiny dataset. Its accuracy is not evidence for the research question, and its single seed cannot estimate seed variability. The smoke pipeline completed in 32.08 seconds on an Apple M2 GPU, including its first model download. The October 25 clean-clone smoke run took 15.01 seconds with cached weights. The separate 3,000-image fallback completed in 52.34 seconds on the Apple M2 GPU, below its two-hour target; see [the reproducibility record](REPRODUCIBILITY.md). Initial weight downloads can add substantial setup time.
 
 The separate backbone-fallback configuration is available for the proposal's dated ViT-L/14 reliability decision. It is an explicit alternative study configuration, not an automatic retry after a failure.
 

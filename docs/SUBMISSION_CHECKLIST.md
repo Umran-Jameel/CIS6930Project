@@ -48,11 +48,11 @@ The existing `jameel_proposal.pdf` is two content pages plus references and decl
 
 ## Code before final submission
 
-- [ ] A clean clone installs using the README and pinned dependency file.
+- [x] A clean clone installs using the README and pinned dependency file; verified October 25, 2026.
 - [x] The exact upstream CLIP commit is pinned and accurately named in `CONTRIBUTIONS.md`.
 - [x] One documented command reproduces the headline result, including any required analysis.
 - [x] The smoke command runs end to end, produces predictions and analysis artifacts, and is **measured** to finish under 10 minutes on the stated CPU or single GPU. Note first-run setup/download time separately.
-- [ ] The fallback configuration runs end to end on one GPU in under two hours, or the unfulfilled timing target is reported honestly.
+- [x] The reduced fallback runs end to end on one GPU in under two hours: 52.34 seconds on MPS, October 25, 2026 (cached weights).
 - [x] The full configuration evaluates 6,000 generated images with both proposed backbones; any omission or model substitution is explained.
 - [x] Configurable seeds are set and saved. Each reported run records its resolved configuration, seed, Git commit, actual hardware/GPU, package versions, and result.
 - [x] Counts, A-D pairing, non-overlap, image bounds, colors, geometric area preservation, and generated metadata have been checked.

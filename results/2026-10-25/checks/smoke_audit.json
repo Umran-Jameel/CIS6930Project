@@ -1,0 +1,165 @@
+{
+  "checked_utc": "2026-10-25T20:28:09.656363+00:00",
+  "run": "smoke",
+  "method": "Independent standard-library comparison; no model inference or pipeline imports.",
+  "checker_sha256": "8debbfac909e542f09ac0a66980e06700f468cafbedbe9fdbc5d74914d1fc7da",
+  "reference": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project/outputs/smoke",
+  "repeat": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/outputs/smoke",
+  "run_metadata_differences": [
+    {
+      "field": "config_source",
+      "original": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project/configs/smoke.json",
+      "repeat": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/configs/smoke.json"
+    },
+    {
+      "field": "elapsed_seconds",
+      "original": 32.07767766597681,
+      "repeat": 15.011062582954764
+    },
+    {
+      "field": "finished_utc",
+      "original": "2026-10-23T02:25:00.489192+00:00",
+      "repeat": "2026-10-25T20:21:17.723045+00:00"
+    },
+    {
+      "field": "git_commit",
+      "original": "ebce58010156fb51b73d04ef2b29dcc6698e0478",
+      "repeat": "39d4bb5f23daf36fac0761816762ef91354b9aad"
+    },
+    {
+      "field": "processor",
+      "original": "arm",
+      "repeat": "Apple M2"
+    },
+    {
+      "field": "source_sha256.analyze.py",
+      "original": "6a11ea5bcca880f62bbd12650b03abaa755bbe2819a4d4a5d6e6d18b17eef422",
+      "repeat": "085cd1b261eb9de583dcff5477ca6739f4fec214df9f83299b35fdc44454ad31"
+    },
+    {
+      "field": "source_sha256.common.py",
+      "original": "52181e4fe170b3715996f9a8f1a0490ce20136b3206861a4d0822b4b950198e1",
+      "repeat": "3a765c8de053841d711f3aaeda0244616db1b3e01c71de66fc012c97f6f78b21"
+    },
+    {
+      "field": "source_sha256.evaluate.py",
+      "original": "8f09b8036bd46bcd9754147b710719a86225d647526a87f09bb6bf11d35ed7aa",
+      "repeat": "3b25213327a4b069473c5ebed9b12d8050c88c230c809278e4649954819ec753"
+    },
+    {
+      "field": "source_sha256.run.py",
+      "original": "6a39197c8d26fdefa0c66dd2a687e7029ccb6b6c8e53e4a6a0c074bcc5d5b4ea",
+      "repeat": "5ca03d88abe477c723b27cb1b138e0a34ce97349f37e04a1b72a3797c79da103"
+    },
+    {
+      "field": "started_utc",
+      "original": "2026-10-23T02:24:28.339594+00:00",
+      "repeat": "2026-10-25T20:21:02.656268+00:00"
+    }
+  ],
+  "repeat_commit": "39d4bb5f23daf36fac0761816762ef91354b9aad",
+  "repeat_recorded_clean": true,
+  "repeat_elapsed_seconds": 15.011062582954764,
+  "config_differences": [],
+  "manifest_byte_equal": true,
+  "manifest_sha256": "55c641d42677d722ff4710177c28cb09b752395e1b00974004c4906057c42ae9",
+  "png_hashes_checked": 20,
+  "models": {
+    "ViT-B/32": {
+      "rows": 20,
+      "csv_byte_equal": true,
+      "cosine_values_compared": 100,
+      "changed_cosine_values": 0,
+      "maximum_absolute_score_difference": 0.0,
+      "changed_decisions": 0,
+      "changed_non_score_fields": 0,
+      "metadata_differences": [
+        {
+          "field": "elapsed_seconds",
+          "original": 29.29704254202079,
+          "repeat": 11.930364958010614
+        },
+        {
+          "field": "finished_at",
+          "original": "2026-10-23T02:24:57.792636+00:00",
+          "repeat": "2026-10-25T20:21:14.709396+00:00"
+        },
+        {
+          "field": "hardware.gpu",
+          "original": null,
+          "repeat": "Apple M2 integrated GPU (MPS)"
+        },
+        {
+          "field": "hardware.processor",
+          "original": "arm",
+          "repeat": "Apple M2"
+        },
+        {
+          "field": "inference_seconds",
+          "original": 2.14221158309374,
+          "repeat": 0.4700382499722764
+        },
+        {
+          "field": "model_load_seconds",
+          "original": 19.058976124972105,
+          "repeat": 2.0714797920081764
+        },
+        {
+          "field": "started_at",
+          "original": "2026-10-23T02:24:28.495716+00:00",
+          "repeat": "2026-10-25T20:21:02.778869+00:00"
+        }
+      ]
+    }
+  },
+  "analysis_byte_comparisons": {
+    "confusion_vit_b_32_A.csv": true,
+    "confusion_vit_b_32_B.csv": true,
+    "confusion_vit_b_32_C.csv": true,
+    "confusion_vit_b_32_D.csv": true,
+    "effects_per_seed.csv": true,
+    "effects_summary.csv": true,
+    "examples.csv": true,
+    "per_count.csv": true,
+    "per_seed.csv": true,
+    "summary.csv": true,
+    "summary.json": true,
+    "results.md": true
+  },
+  "independent_metric_recomputation": true,
+  "environment_original_only": [
+    "wcwidth==0.9.3"
+  ],
+  "environment_repeat_only": [
+    "wcwidth==0.9.4"
+  ],
+  "package_sources": {
+    "original": {
+      "clip": {
+        "url": "https://github.com/openai/CLIP.git",
+        "vcs_info": {
+          "commit_id": "a1d071733d7111c9c014f024669f959182114e33",
+          "requested_revision": "a1d071733d7111c9c014f024669f959182114e33",
+          "vcs": "git"
+        }
+      }
+    },
+    "repeat": {
+      "clip": {
+        "url": "https://github.com/openai/CLIP.git",
+        "vcs_info": {
+          "commit_id": "a1d071733d7111c9c014f024669f959182114e33",
+          "requested_revision": "a1d071733d7111c9c014f024669f959182114e33",
+          "vcs": "git"
+        }
+      }
+    }
+  },
+  "plot_policy": "Plot/PDF bytes are not compared; PDF creation metadata is nonsemantic.",
+  "status": "passed",
+  "scientific_equivalence": "exact",
+  "provenance_policy": "Timestamps, durations, source paths/commits, and environment differences are reported separately; they do not by themselves fail scientific equivalence.",
+  "checks": 534,
+  "failed_checks": 0,
+  "failures": []
+}

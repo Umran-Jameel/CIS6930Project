@@ -1,0 +1,150 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-10-25T20:40:24.424871+00:00",
+  "checks": 33442,
+  "failed_checks": 0,
+  "failures": [],
+  "method": "Independent standard-library validation; only check_metrics helper from scripts/check_reproduction.py imported. No pipeline/model imports or inference.",
+  "checker_sha256": "8debbfac909e542f09ac0a66980e06700f468cafbedbe9fdbc5d74914d1fc7da",
+  "run_directory": "/Users/umranrazack02/Documents/USF/Fall 2026/CIS6930/Project_repro_2026-10-25/outputs/fallback",
+  "git_commit": "39d4bb5f23daf36fac0761816762ef91354b9aad",
+  "recorded_clean": true,
+  "elapsed_seconds": 52.33875379199162,
+  "device": "mps",
+  "hardware": {
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "Apple M2",
+    "gpu": "Apple M2 integrated GPU (MPS)"
+  },
+  "parameter_dtype": "torch.float32",
+  "batch_size": 16,
+  "dataset_images": 3000,
+  "predictions": 3000,
+  "finite_scores_checked": 15000,
+  "manifest_sha256": "6762b2bc76607d6d81aec1f6764a21c5de8ae066af6962e462f82383dc425de0",
+  "subset_relation": "Exactly example indices0\u201349 from every seed/count/condition cell of the original full dataset; all3000 records and PNG checksums match.",
+  "metrics_independently_recomputed": true,
+  "summary": {
+    "accuracy": [
+      {
+        "model": "ViT-B/32",
+        "condition": "A",
+        "n_seeds": 3,
+        "mean_accuracy": 0.428,
+        "std_accuracy": 0.013856406460551031,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "B",
+        "n_seeds": 3,
+        "mean_accuracy": 0.244,
+        "std_accuracy": 0.0040000000000000036,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "C",
+        "n_seeds": 3,
+        "mean_accuracy": 0.36533333333333334,
+        "std_accuracy": 0.008326663997864539,
+        "chance_accuracy": 0.2
+      },
+      {
+        "model": "ViT-B/32",
+        "condition": "D",
+        "n_seeds": 3,
+        "mean_accuracy": 0.25866666666666666,
+        "std_accuracy": 0.00923760430703402,
+        "chance_accuracy": 0.2
+      }
+    ],
+    "effects": [
+      {
+        "model": "ViT-B/32",
+        "comparison": "layout_B_minus_A",
+        "n_seeds": 3,
+        "mean_delta": -0.184,
+        "std_delta": 0.010583005244258372,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "size_C_minus_A",
+        "n_seeds": 3,
+        "mean_delta": -0.06266666666666666,
+        "std_delta": 0.010066445913694343,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "combined_D_minus_A",
+        "n_seeds": 3,
+        "mean_delta": -0.1693333333333333,
+        "std_delta": 0.023094010767585053,
+        "negative_in_every_seed": true
+      },
+      {
+        "model": "ViT-B/32",
+        "comparison": "interaction_D_minus_B_minus_C_plus_A",
+        "n_seeds": 3,
+        "mean_delta": 0.07733333333333335,
+        "std_delta": 0.0061101009266077925,
+        "negative_in_every_seed": false
+      }
+    ],
+    "units": "fractions; multiply by 100 for percent or percentage-point effects",
+    "uncertainty": "sample SD across dataset seeds; not a confidence interval"
+  },
+  "config": {
+    "name": "fallback",
+    "output_dir": "outputs/fallback",
+    "dataset": {
+      "counts": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "seeds": [
+        17,
+        29,
+        43
+      ],
+      "images_per_count": 50,
+      "image_size": 224,
+      "base_radius": 16.0,
+      "variable_radius_range": [
+        0.65,
+        1.35
+      ],
+      "min_gap": 4.0,
+      "antialias": 4
+    },
+    "evaluation": {
+      "models": [
+        "ViT-B/32"
+      ],
+      "batch_size": 16,
+      "device": "auto",
+      "model_cache": "~/.cache/clip"
+    },
+    "analysis": {
+      "examples_per_group": 2
+    }
+  },
+  "package_sources": {
+    "clip": {
+      "url": "https://github.com/openai/CLIP.git",
+      "vcs_info": {
+        "commit_id": "a1d071733d7111c9c014f024669f959182114e33",
+        "requested_revision": "a1d071733d7111c9c014f024669f959182114e33",
+        "vcs": "git"
+      }
+    }
+  },
+  "weight_download_context": "Previously verified checkpoint cached locally; no new weight download required.",
+  "comparison_scope": "Fallback is separately validated. Its prediction scores and accuracy are not required to equal the full experiment, because sample size and batch size differ."
+}

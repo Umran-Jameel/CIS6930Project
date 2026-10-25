@@ -1,0 +1,5 @@
+model,seed,comparison,delta
+ViT-B/32,17,layout_B_minus_A,-0.39999999999999997
+ViT-B/32,17,size_C_minus_A,-0.19999999999999996
+ViT-B/32,17,combined_D_minus_A,-0.39999999999999997
+ViT-B/32,17,interaction_D_minus_B_minus_C_plus_A,0.19999999999999996

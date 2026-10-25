@@ -108,14 +108,11 @@ Winoground tests paired natural images and reordered captions
 \cite{thrush2022winoground}; ARO evaluates attributes, relations, and order
 \cite{yuksekgonul2023aro}. VL-CheckList organizes image--text diagnostics by
 objects, attributes, and relations, including size and location
-\cite{zhao2022checklist}. These studies motivate targeted tests beyond broad
-retrieval accuracy. SugarCrepe shows that unintended distractor properties can
-distort compositional evaluations \cite{hsieh2023sugarcrepe}, so controlled
-generation should not be equated with freedom from shortcuts.
-Following the diagnostic rationale of CLEVR \cite{johnson2017clevr}, the
-present study uses synthetic scenes to control known factors. Its narrower
-contribution is a matched geometry probe, with an explicit account of remaining
-area and spatial-template cues.
+\cite{zhao2022checklist}. SugarCrepe exposes distractor artifacts
+\cite{hsieh2023sugarcrepe}, motivating caution about unintended cues.
+Following CLEVR's synthetic-diagnostic rationale \cite{johnson2017clevr},
+our geometry probe controls known factors while acknowledging area and
+spatial-template shortcuts.
 
 \section{Method}
 \label{sec:method}
@@ -246,21 +243,22 @@ The official CLIP dependency is pinned to revision \texttt{a1d0717}
 Image generation and inference ran from clean project commit
 \texttt{db008dd}; plot margins were subsequently corrected at
 \texttt{9fdb208} without changing scores or numeric summaries.
-The complete pipeline took 827.70 seconds, including the initial L/14
-checkpoint download and excluding dependency installation. The smoke run took
-32.08 seconds on the same machine. The proposal named Colab as the planned
-environment; actual execution was local MPS. No model or dataset fallback was
-needed, and the separate fallback configuration has not been timed.
+The original pipeline took 827.70 seconds, including the first L/14 download;
+its smoke run took 32.08 seconds. A fresh local clone at \texttt{39d4bb5}
+on the same M2 took 1,031.21 seconds and reproduced all images, predictions, and result tables
+exactly. Its smoke run took 15.01 seconds. A separate 3,000-image B/32 fallback
+(batch 16) completed in 52.34 seconds, below two hours. Repeat/fallback weights
+were cached; timings exclude installation. Runs used local MPS instead of
+the planned Colab environment.
 
-The compact snapshot in \texttt{results/2026-10-22/} retains compressed
-per-image scores, geometry, configurations, checksums, and metrics.
-After installation, the headline command is
+The snapshot in \texttt{results/2026-10-22/} retains scores, geometry,
+configurations, checksums, and metrics. After installation, run
 \texttt{python run.py --config configs/full.json}.
-A fresh output directory is required for a repeat.
-Report assets and the additional descriptive slice are rebuilt by
-\texttt{python report/prepare\_report.py} from saved predictions, with no
-new inference. A clean-clone reproduction remains a separate finalization
-step and is not claimed here.
+Repeats require fresh output directories.
+\texttt{python report/prepare\_report.py} rebuilds report assets and the
+post hoc slice without new inference.
+The clean-clone README installation and eight tests passed;
+verification records are in \texttt{results/2026-10-25/}.
 
 \section{Results}
 \label{sec:results}
@@ -421,10 +419,9 @@ The envelope-based sampler also couples admissible positions to variable
 radii, even in B.
 
 \textbf{Rasterization and duplicated conditions.}
-An independent audit verified all 6,000 image hashes, dimensions, balanced
-cells, paired geometric controls, bounds, and non-overlap. A separate
-four-neighbor connected-component check recovered the correct count in all
-600 sampled rendered images. Continuous-area error was below
+Independent audits verified all image hashes, balanced cells, geometric
+controls, bounds, and non-overlap. Four-neighbor connected-component checks
+recovered correct counts in all 600 sampled images. Continuous-area error was below
 $4.3\times10^{-16}$ relative to its target.
 However, antialiasing does not guarantee equal raster area: the mean A--D
 within-quartet pixel-area spread was 0.59\%, with a maximum of 2.30\%.
@@ -450,9 +447,9 @@ Counting-aware fine-tuning \cite{paiss2023count}, dedicated counting systems
 vision--language architectures were not evaluated. They would answer questions
 about adaptation or comparative counting capability beyond this fixed-inference
 scope. Their omission limits the contribution to a diagnostic study, not a
-state-of-the-art claim. Neither the smaller-data nor B/16 fallback was used,
-because both proposed checkpoints completed and B/32's baseline exceeded the
-proposal's 30\% trigger.
+state-of-the-art claim. Neither fallback was needed for the main study:
+both checkpoints completed and B/32's baseline exceeded the 30\% trigger.
+The reduced-data fallback was later validated separately; B/16 remains untested.
 
 The most informative next experiment would prespecify a single-circle position
 sweep for L/14 and repeat it on fresh colors/seeds. This directly tests the
