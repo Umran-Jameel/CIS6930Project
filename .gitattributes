@@ -7,3 +7,6 @@ results/** -text
 # Preserve the upstream CVPR template verbatim, including its trailing spaces.
 report/CVPR_TEMPLATE_README.md whitespace=-blank-at-eol
 report/ieeenat_fullname.bst whitespace=-blank-at-eol
+
+# Treat generated PDFs as binary artifacts, including ASCII-encoded PDFs.
+*.pdf binary

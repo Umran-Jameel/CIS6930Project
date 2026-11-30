@@ -17,6 +17,7 @@ tokenizer, image transforms, and pretrained weights remain unchanged.
 | Analysis | New project code, AI-assisted | Per-seed metrics, paired condition deltas, sample SD, figures and examples |
 | Reproduction and documentation | New project code and text, AI-assisted | Configurations, run provenance, smoke/fallback commands, explanations |
 | Final report and literature review | New project text and analysis, AI-assisted | Primary-source research, scientific interpretation, count-specific failure analysis, post hoc counts-2–5 slice, tables and figures |
+| Presentation | New project slides and build source, AI-assisted | Ten-minute narrative, evidence-backed charts and evaluated-image examples, Q&A backups, pacing outline, PDF layout and verification |
 | Report typesetting template | Official CVPR author kit, revision recorded in `report/README.md` | Upstream style files used for the course report; report text and figures are project-specific |
 
 The scientific contribution is the controlled synthetic probe and its evaluation
@@ -48,6 +49,13 @@ records, and updated documentation and report provenance. The full repeat
 matched the original model scores exactly; the fallback was a separate timing
 and correctness validation. This remains AI-assisted execution and verification,
 not a claim of independent student review.
+
+On November 29, 2026, Codex created the presentation PDF and editable builder,
+selected original evaluated images with manifest-hash verification, drew charts
+from the saved result tables, added pacing allocations and Q&A backups, and
+visually checked the slides. A delegated agent independently audited the
+numeric claims and provenance. This did not involve new model inference or
+altering the saved results. See [the slide source and preparation guide](slides/README.md).
 
 **Execution and verification:** see [the validation record](docs/VALIDATION.md)
 for measured runs and [the data audit](docs/DATA_AUDIT.md) for image checks.

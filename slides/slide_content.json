@@ -1,0 +1,3444 @@
+{
+  "timed_slides": 12,
+  "backup_slides": 4,
+  "timed_seconds": 600,
+  "slides": [
+    {
+      "number": 1,
+      "title": "Can CLIP count when the picture changes?",
+      "seconds": 20,
+      "points": [
+        "Spatial arrangement and object size",
+        "Umran Jameel",
+        "CIS6930, Fall 2026"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Does changing geometry lower counting accuracy?",
+      "seconds": 40,
+      "points": [
+        "CLIP's counting weakness is already known.",
+        "Hypothesis: random placement and variable radii each lower accuracy.",
+        "Contribution: a paired evaluation of two unchanged CLIP checkpoints."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "CLIP ranks five captions for each image",
+      "seconds": 65,
+      "points": [
+        "Encoders turn images and captions into numeric vectors.",
+        "Normalize vectors and compare their cosine similarity.",
+        "Choose the caption with the largest score.",
+        "Pretraining aligns matching images and text.",
+        "Frozen weights throughout. No new loss, optimizer, or training."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Four matched images separate layout and size",
+      "seconds": 65,
+      "points": [
+        "A: grid, equal radii",
+        "B: random, equal radii",
+        "C: grid, variable radii",
+        "D: random, variable radii",
+        "Count, colors, and continuous circle area match within each quartet."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "6,000 images and three dataset seeds",
+      "seconds": 45,
+      "points": [
+        "Counts 1-5, four conditions, 100 examples per count/condition/seed.",
+        "Seeds 17, 29, and 43 generate different evaluation data.",
+        "ViT-B/32 and ViT-L/14 each score every image.",
+        "Accuracy = correct predictions / images. Uniform random expectation = 20%."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Both models lose accuracy under the manipulations",
+      "seconds": 60,
+      "points": [
+        "A is the highest-accuracy condition for each checkpoint.",
+        "Means and sample SD across three dataset seeds."
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Layout changes have the larger aggregate effect",
+      "seconds": 55,
+      "points": [
+        "Primary effects: B minus A for layout, C minus A for size.",
+        "Both effects are negative in every seed for each checkpoint.",
+        "SD describes paired seed differences. No significance claim."
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Average accuracy hides different count errors",
+      "seconds": 60,
+      "points": [
+        "The two checkpoints fail on different counts.",
+        "L/14's single-circle accuracy falls from 98.67% to 56.67% with random placement."
+      ]
+    },
+    {
+      "number": 9,
+      "title": "L/14's layout drop comes from single-circle images",
+      "seconds": 65,
+      "points": [
+        "All counts: -6.60 +/- 3.67 percentage points.",
+        "Post hoc counts 2-5: +2.25 +/- 2.65 percentage points.",
+        "The five caption choices remain unchanged.",
+        "The restricted slice explains the aggregate result without replacing it."
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Moving the circles can change the winning caption",
+      "seconds": 50,
+      "points": [
+        "Two-circle B/32 pair: A predicts 2, B predicts 4.",
+        "One-circle L/14 pair: A predicts 1, B predicts 3.",
+        "Examples illustrate errors. They do not estimate error frequency."
+      ]
+    },
+    {
+      "number": 11,
+      "title": "The result is limited to this synthetic probe",
+      "seconds": 45,
+      "points": [
+        "Foreground area increases with count.",
+        "Each count has one fixed grid template.",
+        "Only circles, counts 1-5, and one caption set.",
+        "Three seeds measure data variation, not training variation.",
+        "Next: a prespecified single-circle position sweep on fresh data."
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Aggregate losses need count-specific interpretation",
+      "seconds": 30,
+      "points": [
+        "Both manipulations lower five-count accuracy in every seed.",
+        "L/14's layout effect reverses when count one is excluded.",
+        "The paired probe reveals checkpoint-specific failure patterns."
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Reproduction and execution record",
+      "seconds": 0,
+      "points": []
+    },
+    {
+      "number": 14,
+      "title": "Area controls and the combined effect",
+      "seconds": 0,
+      "points": []
+    },
+    {
+      "number": 15,
+      "title": "Selected references",
+      "seconds": 0,
+      "points": []
+    },
+    {
+      "number": 16,
+      "title": "Contribution and AI assistance",
+      "seconds": 0,
+      "points": []
+    }
+  ],
+  "displayed_text": [
+    {
+      "page": 1,
+      "text": "CLIP counting probe",
+      "x": 64,
+      "top": 64,
+      "width": 1152,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 1,
+      "text": "Can CLIP count\nwhen the picture\nchanges?",
+      "x": 64,
+      "top": 150,
+      "width": 760,
+      "height": 210,
+      "size": 58
+    },
+    {
+      "page": 1,
+      "text": "Spatial arrangement and object size",
+      "x": 64,
+      "top": 425,
+      "width": 730,
+      "height": 28.0,
+      "size": 28
+    },
+    {
+      "page": 1,
+      "text": "Umran Jameel\nCIS6930, Fall 2026",
+      "x": 64,
+      "top": 536,
+      "width": 720,
+      "height": 55.92,
+      "size": 24
+    },
+    {
+      "page": 1,
+      "text": "One input from the synthetic probe",
+      "x": 840,
+      "top": 553,
+      "width": 352,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 1,
+      "text": "01 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 2,
+      "text": "Does changing geometry lower counting accuracy?",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 2,
+      "text": "[1] Radford et al., 2021   [2] Paiss et al., 2023",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 2,
+      "text": "02 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 2,
+      "text": "Prior work",
+      "x": 64,
+      "top": 177,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 2,
+      "text": "CLIP's counting weakness is already known.\nPaiss et al. improve counting with fine-tuning.",
+      "x": 64,
+      "top": 220,
+      "width": 1100,
+      "height": 72,
+      "size": 29
+    },
+    {
+      "page": 2,
+      "text": "Hypothesis",
+      "x": 64,
+      "top": 346,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 2,
+      "text": "Random placement and variable radii each lower accuracy.",
+      "x": 64,
+      "top": 389,
+      "width": 1120,
+      "height": 33.0,
+      "size": 33
+    },
+    {
+      "page": 2,
+      "text": "Project contribution: paired geometry tests with two frozen checkpoints.",
+      "x": 64,
+      "top": 543,
+      "width": 1100,
+      "height": 26.0,
+      "size": 26
+    },
+    {
+      "page": 3,
+      "text": "CLIP ranks five captions for each image",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 3,
+      "text": "[1, 3] Official preprocessing and tokenizer. Scores are cosine similarities.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 3,
+      "text": "03 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 3,
+      "text": "1  Encode",
+      "x": 64,
+      "top": 174,
+      "width": 570,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "Turn the image and each caption into numeric vectors.",
+      "x": 64,
+      "top": 215,
+      "width": 570,
+      "height": 58.25,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "2  Compare",
+      "x": 64,
+      "top": 294,
+      "width": 570,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "Normalize vector lengths, then take their dot product.",
+      "x": 64,
+      "top": 335,
+      "width": 570,
+      "height": 58.25,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "3  Select",
+      "x": 64,
+      "top": 414,
+      "width": 570,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "The largest cosine score supplies the predicted count.",
+      "x": 64,
+      "top": 455,
+      "width": 570,
+      "height": 58.25,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "Pretraining aligns matching images and text.",
+      "x": 64,
+      "top": 541,
+      "width": 620,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 3,
+      "text": "Frozen weights. No new loss or optimizer.",
+      "x": 64,
+      "top": 600,
+      "width": 620,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 3,
+      "text": "ViT-B/32\nTrue count: 2",
+      "x": 944,
+      "top": 204,
+      "width": 270,
+      "height": 53.59,
+      "size": 23
+    },
+    {
+      "page": 3,
+      "text": "one circle",
+      "x": 748,
+      "top": 344,
+      "width": 285,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "0.2599",
+      "x": 1050,
+      "top": 344,
+      "width": 166,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "two circles",
+      "x": 748,
+      "top": 393,
+      "width": 285,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "0.2958",
+      "x": 1050,
+      "top": 393,
+      "width": 166,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "three circles",
+      "x": 748,
+      "top": 442,
+      "width": 285,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "0.2878",
+      "x": 1050,
+      "top": 442,
+      "width": 166,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "four circles",
+      "x": 748,
+      "top": 491,
+      "width": 285,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "0.2881",
+      "x": 1050,
+      "top": 491,
+      "width": 166,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "five circles",
+      "x": 748,
+      "top": 540,
+      "width": 285,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 3,
+      "text": "0.2810",
+      "x": 1050,
+      "top": 540,
+      "width": 166,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 4,
+      "text": "Four matched images separate layout and size",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 4,
+      "text": "All circles remain in bounds and non-overlapping. Continuous area matches within each quartet.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 4,
+      "text": "04 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 4,
+      "text": "A",
+      "x": 64,
+      "top": 174,
+      "width": 262,
+      "height": 34.0,
+      "size": 34
+    },
+    {
+      "page": 4,
+      "text": "Grid / equal",
+      "x": 64,
+      "top": 222,
+      "width": 262,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 4,
+      "text": "B",
+      "x": 358,
+      "top": 174,
+      "width": 262,
+      "height": 34.0,
+      "size": 34
+    },
+    {
+      "page": 4,
+      "text": "Random / equal",
+      "x": 358,
+      "top": 222,
+      "width": 262,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 4,
+      "text": "C",
+      "x": 652,
+      "top": 174,
+      "width": 262,
+      "height": 34.0,
+      "size": 34
+    },
+    {
+      "page": 4,
+      "text": "Grid / variable",
+      "x": 652,
+      "top": 222,
+      "width": 262,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 4,
+      "text": "D",
+      "x": 946,
+      "top": 174,
+      "width": 262,
+      "height": 34.0,
+      "size": 34
+    },
+    {
+      "page": 4,
+      "text": "Random / variable",
+      "x": 946,
+      "top": 222,
+      "width": 262,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 4,
+      "text": "Layout effect: B minus A",
+      "x": 64,
+      "top": 572,
+      "width": 550,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 4,
+      "text": "Size effect: C minus A",
+      "x": 664,
+      "top": 572,
+      "width": 550,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 4,
+      "text": "Count and colors stay the same in A-D.",
+      "x": 64,
+      "top": 620,
+      "width": 1152,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 5,
+      "text": "6,000 images and three dataset seeds",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 5,
+      "text": "Three seeds vary generated data. The pretrained models do not train again.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 5,
+      "text": "05 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 5,
+      "text": "5 counts \u00d7 4 conditions \u00d7 100 examples \u00d7 3 seeds",
+      "x": 64,
+      "top": 184,
+      "width": 1152,
+      "height": 31.0,
+      "size": 31
+    },
+    {
+      "page": 5,
+      "text": "6,000",
+      "x": 64,
+      "top": 281,
+      "width": 510,
+      "height": 76.0,
+      "size": 76
+    },
+    {
+      "page": 5,
+      "text": "generated images",
+      "x": 64,
+      "top": 382,
+      "width": 510,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 5,
+      "text": "12,000",
+      "x": 664,
+      "top": 281,
+      "width": 550,
+      "height": 76.0,
+      "size": 76
+    },
+    {
+      "page": 5,
+      "text": "predictions across both checkpoints",
+      "x": 664,
+      "top": 382,
+      "width": 550,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 5,
+      "text": "ViT-B/32 and ViT-L/14",
+      "x": 64,
+      "top": 475,
+      "width": 1152,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 5,
+      "text": "Accuracy = correct / total\nUniform random choice among five captions: 20%",
+      "x": 64,
+      "top": 542,
+      "width": 1152,
+      "height": 70,
+      "size": 27
+    },
+    {
+      "page": 6,
+      "text": "Both models lose accuracy under the manipulations",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 6,
+      "text": "Accuracy (%), mean \u00b1 sample SD over seeds 17, 29, 43. Dotted line: 20% uniform random.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 6,
+      "text": "06 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 6,
+      "text": "ViT-B/32",
+      "x": 64,
+      "top": 172,
+      "width": 550,
+      "height": 30.0,
+      "size": 30
+    },
+    {
+      "page": 6,
+      "text": "0",
+      "x": 96.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "20",
+      "x": 194.33333333333331,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "40",
+      "x": 292.66666666666663,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "60",
+      "x": 391.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "A",
+      "x": 64,
+      "top": 263,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "43.60 \u00b1 1.56",
+      "x": 424,
+      "top": 264,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "B",
+      "x": 64,
+      "top": 340,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "25.07 \u00b1 0.12",
+      "x": 424,
+      "top": 341,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "C",
+      "x": 64,
+      "top": 417,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "37.40 \u00b1 2.71",
+      "x": 424,
+      "top": 418,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "D",
+      "x": 64,
+      "top": 494,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "26.00 \u00b1 0.72",
+      "x": 424,
+      "top": 495,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "Accuracy (%)",
+      "x": 168,
+      "top": 620,
+      "width": 280,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 6,
+      "text": "ViT-L/14",
+      "x": 664,
+      "top": 172,
+      "width": 550,
+      "height": 30.0,
+      "size": 30
+    },
+    {
+      "page": 6,
+      "text": "0",
+      "x": 696.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "20",
+      "x": 794.3333333333334,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "40",
+      "x": 892.6666666666666,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "60",
+      "x": 991.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 6,
+      "text": "A",
+      "x": 664,
+      "top": 263,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "46.07 \u00b1 1.10",
+      "x": 1024,
+      "top": 264,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "B",
+      "x": 664,
+      "top": 340,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "39.47 \u00b1 2.61",
+      "x": 1024,
+      "top": 341,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "C",
+      "x": 664,
+      "top": 417,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "45.07 \u00b1 1.14",
+      "x": 1024,
+      "top": 418,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "D",
+      "x": 664,
+      "top": 494,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 6,
+      "text": "38.00 \u00b1 1.06",
+      "x": 1024,
+      "top": 495,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 6,
+      "text": "Accuracy (%)",
+      "x": 768,
+      "top": 620,
+      "width": 280,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "Layout changes have the larger aggregate effect",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 7,
+      "text": "Effect in percentage points. Error bars are sample SD of paired seed differences, not a confidence interval.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 7,
+      "text": "07 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 7,
+      "text": "-20",
+      "x": 595.0769230769231,
+      "top": 550,
+      "width": 50,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "-15",
+      "x": 708.5384615384615,
+      "top": 550,
+      "width": 50,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "-10",
+      "x": 822.0,
+      "top": 550,
+      "width": 50,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "-5",
+      "x": 935.4615384615385,
+      "top": 550,
+      "width": 50,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "0",
+      "x": 1048.923076923077,
+      "top": 550,
+      "width": 50,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 7,
+      "text": "Layout: B minus A",
+      "x": 64,
+      "top": 237,
+      "width": 435,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 7,
+      "text": "ViT-B/32  -18.53 \u00b1 1.45",
+      "x": 64,
+      "top": 281,
+      "width": 445,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "ViT-L/14  -6.60 \u00b1 3.67",
+      "x": 64,
+      "top": 348,
+      "width": 445,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "Size: C minus A",
+      "x": 64,
+      "top": 415,
+      "width": 435,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 7,
+      "text": "ViT-B/32  -6.20 \u00b1 1.56",
+      "x": 64,
+      "top": 459,
+      "width": 445,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "ViT-L/14  -1.00 \u00b1 0.20",
+      "x": 64,
+      "top": 526,
+      "width": 445,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "Lower accuracy than A",
+      "x": 590,
+      "top": 591,
+      "width": 550,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "Both primary effects are negative in every seed.",
+      "x": 64,
+      "top": 621,
+      "width": 1152,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 8,
+      "text": "Average accuracy hides different count errors",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 8,
+      "text": "Per-count accuracy (%), mean \u00b1 sample SD. Each count/condition has 100 images per seed.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 8,
+      "text": "08 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 8,
+      "text": "ViT-B/32",
+      "x": 64,
+      "top": 168,
+      "width": 550,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "0",
+      "x": 64,
+      "top": 505.1363636363636,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "20",
+      "x": 64,
+      "top": 453.6818181818182,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "40",
+      "x": 64,
+      "top": 402.22727272727275,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "60",
+      "x": 64,
+      "top": 350.77272727272725,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "80",
+      "x": 64,
+      "top": 299.3181818181818,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "100",
+      "x": 64,
+      "top": 247.86363636363637,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "1",
+      "x": 120.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "2",
+      "x": 235.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "3",
+      "x": 350.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "4",
+      "x": 465.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "5",
+      "x": 580.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "True count",
+      "x": 289,
+      "top": 588,
+      "width": 300,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 8,
+      "text": "ViT-L/14",
+      "x": 664,
+      "top": 168,
+      "width": 550,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "0",
+      "x": 664,
+      "top": 505.1363636363636,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "20",
+      "x": 664,
+      "top": 453.6818181818182,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "40",
+      "x": 664,
+      "top": 402.22727272727275,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "60",
+      "x": 664,
+      "top": 350.77272727272725,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "80",
+      "x": 664,
+      "top": 299.3181818181818,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "100",
+      "x": 664,
+      "top": 247.86363636363637,
+      "width": 56,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 8,
+      "text": "1",
+      "x": 720.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "2",
+      "x": 835.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "3",
+      "x": 950.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "4",
+      "x": 1065.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "5",
+      "x": 1180.0,
+      "top": 548,
+      "width": 40,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "True count",
+      "x": 889,
+      "top": 588,
+      "width": 300,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 8,
+      "text": "Both plots: A = grid/equal (blue), B = random/equal (orange)",
+      "x": 64,
+      "top": 211,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 8,
+      "text": "L/14 at count 1: 98.67% in A, 56.67% in B",
+      "x": 64,
+      "top": 628,
+      "width": 1152,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 9,
+      "text": "L/14's layout drop comes from single-circle images",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 9,
+      "text": "Mean \u00b1 sample SD over three seeds. The post hoc slice retains all five caption choices.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 9,
+      "text": "09 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 9,
+      "text": "L/14 true counts",
+      "x": 74,
+      "top": 202,
+      "width": 340,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Analysis",
+      "x": 434,
+      "top": 202,
+      "width": 270,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Layout: B minus A",
+      "x": 724,
+      "top": 202,
+      "width": 482,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Counts 1-5",
+      "x": 74,
+      "top": 285,
+      "width": 340,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "main",
+      "x": 434,
+      "top": 285,
+      "width": 270,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "-6.60 \u00b1 3.67 pp",
+      "x": 724,
+      "top": 285,
+      "width": 482,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Counts 2-5",
+      "x": 74,
+      "top": 368,
+      "width": 340,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "post hoc",
+      "x": 434,
+      "top": 368,
+      "width": 270,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "+2.25 \u00b1 2.65 pp",
+      "x": 724,
+      "top": 368,
+      "width": 482,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Single-circle placement contributes -8.40 pp\nto the full five-count average.",
+      "x": 64,
+      "top": 487,
+      "width": 1145,
+      "height": 76,
+      "size": 31
+    },
+    {
+      "page": 9,
+      "text": "B/32 still loses 22.33 \u00b1 1.46 pp on counts 2-5.",
+      "x": 64,
+      "top": 606,
+      "width": 1152,
+      "height": 26.0,
+      "size": 26
+    },
+    {
+      "page": 10,
+      "text": "Moving the circles can change the winning caption",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 10,
+      "text": "Seed 17, example 0000 for each count. These are illustrative pairs, not an estimate of error frequency.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 10,
+      "text": "10 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 10,
+      "text": "ViT-B/32 / A",
+      "x": 64,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "True: 2",
+      "x": 64,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "Predicted: 2",
+      "x": 64,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 10,
+      "text": "ViT-B/32 / B",
+      "x": 358,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "True: 2",
+      "x": 358,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "Predicted: 4",
+      "x": 358,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 10,
+      "text": "ViT-L/14 / A",
+      "x": 652,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "True: 1",
+      "x": 652,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "Predicted: 1",
+      "x": 652,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 10,
+      "text": "ViT-L/14 / B",
+      "x": 946,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "True: 1",
+      "x": 946,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
+    },
+    {
+      "page": 10,
+      "text": "Predicted: 3",
+      "x": 946,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 11,
+      "text": "The result is limited to this synthetic probe",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 11,
+      "text": "Area is exact in continuous geometry and approximate after rasterization.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 11,
+      "text": "11 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 11,
+      "text": "Area cue",
+      "x": 64,
+      "top": 177,
+      "width": 265,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 11,
+      "text": "Total foreground area still increases with count.",
+      "x": 350,
+      "top": 177,
+      "width": 860,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 11,
+      "text": "Template cue",
+      "x": 64,
+      "top": 266,
+      "width": 265,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 11,
+      "text": "Each count has one repeated fixed grid.",
+      "x": 350,
+      "top": 266,
+      "width": 860,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 11,
+      "text": "Scope",
+      "x": 64,
+      "top": 355,
+      "width": 265,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 11,
+      "text": "Only circles, counts 1-5, and one caption set.",
+      "x": 350,
+      "top": 355,
+      "width": 860,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 11,
+      "text": "Uncertainty",
+      "x": 64,
+      "top": 444,
+      "width": 265,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 11,
+      "text": "Three seeds vary the data, not model training.",
+      "x": 350,
+      "top": 444,
+      "width": 860,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 11,
+      "text": "Next test",
+      "x": 64,
+      "top": 563,
+      "width": 265,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 11,
+      "text": "A prespecified single-circle position sweep\nwith fresh colors and seeds.",
+      "x": 350,
+      "top": 563,
+      "width": 850,
+      "height": 62.910000000000004,
+      "size": 27
+    },
+    {
+      "page": 12,
+      "text": "Aggregate losses need count-specific interpretation",
+      "x": 64,
+      "top": 56,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 12,
+      "text": "12 / 12",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 12,
+      "text": "1",
+      "x": 64,
+      "top": 185,
+      "width": 80,
+      "height": 42.0,
+      "size": 42
+    },
+    {
+      "page": 12,
+      "text": "Both manipulations lower five-count accuracy in every seed.",
+      "x": 170,
+      "top": 188,
+      "width": 1020,
+      "height": 32.0,
+      "size": 32
+    },
+    {
+      "page": 12,
+      "text": "2",
+      "x": 64,
+      "top": 320,
+      "width": 80,
+      "height": 42.0,
+      "size": 42
+    },
+    {
+      "page": 12,
+      "text": "L/14's layout effect reverses when count one is excluded.",
+      "x": 170,
+      "top": 323,
+      "width": 1020,
+      "height": 32.0,
+      "size": 32
+    },
+    {
+      "page": 12,
+      "text": "3",
+      "x": 64,
+      "top": 455,
+      "width": 80,
+      "height": 42.0,
+      "size": 42
+    },
+    {
+      "page": 12,
+      "text": "The paired probe reveals checkpoint-specific failure patterns.",
+      "x": 170,
+      "top": 458,
+      "width": 1020,
+      "height": 32.0,
+      "size": 32
+    },
+    {
+      "page": 12,
+      "text": "Questions",
+      "x": 64,
+      "top": 615,
+      "width": 1152,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 13,
+      "text": "Backup",
+      "x": 64,
+      "top": 24,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 13,
+      "text": "Reproduction and execution record",
+      "x": 64,
+      "top": 62,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 13,
+      "text": "Same Apple M2 / MPS, 24 GB, float32. Cached checkpoints. Pipeline times exclude installation.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 13,
+      "text": "B1 / 4",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 13,
+      "text": "Validation run",
+      "x": 74,
+      "top": 186,
+      "width": 350,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Images",
+      "x": 444,
+      "top": 186,
+      "width": 165,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Model predictions",
+      "x": 629,
+      "top": 186,
+      "width": 300,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Time",
+      "x": 949,
+      "top": 186,
+      "width": 257,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Smoke repeat",
+      "x": 74,
+      "top": 249,
+      "width": 350,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "20",
+      "x": 444,
+      "top": 249,
+      "width": 165,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "20",
+      "x": 629,
+      "top": 249,
+      "width": 300,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "15.01 s",
+      "x": 949,
+      "top": 249,
+      "width": 257,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Full repeat",
+      "x": 74,
+      "top": 312,
+      "width": 350,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "6,000",
+      "x": 444,
+      "top": 312,
+      "width": 165,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "12,000",
+      "x": 629,
+      "top": 312,
+      "width": 300,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "1,031.21 s",
+      "x": 949,
+      "top": 312,
+      "width": 257,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Reduced fallback",
+      "x": 74,
+      "top": 375,
+      "width": 350,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "3,000",
+      "x": 444,
+      "top": 375,
+      "width": 165,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "3,000",
+      "x": 629,
+      "top": 375,
+      "width": 300,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "52.34 s",
+      "x": 949,
+      "top": 375,
+      "width": 257,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 13,
+      "text": "Fresh local clone and new environment: all eight tests passed.",
+      "x": 64,
+      "top": 472,
+      "width": 1152,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 13,
+      "text": "Full repeat: all 60,000 cosine values and scientific tables match exactly.",
+      "x": 64,
+      "top": 530,
+      "width": 1152,
+      "height": 26.0,
+      "size": 26
+    },
+    {
+      "page": 13,
+      "text": "Original run: db008dd. Clean repeat: 39d4bb5. CLIP source: a1d0717.",
+      "x": 64,
+      "top": 605,
+      "width": 1152,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 14,
+      "text": "Backup",
+      "x": 64,
+      "top": 24,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 14,
+      "text": "Area controls and the combined effect",
+      "x": 64,
+      "top": 62,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 14,
+      "text": "Mean \u00b1 sample SD over three dataset seeds. Interaction is exploratory.",
+      "x": 64,
+      "top": 680,
+      "width": 1065,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 14,
+      "text": "B2 / 4",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 14,
+      "text": "Variable radii preserve \u03a3 radius\u00b2 = n \u00d7 16\u00b2 within each quartet.",
+      "x": 64,
+      "top": 169,
+      "width": 1152,
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 14,
+      "text": "Count 1: A = C and B = D. Raster area can differ slightly.",
+      "x": 64,
+      "top": 222,
+      "width": 1152,
+      "height": 26.0,
+      "size": 26
+    },
+    {
+      "page": 14,
+      "text": "Effect (pp)",
+      "x": 74,
+      "top": 312,
+      "width": 420,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "ViT-B/32",
+      "x": 514,
+      "top": 312,
+      "width": 330,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "ViT-L/14",
+      "x": 864,
+      "top": 312,
+      "width": 342,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "B - A",
+      "x": 74,
+      "top": 364,
+      "width": 420,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-18.53 \u00b1 1.45",
+      "x": 514,
+      "top": 364,
+      "width": 330,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-6.60 \u00b1 3.67",
+      "x": 864,
+      "top": 364,
+      "width": 342,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "C - A",
+      "x": 74,
+      "top": 416,
+      "width": 420,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-6.20 \u00b1 1.56",
+      "x": 514,
+      "top": 416,
+      "width": 330,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-1.00 \u00b1 0.20",
+      "x": 864,
+      "top": 416,
+      "width": 342,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "D - A",
+      "x": 74,
+      "top": 468,
+      "width": 420,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-17.60 \u00b1 2.27",
+      "x": 514,
+      "top": 468,
+      "width": 330,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-8.07 \u00b1 2.00",
+      "x": 864,
+      "top": 468,
+      "width": 342,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "D - B - C + A",
+      "x": 74,
+      "top": 520,
+      "width": 420,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "+7.13 \u00b1 2.19",
+      "x": 514,
+      "top": 520,
+      "width": 330,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "-0.47 \u00b1 1.68",
+      "x": 864,
+      "top": 520,
+      "width": 342,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 14,
+      "text": "B/32: D = 26.00% versus B = 25.07%. Combined changes do not always compound.",
+      "x": 64,
+      "top": 599,
+      "width": 1152,
+      "height": 23.0,
+      "size": 23
+    },
+    {
+      "page": 15,
+      "text": "Backup",
+      "x": 64,
+      "top": 24,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "Selected references",
+      "x": 64,
+      "top": 62,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 15,
+      "text": "B3 / 4",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 15,
+      "text": "[1] Radford et al.  Learning Transferable Visual Models From Natural Language Supervision",
+      "x": 64,
+      "top": 165,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 15,
+      "text": "ICML 2021",
+      "x": 64,
+      "top": 195.0,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "[2] Paiss et al.  Teaching CLIP to Count to Ten",
+      "x": 64,
+      "top": 256,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 15,
+      "text": "ICCV 2023",
+      "x": 64,
+      "top": 286.0,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "[3] OpenAI  Official CLIP implementation and pretrained checkpoints",
+      "x": 64,
+      "top": 347,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 15,
+      "text": "Pinned revision a1d071733d7111c9c014f024669f959182114e33",
+      "x": 64,
+      "top": 377.0,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "[4] Yuksekgonul et al.  When and why vision-language models behave like bags-of-words",
+      "x": 64,
+      "top": 438,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 15,
+      "text": "ICLR 2023",
+      "x": 64,
+      "top": 468.0,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "[5] Thrush et al.  Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality",
+      "x": 64,
+      "top": 529,
+      "width": 1152,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 15,
+      "text": "CVPR 2022",
+      "x": 64,
+      "top": 559.0,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 15,
+      "text": "The final report contains 14 research papers plus the official implementation.",
+      "x": 64,
+      "top": 632,
+      "width": 1152,
+      "height": 19.0,
+      "size": 19
+    },
+    {
+      "page": 16,
+      "text": "Backup",
+      "x": 64,
+      "top": 24,
+      "width": 1152,
+      "height": 17.0,
+      "size": 17
+    },
+    {
+      "page": 16,
+      "text": "Contribution and AI assistance",
+      "x": 64,
+      "top": 62,
+      "width": 1152,
+      "height": 38.0,
+      "size": 38
+    },
+    {
+      "page": 16,
+      "text": "B4 / 4",
+      "x": 1120,
+      "top": 680,
+      "width": 96,
+      "height": 15.0,
+      "size": 15
+    },
+    {
+      "page": 16,
+      "text": "Existing work",
+      "x": 64,
+      "top": 176,
+      "width": 310,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 16,
+      "text": "OpenAI CLIP encoders, tokenizer, preprocessing, and pretrained weights.",
+      "x": 390,
+      "top": 176,
+      "width": 820,
+      "height": 58.25,
+      "size": 25
+    },
+    {
+      "page": 16,
+      "text": "Project work",
+      "x": 64,
+      "top": 293,
+      "width": 310,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 16,
+      "text": "The paired synthetic probe, scoring harness, controlled ablations, audits, and count-specific failure analysis.",
+      "x": 390,
+      "top": 293,
+      "width": 820,
+      "height": 58.25,
+      "size": 25
+    },
+    {
+      "page": 16,
+      "text": "AI assistance",
+      "x": 64,
+      "top": 423,
+      "width": 310,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 16,
+      "text": "ChatGPT helped scope the design and proposal. Codex and delegated agents implemented code, ran and audited experiments, researched and drafted the report, and created these slides.",
+      "x": 390,
+      "top": 423,
+      "width": 820,
+      "height": 87.84,
+      "size": 24
+    },
+    {
+      "page": 16,
+      "text": "All model scores come from recorded inference. Independent student review is not claimed.",
+      "x": 64,
+      "top": 620,
+      "width": 1152,
+      "height": 21.0,
+      "size": 21
+    }
+  ],
+  "accuracy": [
+    {
+      "model": "ViT-B/32",
+      "condition": "A",
+      "n_seeds": "3",
+      "mean_accuracy": "0.436",
+      "std_accuracy": "0.015620499351813323",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "B",
+      "n_seeds": "3",
+      "mean_accuracy": "0.25066666666666665",
+      "std_accuracy": "0.0011547005383792525",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "C",
+      "n_seeds": "3",
+      "mean_accuracy": "0.374",
+      "std_accuracy": "0.02705549851693739",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-B/32",
+      "condition": "D",
+      "n_seeds": "3",
+      "mean_accuracy": "0.26",
+      "std_accuracy": "0.007211102550927985",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-L/14",
+      "condition": "A",
+      "n_seeds": "3",
+      "mean_accuracy": "0.46066666666666667",
+      "std_accuracy": "0.011015141094572214",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-L/14",
+      "condition": "B",
+      "n_seeds": "3",
+      "mean_accuracy": "0.39466666666666667",
+      "std_accuracy": "0.026102362600602516",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-L/14",
+      "condition": "C",
+      "n_seeds": "3",
+      "mean_accuracy": "0.45066666666666666",
+      "std_accuracy": "0.011372481406154664",
+      "chance_accuracy": "0.2"
+    },
+    {
+      "model": "ViT-L/14",
+      "condition": "D",
+      "n_seeds": "3",
+      "mean_accuracy": "0.38",
+      "std_accuracy": "0.010583005244258372",
+      "chance_accuracy": "0.2"
+    }
+  ],
+  "effects": [
+    {
+      "model": "ViT-B/32",
+      "comparison": "layout_B_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.18533333333333332",
+      "std_delta": "0.014468356276140484",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "size_C_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.062",
+      "std_delta": "0.015620499351813323",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "combined_D_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.176",
+      "std_delta": "0.022715633383201116",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-B/32",
+      "comparison": "interaction_D_minus_B_minus_C_plus_A",
+      "n_seeds": "3",
+      "mean_delta": "0.07133333333333335",
+      "std_delta": "0.0219393102292058",
+      "negative_in_every_seed": "False"
+    },
+    {
+      "model": "ViT-L/14",
+      "comparison": "layout_B_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.06600000000000002",
+      "std_delta": "0.036660605559646724",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-L/14",
+      "comparison": "size_C_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.010000000000000009",
+      "std_delta": "0.0020000000000000018",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-L/14",
+      "comparison": "combined_D_minus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.08066666666666668",
+      "std_delta": "0.020033305601755643",
+      "negative_in_every_seed": "True"
+    },
+    {
+      "model": "ViT-L/14",
+      "comparison": "interaction_D_minus_B_minus_C_plus_A",
+      "n_seeds": "3",
+      "mean_delta": "-0.004666666666666652",
+      "std_delta": "0.01677299416721215",
+      "negative_in_every_seed": "False"
+    }
+  ],
+  "report_evidence": {
+    "primary_accuracy_percent_by_seed": {
+      "ViT-B/32": {
+        "A": [
+          42.8,
+          45.4,
+          42.6
+        ],
+        "B": [
+          25.0,
+          25.2,
+          25.0
+        ],
+        "C": [
+          37.6,
+          40.0,
+          34.6
+        ],
+        "D": [
+          26.2,
+          25.2,
+          26.6
+        ]
+      },
+      "ViT-L/14": {
+        "A": [
+          46.8,
+          46.6,
+          44.8
+        ],
+        "B": [
+          37.0,
+          39.2,
+          42.2
+        ],
+        "C": [
+          46.0,
+          45.4,
+          43.8
+        ],
+        "D": [
+          36.8,
+          38.4,
+          38.8
+        ]
+      }
+    },
+    "primary_effects_pp_by_seed": {
+      "ViT-B/32": {
+        "B-A": [
+          -17.799999999999997,
+          -20.2,
+          -17.6
+        ],
+        "C-A": [
+          -5.199999999999996,
+          -5.399999999999999,
+          -8.0
+        ],
+        "D-A": [
+          -16.599999999999998,
+          -20.2,
+          -16.0
+        ],
+        "D-B-C+A": [
+          6.3999999999999915,
+          5.399999999999999,
+          9.600000000000001
+        ]
+      },
+      "ViT-L/14": {
+        "B-A": [
+          -9.799999999999997,
+          -7.399999999999999,
+          -2.5999999999999943
+        ],
+        "C-A": [
+          -0.7999999999999972,
+          -1.2000000000000028,
+          -1.0
+        ],
+        "D-A": [
+          -10.0,
+          -8.200000000000003,
+          -6.0
+        ],
+        "D-B-C+A": [
+          0.5999999999999943,
+          0.3999999999999986,
+          -2.4000000000000057
+        ]
+      }
+    },
+    "post_hoc_counts_2_to_5_accuracy_percent_by_seed": {
+      "ViT-B/32": {
+        "A": [
+          52.5,
+          55.0,
+          53.0
+        ],
+        "B": [
+          31.25,
+          31.0,
+          31.25
+        ],
+        "C": [
+          46.0,
+          48.25,
+          43.0
+        ],
+        "D": [
+          32.75,
+          31.0,
+          33.25
+        ]
+      },
+      "ViT-L/14": {
+        "A": [
+          33.75,
+          33.5,
+          31.5
+        ],
+        "B": [
+          34.0,
+          34.75,
+          36.75
+        ],
+        "C": [
+          32.75,
+          32.0,
+          30.25
+        ],
+        "D": [
+          33.75,
+          33.75,
+          32.5
+        ]
+      }
+    },
+    "post_hoc_candidate_counts_unchanged": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "seed_order": [
+      17,
+      29,
+      43
+    ],
+    "per_count_accuracy_percent": {
+      "ViT-B/32": {
+        "A": [
+          4.0,
+          92.33333333333333,
+          0.0,
+          99.66666666666667,
+          22.0
+        ],
+        "B": [
+          0.6666666666666666,
+          24.0,
+          0.0,
+          96.33333333333333,
+          4.333333333333333
+        ],
+        "C": [
+          4.0,
+          57.333333333333336,
+          1.0,
+          99.0,
+          25.666666666666668
+        ],
+        "D": [
+          0.6666666666666666,
+          29.333333333333332,
+          0.0,
+          96.33333333333333,
+          3.6666666666666665
+        ]
+      },
+      "ViT-L/14": {
+        "A": [
+          98.66666666666667,
+          2.3333333333333335,
+          29.666666666666668,
+          99.66666666666667,
+          0.0
+        ],
+        "B": [
+          56.666666666666664,
+          15.333333333333334,
+          35.666666666666664,
+          88.0,
+          1.6666666666666667
+        ],
+        "C": [
+          98.66666666666667,
+          1.0,
+          26.666666666666668,
+          99.0,
+          0.0
+        ],
+        "D": [
+          56.666666666666664,
+          16.333333333333332,
+          50.0,
+          66.66666666666667,
+          0.3333333333333333
+        ]
+      }
+    },
+    "baseline_confusion_counts": {
+      "ViT-B/32": [
+        [
+          12,
+          285,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          277,
+          5,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          300,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          299,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          234,
+          66
+        ]
+      ],
+      "ViT-L/14": [
+        [
+          296,
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          285,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          89,
+          211,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          299,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          300,
+          0
+        ]
+      ]
+    },
+    "selected_failure_examples": [
+      {
+        "image_id": "seed17_count2_example0000_A",
+        "pair_id": "seed17_count2_example0000",
+        "image_path": "dataset/images/seed17/A/seed17_count2_example0000_A.png",
+        "seed": "17",
+        "count": "2",
+        "condition": "A",
+        "layout": "fixed",
+        "size": "constant",
+        "model": "ViT-B/32",
+        "predicted_count": "2",
+        "correct": "1",
+        "score_1": "0.2650550603866577",
+        "score_2": "0.29639941453933716",
+        "score_3": "0.2930949926376343",
+        "score_4": "0.29286831617355347",
+        "score_5": "0.28557905554771423"
+      },
+      {
+        "image_id": "seed17_count2_example0000_B",
+        "pair_id": "seed17_count2_example0000",
+        "image_path": "dataset/images/seed17/B/seed17_count2_example0000_B.png",
+        "seed": "17",
+        "count": "2",
+        "condition": "B",
+        "layout": "random",
+        "size": "constant",
+        "model": "ViT-B/32",
+        "predicted_count": "4",
+        "correct": "0",
+        "score_1": "0.2720065116882324",
+        "score_2": "0.2989608645439148",
+        "score_3": "0.2940770983695984",
+        "score_4": "0.30344098806381226",
+        "score_5": "0.30050572752952576"
+      },
+      {
+        "image_id": "seed17_count1_example0000_A",
+        "pair_id": "seed17_count1_example0000",
+        "image_path": "dataset/images/seed17/A/seed17_count1_example0000_A.png",
+        "seed": "17",
+        "count": "1",
+        "condition": "A",
+        "layout": "fixed",
+        "size": "constant",
+        "model": "ViT-L/14",
+        "predicted_count": "1",
+        "correct": "1",
+        "score_1": "0.247354656457901",
+        "score_2": "0.23778194189071655",
+        "score_3": "0.24051479995250702",
+        "score_4": "0.23454904556274414",
+        "score_5": "0.21729835867881775"
+      },
+      {
+        "image_id": "seed17_count1_example0000_B",
+        "pair_id": "seed17_count1_example0000",
+        "image_path": "dataset/images/seed17/B/seed17_count1_example0000_B.png",
+        "seed": "17",
+        "count": "1",
+        "condition": "B",
+        "layout": "random",
+        "size": "constant",
+        "model": "ViT-L/14",
+        "predicted_count": "3",
+        "correct": "0",
+        "score_1": "0.2362346649169922",
+        "score_2": "0.23729346692562103",
+        "score_3": "0.2377101182937622",
+        "score_4": "0.2329196035861969",
+        "score_5": "0.21475154161453247"
+      }
+    ],
+    "report_data_audit": {
+      "checked_rendered_images": 600,
+      "sample_rule": "example indices 0,10,...,90 in each seed/count/condition",
+      "coverage_threshold": 0.5,
+      "component_neighbors": 4,
+      "max_relative_continuous_area_error": 4.240739575284689e-16,
+      "mean_within_quartet_raster_spread_percent": 0.5924086843998403,
+      "max_within_quartet_raster_spread_percent": 2.3002862868750418,
+      "unique_png_hashes": 5398
+    },
+    "selection_rule": "seed17, example0000 for count2 B/32 and count1 L/14; show A/B; illustrative, not random error sampling",
+    "snapshot_sha256sums_sha256": "a3f6c8a972a3973ec542e781c1986933819cdc3c2fea937248de8731112d0b55",
+    "report_analysis_source_sha256": "d5a697fa39dc7a8acb66467afa87fa455cd9c6b0b436c041e885418e6c9b6dc4"
+  },
+  "used_images": {
+    "seed29_count5_example0012_D": {
+      "sha256": "eab0d614d51eb651219c472d218cfa5767c390b2ab76e493833134c5f1431a31",
+      "record": {
+        "background": [
+          244,
+          240,
+          229
+        ],
+        "circles": [
+          {
+            "radius": 18.431093978384638,
+            "x": 171.5840000811715,
+            "y": 155.26754531439087
+          },
+          {
+            "radius": 13.652941728007685,
+            "x": 29.106885881163144,
+            "y": 80.29713661489913
+          },
+          {
+            "radius": 13.27854816703046,
+            "x": 46.24968171890982,
+            "y": 128.61609879010538
+          },
+          {
+            "radius": 14.568972879129115,
+            "x": 175.39985361082884,
+            "y": 80.32065970668211
+          },
+          {
+            "radius": 19.113271429941875,
+            "x": 90.63459982362032,
+            "y": 109.0730480468517
+          }
+        ],
+        "condition": "D",
+        "continuous_area": 4021.238596594935,
+        "count": 5,
+        "foreground": [
+          100,
+          85,
+          154
+        ],
+        "image_id": "seed29_count5_example0012_D",
+        "image_path": "dataset/images/seed29/D/seed29_count5_example0012_D.png",
+        "image_sha256": "eab0d614d51eb651219c472d218cfa5767c390b2ab76e493833134c5f1431a31",
+        "layout": "random",
+        "pair_id": "seed29_count5_example0012",
+        "raster_foreground_pixels": 4074,
+        "seed": 29,
+        "size": "variable"
+      }
+    },
+    "seed29_count2_example0000_A": {
+      "sha256": "ac151a7c613ad9345f5611dd5596c615695ccde8df34467d594cd061b0f1728d",
+      "record": {
+        "background": [
+          247,
+          245,
+          234
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 56.0,
+            "y": 112.0
+          },
+          {
+            "radius": 16.0,
+            "x": 168.0,
+            "y": 112.0
+          }
+        ],
+        "condition": "A",
+        "continuous_area": 1608.495438637974,
+        "count": 2,
+        "foreground": [
+          148,
+          61,
+          53
+        ],
+        "image_id": "seed29_count2_example0000_A",
+        "image_path": "dataset/images/seed29/A/seed29_count2_example0000_A.png",
+        "image_sha256": "ac151a7c613ad9345f5611dd5596c615695ccde8df34467d594cd061b0f1728d",
+        "layout": "fixed",
+        "pair_id": "seed29_count2_example0000",
+        "raster_foreground_pixels": 1630,
+        "seed": 29,
+        "size": "constant"
+      }
+    },
+    "seed17_count4_example0010_A": {
+      "sha256": "1ea9efb790ccffddd8f1a478c7b98c6be34fb5206948e23126d3ca36ae5c3838",
+      "record": {
+        "background": [
+          247,
+          237,
+          227
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 56.0,
+            "y": 56.0
+          },
+          {
+            "radius": 16.0,
+            "x": 168.0,
+            "y": 56.0
+          },
+          {
+            "radius": 16.0,
+            "x": 56.0,
+            "y": 168.0
+          },
+          {
+            "radius": 16.0,
+            "x": 168.0,
+            "y": 168.0
+          }
+        ],
+        "condition": "A",
+        "continuous_area": 3216.990877275948,
+        "count": 4,
+        "foreground": [
+          46,
+          30,
+          154
+        ],
+        "image_id": "seed17_count4_example0010_A",
+        "image_path": "dataset/images/seed17/A/seed17_count4_example0010_A.png",
+        "image_sha256": "1ea9efb790ccffddd8f1a478c7b98c6be34fb5206948e23126d3ca36ae5c3838",
+        "layout": "fixed",
+        "pair_id": "seed17_count4_example0010",
+        "raster_foreground_pixels": 3260,
+        "seed": 17,
+        "size": "constant"
+      }
+    },
+    "seed17_count4_example0010_B": {
+      "sha256": "2d4ccb45fa7a136c147936d41706a956b184473db2a91c03930a231555b549c7",
+      "record": {
+        "background": [
+          247,
+          237,
+          227
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 101.02850381764841,
+            "y": 29.173077680234677
+          },
+          {
+            "radius": 16.0,
+            "x": 170.39704251382628,
+            "y": 201.98707311672064
+          },
+          {
+            "radius": 16.0,
+            "x": 152.8912266984405,
+            "y": 78.90578711318477
+          },
+          {
+            "radius": 16.0,
+            "x": 63.52534322268868,
+            "y": 175.04338744686294
+          }
+        ],
+        "condition": "B",
+        "continuous_area": 3216.990877275948,
+        "count": 4,
+        "foreground": [
+          46,
+          30,
+          154
+        ],
+        "image_id": "seed17_count4_example0010_B",
+        "image_path": "dataset/images/seed17/B/seed17_count4_example0010_B.png",
+        "image_sha256": "2d4ccb45fa7a136c147936d41706a956b184473db2a91c03930a231555b549c7",
+        "layout": "random",
+        "pair_id": "seed17_count4_example0010",
+        "raster_foreground_pixels": 3262,
+        "seed": 17,
+        "size": "constant"
+      }
+    },
+    "seed17_count4_example0010_C": {
+      "sha256": "8c08731b9d25c20e73330da7d369b73eaf8049e0cbf77cd98b774a5eb0852178",
+      "record": {
+        "background": [
+          247,
+          237,
+          227
+        ],
+        "circles": [
+          {
+            "radius": 20.711237034672777,
+            "x": 56.0,
+            "y": 56.0
+          },
+          {
+            "radius": 10.8791580696014,
+            "x": 168.0,
+            "y": 56.0
+          },
+          {
+            "radius": 13.957679380140243,
+            "x": 56.0,
+            "y": 168.0
+          },
+          {
+            "radius": 16.78903709303883,
+            "x": 168.0,
+            "y": 168.0
+          }
+        ],
+        "condition": "C",
+        "continuous_area": 3216.990877275949,
+        "count": 4,
+        "foreground": [
+          46,
+          30,
+          154
+        ],
+        "image_id": "seed17_count4_example0010_C",
+        "image_path": "dataset/images/seed17/C/seed17_count4_example0010_C.png",
+        "image_sha256": "8c08731b9d25c20e73330da7d369b73eaf8049e0cbf77cd98b774a5eb0852178",
+        "layout": "fixed",
+        "pair_id": "seed17_count4_example0010",
+        "raster_foreground_pixels": 3252,
+        "seed": 17,
+        "size": "variable"
+      }
+    },
+    "seed17_count4_example0010_D": {
+      "sha256": "09dc3a9917d0f2eb15ca9adbf0968ca6ea5ba773dbcd6232d3f2ff25f4bb3cd2",
+      "record": {
+        "background": [
+          247,
+          237,
+          227
+        ],
+        "circles": [
+          {
+            "radius": 20.711237034672777,
+            "x": 101.02850381764841,
+            "y": 29.173077680234677
+          },
+          {
+            "radius": 10.8791580696014,
+            "x": 170.39704251382628,
+            "y": 201.98707311672064
+          },
+          {
+            "radius": 13.957679380140243,
+            "x": 152.8912266984405,
+            "y": 78.90578711318477
+          },
+          {
+            "radius": 16.78903709303883,
+            "x": 63.52534322268868,
+            "y": 175.04338744686294
+          }
+        ],
+        "condition": "D",
+        "continuous_area": 3216.990877275949,
+        "count": 4,
+        "foreground": [
+          46,
+          30,
+          154
+        ],
+        "image_id": "seed17_count4_example0010_D",
+        "image_path": "dataset/images/seed17/D/seed17_count4_example0010_D.png",
+        "image_sha256": "09dc3a9917d0f2eb15ca9adbf0968ca6ea5ba773dbcd6232d3f2ff25f4bb3cd2",
+        "layout": "random",
+        "pair_id": "seed17_count4_example0010",
+        "raster_foreground_pixels": 3272,
+        "seed": 17,
+        "size": "variable"
+      }
+    },
+    "seed17_count2_example0000_A": {
+      "sha256": "864caafc2e0f71a5d98fc2593838f069ded5ff24179df398553c5e268cdaa4a9",
+      "record": {
+        "background": [
+          250,
+          235,
+          247
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 56.0,
+            "y": 112.0
+          },
+          {
+            "radius": 16.0,
+            "x": 168.0,
+            "y": 112.0
+          }
+        ],
+        "condition": "A",
+        "continuous_area": 1608.495438637974,
+        "count": 2,
+        "foreground": [
+          110,
+          82,
+          147
+        ],
+        "image_id": "seed17_count2_example0000_A",
+        "image_path": "dataset/images/seed17/A/seed17_count2_example0000_A.png",
+        "image_sha256": "864caafc2e0f71a5d98fc2593838f069ded5ff24179df398553c5e268cdaa4a9",
+        "layout": "fixed",
+        "pair_id": "seed17_count2_example0000",
+        "raster_foreground_pixels": 1630,
+        "seed": 17,
+        "size": "constant"
+      }
+    },
+    "seed17_count2_example0000_B": {
+      "sha256": "c372a3fe0049278a036bfb46d2cbe9961f590321707f98ecc7b21b5df614b2df",
+      "record": {
+        "background": [
+          250,
+          235,
+          247
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 94.9398615699678,
+            "y": 196.4478638208396
+          },
+          {
+            "radius": 16.0,
+            "x": 50.43786693334802,
+            "y": 72.33379727423868
+          }
+        ],
+        "condition": "B",
+        "continuous_area": 1608.495438637974,
+        "count": 2,
+        "foreground": [
+          110,
+          82,
+          147
+        ],
+        "image_id": "seed17_count2_example0000_B",
+        "image_path": "dataset/images/seed17/B/seed17_count2_example0000_B.png",
+        "image_sha256": "c372a3fe0049278a036bfb46d2cbe9961f590321707f98ecc7b21b5df614b2df",
+        "layout": "random",
+        "pair_id": "seed17_count2_example0000",
+        "raster_foreground_pixels": 1627,
+        "seed": 17,
+        "size": "constant"
+      }
+    },
+    "seed17_count1_example0000_A": {
+      "sha256": "21dc00fb22cc30ad623d45380f57a1b46054b18fe530c03c879c068d0621e0ed",
+      "record": {
+        "background": [
+          250,
+          235,
+          247
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 112.0,
+            "y": 112.0
+          }
+        ],
+        "condition": "A",
+        "continuous_area": 804.247719318987,
+        "count": 1,
+        "foreground": [
+          110,
+          82,
+          147
+        ],
+        "image_id": "seed17_count1_example0000_A",
+        "image_path": "dataset/images/seed17/A/seed17_count1_example0000_A.png",
+        "image_sha256": "21dc00fb22cc30ad623d45380f57a1b46054b18fe530c03c879c068d0621e0ed",
+        "layout": "fixed",
+        "pair_id": "seed17_count1_example0000",
+        "raster_foreground_pixels": 815,
+        "seed": 17,
+        "size": "constant"
+      }
+    },
+    "seed17_count1_example0000_B": {
+      "sha256": "b580e87479208b843ad0be5f07723abd3765d8e57bec33f34dd96c1befb26184",
+      "record": {
+        "background": [
+          250,
+          235,
+          247
+        ],
+        "circles": [
+          {
+            "radius": 16.0,
+            "x": 26.937230534070544,
+            "y": 69.9406827291279
+          }
+        ],
+        "condition": "B",
+        "continuous_area": 804.247719318987,
+        "count": 1,
+        "foreground": [
+          110,
+          82,
+          147
+        ],
+        "image_id": "seed17_count1_example0000_B",
+        "image_path": "dataset/images/seed17/B/seed17_count1_example0000_B.png",
+        "image_sha256": "b580e87479208b843ad0be5f07723abd3765d8e57bec33f34dd96c1befb26184",
+        "layout": "random",
+        "pair_id": "seed17_count1_example0000",
+        "raster_foreground_pixels": 815,
+        "seed": 17,
+        "size": "constant"
+      }
+    }
+  },
+  "mechanism_example": {
+    "image_id": "seed29_count2_example0000_A",
+    "pair_id": "seed29_count2_example0000",
+    "image_path": "dataset/images/seed29/A/seed29_count2_example0000_A.png",
+    "seed": "29",
+    "count": "2",
+    "condition": "A",
+    "layout": "fixed",
+    "size": "constant",
+    "model": "ViT-B/32",
+    "predicted_count": "2",
+    "correct": "1",
+    "score_1": "0.2599025070667267",
+    "score_2": "0.2958010733127594",
+    "score_3": "0.28784695267677307",
+    "score_4": "0.2880767583847046",
+    "score_5": "0.28095245361328125"
+  },
+  "source_hashes": {
+    "results/2026-10-22/analysis/summary.csv": "148b073eb0e51cd0a794cb729ee7b91f1b55a6b24a193d2a076f2a4c5f9ee873",
+    "results/2026-10-22/analysis/effects_summary.csv": "150073198e43ea0ae6f1b62744c2bfb02e384394166c8fe34123eb1f50658867",
+    "results/2026-10-22/analysis/per_count.csv": "b97851f07548bbfffa07afdf3e695031d09e0d7680bee81577da71ba9ffa87f3",
+    "report/evidence.json": "3af27dc40b75c74eb21d88aa0b5bdcf7b278b1fc662150eb282bb4f953ae418e",
+    "slides/build_slides.py": "da0e5ef15999b68c885ba323e73d92cbf337189044bcbb8d7f61c529b0f62c61"
+  },
+  "output_pdf_sha256": "8e7543a41dfa5b69b971c5f8709455305a9fa96a8c0ffd9ddcd6118d66d00a62",
+  "policy": "12 timed slides, then 4 labeled backups. No model inference or new scientific results."
+}

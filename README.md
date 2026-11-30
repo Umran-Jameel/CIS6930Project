@@ -30,6 +30,11 @@ The report highlights a post hoc finding: ViT-L/14's layout effect changes from
 negative to positive when true count one is excluded. The original main result
 and all saved predictions remain unchanged.
 
+**Presentation prepared November 29, 2026:** [open the slides PDF](output/pdf/jameel_slides.pdf).
+It has 12 main slides allocated 10 minutes and four labeled Q&A backups.
+The [pacing guide and editable source](slides/README.md) explain how to rehearse
+and rebuild it from the saved evidence.
+
 ## What the experiment does
 
 CLIP turns an image and text into numerical representations called embeddings.
@@ -217,4 +222,4 @@ The full generated PNG dataset remains locally under `outputs/full/`.
 The [submission checklist](docs/SUBMISSION_CHECKLIST.md) tracks the remaining
 course deliverables. The report, clean-clone verification, and reduced fallback
 are complete. Publishing the submission repository, reviewing the work
-personally, preparing slides/Q&A, and submitting the deliverables remain.
+personally, rehearsing the presentation/Q&A, and submitting the deliverables remain.

@@ -1,0 +1,2 @@
+# Optional slide-authoring dependency, separate from the experiment requirements.
+reportlab==4.4.9

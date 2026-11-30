@@ -10,6 +10,12 @@ The report writing package was completed on October 24, 2026; see
 and [report validation](../report/VALIDATION.md). Checked report items reflect
 AI-assisted drafting and verification, not completed independent student review.
 
+The presentation PDF was prepared on November 29, 2026; see
+[the slides](../output/pdf/jameel_slides.pdf) and
+[pacing/source notes](../slides/README.md). It has 12 main slides allocated
+10 minutes plus four labeled backups. Preparation does not establish rehearsal
+or submission.
+
 Sources: `CIS6930_Project_Guidelines (1).pdf`, especially Sections 1.4-1.5, 3, and 4; the companion `Project-guidelines-slides (1).pdf`; and `jameel_proposal.pdf` for this experiment's particular plan. If Canvas or the instructor announces a change, update this checklist from that announcement.
 
 ## Deliverables and dates
@@ -77,7 +83,7 @@ The graduate bar requires multiple baselines where they exist, at least **two ab
 - [x] State which results support or contradict the hypothesis without describing an untested significance claim.
 - [x] Include traceable representative failure examples and a technically credible explanation of limits.
 - [x] Explain comparisons not run, including any proposed second backbone or fallback that was dropped.
-- [ ] Keep final numbers consistent across the saved outputs, report, and slides. Every claimed result must come from submitted code that was actually run.
+- [x] Keep final numbers consistent across the saved outputs, report, and slides. Every claimed result comes from recorded inference and saved analysis; slide audit completed November 29, 2026.
 
 
 ## Final report
@@ -100,7 +106,7 @@ The graduate bar requires multiple baselines where they exist, at least **two ab
 
 The guidelines allocate 30 points to live Q&A/fundamentals, 15 to technical exposition, 12 to results/evidence, and 8 to delivery/discussion. The planned format is 10 minutes of presentation plus 6 minutes of open questions; check announced adjustments.
 
-- [ ] Slides explain the question, CLIP mechanism, paired design, fair baselines, measured results, uncertainty, contribution, and limitations.
+- [x] Slides explain the question, CLIP mechanism, paired design, fair baselines, measured results, uncertainty, contribution, and limitations.
 - [ ] Match the actual slot's evidence bar: Slot A needs a working pipeline, main result, and one baseline; Slot B also needs a completed ablation; Slot C needs the full ablations and failure analysis. Planned or preliminary results are labeled clearly.
 - [ ] Submit the PDF the night before and present from that file. A live demo is optional.
 - [ ] Rehearse within the allotted time. Readable slides and accurate explanations matter more than decorative polish.
