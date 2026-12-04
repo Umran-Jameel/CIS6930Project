@@ -59,6 +59,16 @@
     },
     {
       "number": 6,
+      "title": "Moving the circles can change the winning caption",
+      "seconds": 50,
+      "points": [
+        "Two-circle B/32 pair: A predicts 2, B predicts 4.",
+        "One-circle L/14 pair: A predicts 1, B predicts 3.",
+        "Examples illustrate errors. They do not estimate error frequency."
+      ]
+    },
+    {
+      "number": 7,
       "title": "Both models lose accuracy under the manipulations",
       "seconds": 60,
       "points": [
@@ -67,7 +77,7 @@
       ]
     },
     {
-      "number": 7,
+      "number": 8,
       "title": "Moving circles hurt more than mixing sizes",
       "seconds": 55,
       "points": [
@@ -76,7 +86,7 @@
       ]
     },
     {
-      "number": 8,
+      "number": 9,
       "title": "Moving circles hurt each model on different counts",
       "seconds": 60,
       "points": [
@@ -86,23 +96,13 @@
       ]
     },
     {
-      "number": 9,
+      "number": 10,
       "title": "One-circle pictures drove L/14's overall drop",
       "seconds": 65,
       "points": [
         "Compare the effect of moving circles with and without one-circle pictures.",
         "The large drop on one circle pulled down the overall average.",
         "The counts 2-5 comparison was added after seeing the results."
-      ]
-    },
-    {
-      "number": 10,
-      "title": "Moving the circles can change the winning caption",
-      "seconds": 50,
-      "points": [
-        "Two-circle B/32 pair: A predicts 2, B predicts 4.",
-        "One-circle L/14 pair: A predicts 1, B predicts 3.",
-        "Examples illustrate errors. They do not estimate error frequency."
       ]
     },
     {
@@ -671,7 +671,7 @@
     },
     {
       "page": 6,
-      "text": "Both models lose accuracy under the manipulations",
+      "text": "Moving the circles can change the winning caption",
       "x": 64,
       "top": 56,
       "width": 1152,
@@ -680,7 +680,7 @@
     },
     {
       "page": 6,
-      "text": "Accuracy (%), mean \u00b1 sample SD over seeds 17, 29, 43. Dotted line: 20% uniform random.",
+      "text": "Seed 17, example 0000 for each count. These are illustrative pairs, not an estimate of error frequency.",
       "x": 64,
       "top": 680,
       "width": 1065,
@@ -698,259 +698,115 @@
     },
     {
       "page": 6,
-      "text": "ViT-B/32",
+      "text": "ViT-B/32 / A",
       "x": 64,
-      "top": 172,
-      "width": 550,
-      "height": 30.0,
-      "size": 30
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "0",
-      "x": 96.0,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "20",
-      "x": 194.33333333333331,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "40",
-      "x": 292.66666666666663,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "60",
-      "x": 391.0,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "A",
+      "text": "True: 2",
       "x": 64,
-      "top": 263,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "43.60 \u00b1 1.56",
-      "x": 424,
-      "top": 264,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
-    },
-    {
-      "page": 6,
-      "text": "B",
+      "text": "Predicted: 2",
       "x": 64,
-      "top": 340,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
     },
     {
       "page": 6,
-      "text": "25.07 \u00b1 0.12",
-      "x": 424,
-      "top": 341,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
+      "text": "ViT-B/32 / B",
+      "x": 358,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "C",
-      "x": 64,
-      "top": 417,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
+      "text": "True: 2",
+      "x": 358,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "37.40 \u00b1 2.71",
-      "x": 424,
-      "top": 418,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
+      "text": "Predicted: 4",
+      "x": 358,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
     },
     {
       "page": 6,
-      "text": "D",
-      "x": 64,
-      "top": 494,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
+      "text": "ViT-L/14 / A",
+      "x": 652,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "26.00 \u00b1 0.72",
-      "x": 424,
-      "top": 495,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
+      "text": "True: 1",
+      "x": 652,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "Accuracy (%)",
-      "x": 168,
-      "top": 620,
-      "width": 280,
-      "height": 20.0,
-      "size": 20
+      "text": "Predicted: 1",
+      "x": 652,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
     },
     {
       "page": 6,
-      "text": "ViT-L/14",
-      "x": 664,
-      "top": 172,
-      "width": 550,
-      "height": 30.0,
-      "size": 30
+      "text": "ViT-L/14 / B",
+      "x": 946,
+      "top": 180,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "0",
-      "x": 696.0,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
+      "text": "True: 1",
+      "x": 946,
+      "top": 529,
+      "width": 262,
+      "height": 25.0,
+      "size": 25
     },
     {
       "page": 6,
-      "text": "20",
-      "x": 794.3333333333334,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "40",
-      "x": 892.6666666666666,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "60",
-      "x": 991.0,
-      "top": 580,
-      "width": 40,
-      "height": 18.0,
-      "size": 18
-    },
-    {
-      "page": 6,
-      "text": "A",
-      "x": 664,
-      "top": 263,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
-    },
-    {
-      "page": 6,
-      "text": "46.07 \u00b1 1.10",
-      "x": 1024,
-      "top": 264,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
-    },
-    {
-      "page": 6,
-      "text": "B",
-      "x": 664,
-      "top": 340,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
-    },
-    {
-      "page": 6,
-      "text": "39.47 \u00b1 2.61",
-      "x": 1024,
-      "top": 341,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
-    },
-    {
-      "page": 6,
-      "text": "C",
-      "x": 664,
-      "top": 417,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
-    },
-    {
-      "page": 6,
-      "text": "45.07 \u00b1 1.14",
-      "x": 1024,
-      "top": 418,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
-    },
-    {
-      "page": 6,
-      "text": "D",
-      "x": 664,
-      "top": 494,
-      "width": 35,
-      "height": 24.0,
-      "size": 24
-    },
-    {
-      "page": 6,
-      "text": "38.00 \u00b1 1.06",
-      "x": 1024,
-      "top": 495,
-      "width": 204,
-      "height": 22.0,
-      "size": 22
-    },
-    {
-      "page": 6,
-      "text": "Accuracy (%)",
-      "x": 768,
-      "top": 620,
-      "width": 280,
-      "height": 20.0,
-      "size": 20
+      "text": "Predicted: 3",
+      "x": 946,
+      "top": 574,
+      "width": 262,
+      "height": 27.0,
+      "size": 27
     },
     {
       "page": 7,
-      "text": "Moving circles hurt more than mixing sizes",
+      "text": "Both models lose accuracy under the manipulations",
       "x": 64,
       "top": 56,
       "width": 1152,
@@ -959,7 +815,7 @@
     },
     {
       "page": 7,
-      "text": "Drops are in percentage points, averaged across three generated datasets.",
+      "text": "Accuracy (%), mean \u00b1 sample SD over seeds 17, 29, 43. Dotted line: 20% uniform random.",
       "x": 64,
       "top": 680,
       "width": 1065,
@@ -977,115 +833,259 @@
     },
     {
       "page": 7,
-      "text": "How many percentage points did accuracy drop from the equal-circle grid?",
-      "x": 64,
-      "top": 133,
-      "width": 1152,
-      "height": 26.0,
-      "size": 26
-    },
-    {
-      "page": 7,
-      "text": "What changed",
-      "x": 74,
-      "top": 234,
-      "width": 500,
-      "height": 29.0,
-      "size": 29
-    },
-    {
-      "page": 7,
       "text": "ViT-B/32",
-      "x": 594,
-      "top": 234,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "x": 64,
+      "top": 172,
+      "width": 550,
+      "height": 30.0,
+      "size": 30
+    },
+    {
+      "page": 7,
+      "text": "0",
+      "x": 96.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 7,
+      "text": "20",
+      "x": 194.33333333333331,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 7,
+      "text": "40",
+      "x": 292.66666666666663,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 7,
+      "text": "60",
+      "x": 391.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
+    },
+    {
+      "page": 7,
+      "text": "A",
+      "x": 64,
+      "top": 263,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "43.60 \u00b1 1.56",
+      "x": 424,
+      "top": 264,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "B",
+      "x": 64,
+      "top": 340,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "25.07 \u00b1 0.12",
+      "x": 424,
+      "top": 341,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "C",
+      "x": 64,
+      "top": 417,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "37.40 \u00b1 2.71",
+      "x": 424,
+      "top": 418,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "D",
+      "x": 64,
+      "top": 494,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "26.00 \u00b1 0.72",
+      "x": 424,
+      "top": 495,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "Accuracy (%)",
+      "x": 168,
+      "top": 620,
+      "width": 280,
+      "height": 20.0,
+      "size": 20
     },
     {
       "page": 7,
       "text": "ViT-L/14",
-      "x": 910,
-      "top": 234,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "x": 664,
+      "top": 172,
+      "width": 550,
+      "height": 30.0,
+      "size": 30
     },
     {
       "page": 7,
-      "text": "Move the circles",
-      "x": 74,
-      "top": 312,
-      "width": 500,
-      "height": 29.0,
-      "size": 29
+      "text": "0",
+      "x": 696.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
     },
     {
       "page": 7,
-      "text": "18.53",
-      "x": 594,
-      "top": 312,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "text": "20",
+      "x": 794.3333333333334,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
     },
     {
       "page": 7,
-      "text": "6.60",
-      "x": 910,
-      "top": 312,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "text": "40",
+      "x": 892.6666666666666,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
     },
     {
       "page": 7,
-      "text": "Mix circle sizes",
-      "x": 74,
-      "top": 390,
-      "width": 500,
-      "height": 29.0,
-      "size": 29
+      "text": "60",
+      "x": 991.0,
+      "top": 580,
+      "width": 40,
+      "height": 18.0,
+      "size": 18
     },
     {
       "page": 7,
-      "text": "6.20",
-      "x": 594,
-      "top": 390,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "text": "A",
+      "x": 664,
+      "top": 263,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
     },
     {
       "page": 7,
-      "text": "1.00",
-      "x": 910,
-      "top": 390,
-      "width": 296,
-      "height": 29.0,
-      "size": 29
+      "text": "46.07 \u00b1 1.10",
+      "x": 1024,
+      "top": 264,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
     },
     {
       "page": 7,
-      "text": "For example, B/32 went from 43.60% to 25.07% correct when the circles moved.",
-      "x": 64,
-      "top": 493,
-      "width": 1152,
-      "height": 26.0,
-      "size": 26
+      "text": "B",
+      "x": 664,
+      "top": 340,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
     },
     {
       "page": 7,
-      "text": "Both changes lowered accuracy in all three datasets for both models.",
-      "x": 64,
-      "top": 592,
-      "width": 1152,
-      "height": 27.0,
-      "size": 27
+      "text": "39.47 \u00b1 2.61",
+      "x": 1024,
+      "top": 341,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "C",
+      "x": 664,
+      "top": 417,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "45.07 \u00b1 1.14",
+      "x": 1024,
+      "top": 418,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "D",
+      "x": 664,
+      "top": 494,
+      "width": 35,
+      "height": 24.0,
+      "size": 24
+    },
+    {
+      "page": 7,
+      "text": "38.00 \u00b1 1.06",
+      "x": 1024,
+      "top": 495,
+      "width": 204,
+      "height": 22.0,
+      "size": 22
+    },
+    {
+      "page": 7,
+      "text": "Accuracy (%)",
+      "x": 768,
+      "top": 620,
+      "width": 280,
+      "height": 20.0,
+      "size": 20
     },
     {
       "page": 8,
-      "text": "Moving circles hurt each model on different counts",
+      "text": "Moving circles hurt more than mixing sizes",
       "x": 64,
       "top": 56,
       "width": 1152,
@@ -1094,7 +1094,7 @@
     },
     {
       "page": 8,
-      "text": "Percent of pictures counted correctly, averaged across three generated datasets.",
+      "text": "Drops are in percentage points, averaged across three generated datasets.",
       "x": 64,
       "top": 680,
       "width": 1065,
@@ -1112,7 +1112,7 @@
     },
     {
       "page": 8,
-      "text": "Here are two counts where changing only the positions made a big difference.",
+      "text": "How many percentage points did accuracy drop from the equal-circle grid?",
       "x": 64,
       "top": 133,
       "width": 1152,
@@ -1121,115 +1121,106 @@
     },
     {
       "page": 8,
-      "text": "ViT-B/32 with two circles",
+      "text": "What changed",
+      "x": 74,
+      "top": 234,
+      "width": 500,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "ViT-B/32",
+      "x": 594,
+      "top": 234,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "ViT-L/14",
+      "x": 910,
+      "top": 234,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "Move the circles",
+      "x": 74,
+      "top": 312,
+      "width": 500,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "18.53",
+      "x": 594,
+      "top": 312,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "6.60",
+      "x": 910,
+      "top": 312,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "Mix circle sizes",
+      "x": 74,
+      "top": 390,
+      "width": 500,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "6.20",
+      "x": 594,
+      "top": 390,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "1.00",
+      "x": 910,
+      "top": 390,
+      "width": 296,
+      "height": 29.0,
+      "size": 29
+    },
+    {
+      "page": 8,
+      "text": "For example, B/32 went from 43.60% to 25.07% correct when the circles moved.",
       "x": 64,
-      "top": 242,
-      "width": 544,
-      "height": 31.0,
-      "size": 31
-    },
-    {
-      "page": 8,
-      "text": "Fixed positions",
-      "x": 64,
-      "top": 321,
-      "width": 256,
-      "height": 21.0,
-      "size": 21
-    },
-    {
-      "page": 8,
-      "text": "92.33%",
-      "x": 64,
-      "top": 356,
-      "width": 256,
-      "height": 46.0,
-      "size": 46
-    },
-    {
-      "page": 8,
-      "text": "Random positions",
-      "x": 349,
-      "top": 321,
-      "width": 256,
-      "height": 21.0,
-      "size": 21
-    },
-    {
-      "page": 8,
-      "text": "24.00%",
-      "x": 349,
-      "top": 356,
-      "width": 256,
-      "height": 46.0,
-      "size": 46
-    },
-    {
-      "page": 8,
-      "text": "ViT-L/14 with one circle",
-      "x": 672,
-      "top": 242,
-      "width": 544,
-      "height": 31.0,
-      "size": 31
-    },
-    {
-      "page": 8,
-      "text": "Fixed positions",
-      "x": 672,
-      "top": 321,
-      "width": 256,
-      "height": 21.0,
-      "size": 21
-    },
-    {
-      "page": 8,
-      "text": "98.67%",
-      "x": 672,
-      "top": 356,
-      "width": 256,
-      "height": 46.0,
-      "size": 46
-    },
-    {
-      "page": 8,
-      "text": "Random positions",
-      "x": 957,
-      "top": 321,
-      "width": 256,
-      "height": 21.0,
-      "size": 21
-    },
-    {
-      "page": 8,
-      "text": "56.67%",
-      "x": 957,
-      "top": 356,
-      "width": 256,
-      "height": 46.0,
-      "size": 46
-    },
-    {
-      "page": 8,
-      "text": "Moving two circles actually helped L/14",
-      "x": 64,
-      "top": 520,
-      "width": 1152,
-      "height": 27.0,
-      "size": 27
-    },
-    {
-      "page": 8,
-      "text": "Its accuracy for two circles rose from 2.33% to 15.33%.",
-      "x": 64,
-      "top": 568,
+      "top": 493,
       "width": 1152,
       "height": 26.0,
       "size": 26
     },
     {
+      "page": 8,
+      "text": "Both changes lowered accuracy in all three datasets for both models.",
+      "x": 64,
+      "top": 592,
+      "width": 1152,
+      "height": 27.0,
+      "size": 27
+    },
+    {
       "page": 9,
-      "text": "One-circle pictures drove L/14's overall drop",
+      "text": "Moving circles hurt each model on different counts",
       "x": 64,
       "top": 56,
       "width": 1152,
@@ -1238,7 +1229,7 @@
     },
     {
       "page": 9,
-      "text": "Changes are in percentage points. CLIP still chose among all five captions in the follow-up.",
+      "text": "Percent of pictures counted correctly, averaged across three generated datasets.",
       "x": 64,
       "top": 680,
       "width": 1065,
@@ -1256,7 +1247,7 @@
     },
     {
       "page": 9,
-      "text": "How did moving the circles affect L/14's accuracy?",
+      "text": "Here are two counts where changing only the positions made a big difference.",
       "x": 64,
       "top": 133,
       "width": 1152,
@@ -1265,79 +1256,115 @@
     },
     {
       "page": 9,
-      "text": "All counts (1 to 5)",
+      "text": "ViT-B/32 with two circles",
       "x": 64,
-      "top": 228,
+      "top": 242,
       "width": 544,
-      "height": 30.0,
-      "size": 30
+      "height": 31.0,
+      "size": 31
     },
     {
       "page": 9,
-      "text": "6.60 points lower",
+      "text": "Fixed positions",
       "x": 64,
-      "top": 310,
-      "width": 544,
-      "height": 41.0,
-      "size": 41
+      "top": 321,
+      "width": 256,
+      "height": 21.0,
+      "size": 21
     },
     {
       "page": 9,
-      "text": "Only counts 2 to 5",
+      "text": "92.33%",
+      "x": 64,
+      "top": 356,
+      "width": 256,
+      "height": 46.0,
+      "size": 46
+    },
+    {
+      "page": 9,
+      "text": "Random positions",
+      "x": 349,
+      "top": 321,
+      "width": 256,
+      "height": 21.0,
+      "size": 21
+    },
+    {
+      "page": 9,
+      "text": "24.00%",
+      "x": 349,
+      "top": 356,
+      "width": 256,
+      "height": 46.0,
+      "size": 46
+    },
+    {
+      "page": 9,
+      "text": "ViT-L/14 with one circle",
       "x": 672,
-      "top": 228,
+      "top": 242,
       "width": 544,
-      "height": 30.0,
-      "size": 30
+      "height": 31.0,
+      "size": 31
     },
     {
       "page": 9,
-      "text": "2.25 points higher",
+      "text": "Fixed positions",
       "x": 672,
-      "top": 310,
-      "width": 544,
-      "height": 41.0,
-      "size": 41
+      "top": 321,
+      "width": 256,
+      "height": 21.0,
+      "size": 21
     },
     {
       "page": 9,
-      "text": "Follow-up after seeing the results",
+      "text": "98.67%",
       "x": 672,
-      "top": 371,
-      "width": 544,
-      "height": 20.0,
-      "size": 20
+      "top": 356,
+      "width": 256,
+      "height": 46.0,
+      "size": 46
     },
     {
       "page": 9,
-      "text": "Moving one circle cut L/14's accuracy by 42 points.",
-      "x": 64,
-      "top": 429,
-      "width": 1152,
-      "height": 30.0,
-      "size": 30
+      "text": "Random positions",
+      "x": 957,
+      "top": 321,
+      "width": 256,
+      "height": 21.0,
+      "size": 21
     },
     {
       "page": 9,
-      "text": "One-circle pictures made up a fifth of the test, so that drop pulled the full average down.",
-      "x": 64,
-      "top": 481,
-      "width": 1152,
-      "height": 25.0,
-      "size": 25
+      "text": "56.67%",
+      "x": 957,
+      "top": 356,
+      "width": 256,
+      "height": 46.0,
+      "size": 46
     },
     {
       "page": 9,
-      "text": "B/32 still dropped 22.33 points on counts 2 to 5.",
+      "text": "Moving two circles actually helped L/14",
       "x": 64,
-      "top": 586,
+      "top": 520,
       "width": 1152,
-      "height": 24.0,
-      "size": 24
+      "height": 27.0,
+      "size": 27
+    },
+    {
+      "page": 9,
+      "text": "Its accuracy for two circles rose from 2.33% to 15.33%.",
+      "x": 64,
+      "top": 568,
+      "width": 1152,
+      "height": 26.0,
+      "size": 26
     },
     {
       "page": 10,
-      "text": "Moving the circles can change the winning caption",
+      "text": "One-circle pictures drove L/14's overall drop",
       "x": 64,
       "top": 56,
       "width": 1152,
@@ -1346,7 +1373,7 @@
     },
     {
       "page": 10,
-      "text": "Seed 17, example 0000 for each count. These are illustrative pairs, not an estimate of error frequency.",
+      "text": "Changes are in percentage points. CLIP still chose among all five captions in the follow-up.",
       "x": 64,
       "top": 680,
       "width": 1065,
@@ -1364,111 +1391,84 @@
     },
     {
       "page": 10,
-      "text": "ViT-B/32 / A",
+      "text": "How did moving the circles affect L/14's accuracy?",
       "x": 64,
-      "top": 180,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
+      "top": 133,
+      "width": 1152,
+      "height": 26.0,
+      "size": 26
     },
     {
       "page": 10,
-      "text": "True: 2",
+      "text": "All counts (1 to 5)",
       "x": 64,
-      "top": 529,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
+      "top": 228,
+      "width": 544,
+      "height": 30.0,
+      "size": 30
     },
     {
       "page": 10,
-      "text": "Predicted: 2",
+      "text": "6.60 points lower",
       "x": 64,
-      "top": 574,
-      "width": 262,
-      "height": 27.0,
-      "size": 27
+      "top": 310,
+      "width": 544,
+      "height": 41.0,
+      "size": 41
     },
     {
       "page": 10,
-      "text": "ViT-B/32 / B",
-      "x": 358,
-      "top": 180,
-      "width": 262,
+      "text": "Only counts 2 to 5",
+      "x": 672,
+      "top": 228,
+      "width": 544,
+      "height": 30.0,
+      "size": 30
+    },
+    {
+      "page": 10,
+      "text": "2.25 points higher",
+      "x": 672,
+      "top": 310,
+      "width": 544,
+      "height": 41.0,
+      "size": 41
+    },
+    {
+      "page": 10,
+      "text": "Follow-up after seeing the results",
+      "x": 672,
+      "top": 371,
+      "width": 544,
+      "height": 20.0,
+      "size": 20
+    },
+    {
+      "page": 10,
+      "text": "Moving one circle cut L/14's accuracy by 42 points.",
+      "x": 64,
+      "top": 429,
+      "width": 1152,
+      "height": 30.0,
+      "size": 30
+    },
+    {
+      "page": 10,
+      "text": "One-circle pictures made up a fifth of the test, so that drop pulled the full average down.",
+      "x": 64,
+      "top": 481,
+      "width": 1152,
       "height": 25.0,
       "size": 25
     },
     {
       "page": 10,
-      "text": "True: 2",
-      "x": 358,
-      "top": 529,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
-    },
-    {
-      "page": 10,
-      "text": "Predicted: 4",
-      "x": 358,
-      "top": 574,
-      "width": 262,
-      "height": 27.0,
-      "size": 27
-    },
-    {
-      "page": 10,
-      "text": "ViT-L/14 / A",
-      "x": 652,
-      "top": 180,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
-    },
-    {
-      "page": 10,
-      "text": "True: 1",
-      "x": 652,
-      "top": 529,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
-    },
-    {
-      "page": 10,
-      "text": "Predicted: 1",
-      "x": 652,
-      "top": 574,
-      "width": 262,
-      "height": 27.0,
-      "size": 27
-    },
-    {
-      "page": 10,
-      "text": "ViT-L/14 / B",
-      "x": 946,
-      "top": 180,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
-    },
-    {
-      "page": 10,
-      "text": "True: 1",
-      "x": 946,
-      "top": 529,
-      "width": 262,
-      "height": 25.0,
-      "size": 25
-    },
-    {
-      "page": 10,
-      "text": "Predicted: 3",
-      "x": 946,
-      "top": 574,
-      "width": 262,
-      "height": 27.0,
-      "size": 27
+      "text": "B/32 still dropped 22.33 points on counts 2 to 5.",
+      "x": 64,
+      "top": 586,
+      "width": 1152,
+      "height": 24.0,
+      "size": 24
     },
     {
       "page": 11,
@@ -2646,8 +2646,8 @@
     "results/2026-10-22/analysis/effects_summary.csv": "150073198e43ea0ae6f1b62744c2bfb02e384394166c8fe34123eb1f50658867",
     "results/2026-10-22/analysis/per_count.csv": "b97851f07548bbfffa07afdf3e695031d09e0d7680bee81577da71ba9ffa87f3",
     "report/evidence.json": "3af27dc40b75c74eb21d88aa0b5bdcf7b278b1fc662150eb282bb4f953ae418e",
-    "slides/build_slides.py": "b1f2f239aa9ea6f631765062a371b3457557515951f119ee3ad81acf6d43d95d"
+    "slides/build_slides.py": "e1790ecc25a5c3ac049a4689cd271f9fce264be406776174fcd76c173ee572ec"
   },
-  "output_pdf_sha256": "690efde45c270f7f6623011aa5722c0cd5865ccac9d03bff95655c88588e0d97",
+  "output_pdf_sha256": "d1064f5918372db4115a4e27cce92ae22e136c72197feb0d64002801fbc515d3",
   "policy": "12 timed slides. No model inference or new scientific results."
 }

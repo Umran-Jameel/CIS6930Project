@@ -64,6 +64,10 @@ CONTENT = [
       "Seeds 17, 29, and 43 generate different evaluation data.",
       "ViT-B/32 and ViT-L/14 each score every image.",
       "Accuracy = correct predictions / images. Uniform random expectation = 20%."]),
+    ("Moving the circles can change the winning caption", 50,
+     ["Two-circle B/32 pair: A predicts 2, B predicts 4.",
+      "One-circle L/14 pair: A predicts 1, B predicts 3.",
+      "Examples illustrate errors. They do not estimate error frequency."]),
     ("Both models lose accuracy under the manipulations", 60,
      ["A is the highest-accuracy condition for each checkpoint.",
       "Means and sample SD across three dataset seeds."]),
@@ -78,10 +82,6 @@ CONTENT = [
      ["Compare the effect of moving circles with and without one-circle pictures.",
       "The large drop on one circle pulled down the overall average.",
       "The counts 2-5 comparison was added after seeing the results."]),
-    ("Moving the circles can change the winning caption", 50,
-     ["Two-circle B/32 pair: A predicts 2, B predicts 4.",
-      "One-circle L/14 pair: A predicts 1, B predicts 3.",
-      "Examples illustrate errors. They do not estimate error frequency."]),
     ("What this circle test can tell us", 45,
      ["More circles covered more of the image, which CLIP could use as a clue.",
       "Each count used the same grid pattern every time.",
@@ -339,8 +339,24 @@ def build():
            64, 542, 27, leading=43, width=1152)
     d.end()
 
-    # 6. Exact means and SD, horizontal bars begin at zero.
-    d.start(6, "Accuracy (%), mean ± sample SD over seeds 17, 29, 43. Dotted line: 20% uniform random.")
+    # 6. These IDs are identical to the report's documented illustrative pairs.
+    d.start(6, "Seed 17, example 0000 for each count. These are illustrative pairs, not an estimate of error frequency.")
+    examples = [("ViT-B/32", 2, "A"), ("ViT-B/32", 2, "B"),
+                ("ViT-L/14", 1, "A"), ("ViT-L/14", 1, "B")]
+    for i, (model, count, condition) in enumerate(examples):
+        x = 64+i*294
+        image_id = f"seed17_count{count}_example0000_{condition}"
+        prediction = PREDICTIONS[model][image_id]
+        d.text(f"{model} / {condition}", x, 180, 25, bold=True, width=262)
+        d.image(image_id, x, 241, 262)
+        d.text(f"True: {count}", x, 529, 25, width=262)
+        d.text(f"Predicted: {prediction['predicted_count']}", x, 574, 27,
+               ACCENT if int(prediction["correct"]) else COND["B"],
+               bold=True, width=262)
+    d.end()
+
+    # 7. Exact means and SD, horizontal bars begin at zero.
+    d.start(7, "Accuracy (%), mean ± sample SD over seeds 17, 29, 43. Dotted line: 20% uniform random.")
     for panel, model in enumerate(MODEL):
         left = 64+panel*600
         d.text(model, left, 172, 30, bold=True, width=550)
@@ -366,8 +382,8 @@ def build():
         d.text("Accuracy (%)", x0+60, 620, 20, MUTED, width=280)
     d.end()
 
-    # 7. Compare the two drops directly, with the same starting point.
-    d.start(7, "Drops are in percentage points, averaged across three generated datasets.")
+    # 8. Compare the two drops directly, with the same starting point.
+    d.start(8, "Drops are in percentage points, averaged across three generated datasets.")
     d.text("How many percentage points did accuracy drop from the equal-circle grid?",
            64, 133, 26, MUTED, width=1152)
     comparisons = [
@@ -388,8 +404,8 @@ def build():
            64, 592, 27, ACCENT, bold=True, width=1152)
     d.end()
 
-    # 8. Show the clearest drops using direct before/after labels.
-    d.start(8, "Percent of pictures counted correctly, averaged across three generated datasets.")
+    # 9. Show the clearest drops using direct before/after labels.
+    d.start(9, "Percent of pictures counted correctly, averaged across three generated datasets.")
     d.text("Here are two counts where changing only the positions made a big difference.",
            64, 133, 26, MUTED, width=1152)
     for left, model, count, count_label in (
@@ -413,8 +429,8 @@ def build():
            64, 568, 26, width=1152)
     d.end()
 
-    # 9. Juxtapose the main result and the follow-up using plain-language labels.
-    d.start(9, "Changes are in percentage points. CLIP still chose among all five captions in the follow-up.")
+    # 10. Juxtapose the main result and the follow-up using plain-language labels.
+    d.start(10, "Changes are in percentage points. CLIP still chose among all five captions in the follow-up.")
     d.text("How did moving the circles affect L/14's accuracy?",
            64, 133, 26, MUTED, width=1152)
     full_drop = abs(mean_effect("ViT-L/14", "layout_B_minus_A"))
@@ -435,22 +451,6 @@ def build():
     b32_drop = abs(restricted_layout_effect("ViT-B/32"))
     d.text(f"B/32 still dropped {b32_drop:.2f} points on counts 2 to 5.",
            64, 586, 24, MUTED, width=1152)
-    d.end()
-
-    # 10. These IDs are identical to the report's documented illustrative pairs.
-    d.start(10, "Seed 17, example 0000 for each count. These are illustrative pairs, not an estimate of error frequency.")
-    examples = [("ViT-B/32", 2, "A"), ("ViT-B/32", 2, "B"),
-                ("ViT-L/14", 1, "A"), ("ViT-L/14", 1, "B")]
-    for i, (model, count, condition) in enumerate(examples):
-        x = 64+i*294
-        image_id = f"seed17_count{count}_example0000_{condition}"
-        prediction = PREDICTIONS[model][image_id]
-        d.text(f"{model} / {condition}", x, 180, 25, bold=True, width=262)
-        d.image(image_id, x, 241, 262)
-        d.text(f"True: {count}", x, 529, 25, width=262)
-        d.text(f"Predicted: {prediction['predicted_count']}", x, 574, 27,
-               ACCENT if int(prediction["correct"]) else COND["B"],
-               bold=True, width=262)
     d.end()
 
     # 11. Name the clues the models might use and a way to test placement further.
