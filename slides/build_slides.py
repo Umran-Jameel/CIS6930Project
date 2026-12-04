@@ -93,10 +93,6 @@ CONTENT = [
      ["Both manipulations lower five-count accuracy in every seed.",
       "L/14's layout effect reverses when count one is excluded.",
       "The paired probe reveals checkpoint-specific failure patterns."]),
-    ("Reproduction and execution record", 0, []),
-    ("Area controls and the combined effect", 0, []),
-    ("Selected references", 0, []),
-    ("Contribution and AI assistance", 0, []),
 ]
 
 
@@ -221,14 +217,12 @@ class Deck:
         self.c.setFillColor(colors.white)
         self.c.rect(0, 0, W, H, stroke=0, fill=1)
         title = CONTENT[number-1][0]
-        if number > 12:
-            self.text("Backup", 64, 24, 17, MUTED)
-        self.text(title, 64, 56 if number <= 12 else 62, 38, bold=True,
+        self.text(title, 64, 56, 38, bold=True,
                   width=1152, max_height=102)
         self.line(64, 668, 1216, 668)
         if footer:
             self.text(footer, 64, 680, 15, MUTED, width=1065, max_height=20)
-        label = f"{number:02d} / 12" if number <= 12 else f"B{number-12} / 4"
+        label = f"{number:02d} / {len(CONTENT)}"
         self.text(label, 1120, 680, 15, MUTED, width=96)
 
     def end(self):
@@ -470,7 +464,7 @@ def build():
            350, 563, 27, width=850, max_height=80)
     d.end()
 
-    # 12. End the timed talk here. The remaining slides are explicitly backups.
+    # 12. End the talk here and open the floor for questions.
     d.start(12)
     takeaways = [
         "Both manipulations lower five-count accuracy in every seed.",
@@ -483,80 +477,6 @@ def build():
     d.text("Questions", 64, 615, 27, MUTED)
     d.end()
 
-    # B1. Provenance and the measured compute targets.
-    d.start(13, "Same Apple M2 / MPS, 24 GB, float32. Cached checkpoints. Pipeline times exclude installation.")
-    draw_table(d, ["Validation run", "Images", "Model predictions", "Time"],
-               [["Smoke repeat", "20", "20", "15.01 s"],
-                ["Full repeat", "6,000", "12,000", "1,031.21 s"],
-                ["Reduced fallback", "3,000", "3,000", "52.34 s"]],
-               64, 174, [370, 185, 320, 277], row_height=63, size=24)
-    d.text("Fresh local clone and new environment: all eight tests passed.",
-           64, 472, 27, width=1152)
-    d.text("Full repeat: all 60,000 cosine values and scientific tables match exactly.",
-           64, 530, 26, width=1152)
-    d.text("Original run: db008dd. Clean repeat: 39d4bb5. CLIP source: a1d0717.",
-           64, 605, 21, MUTED, width=1152)
-    d.end()
-
-    # B2. Enough detail to defend pairing, raster limits, and nonadditivity.
-    d.start(14, "Mean ± sample SD over three dataset seeds. Interaction is exploratory.")
-    d.text("Variable radii preserve Σ radius² = n × 16² within each quartet.",
-           64, 169, 27, width=1152)
-    d.text("Count 1: A = C and B = D. Raster area can differ slightly.",
-           64, 222, 26, width=1152)
-    keys = [("B - A", "layout_B_minus_A"), ("C - A", "size_C_minus_A"),
-            ("D - A", "combined_D_minus_A"),
-            ("D - B - C + A", "interaction_D_minus_B_minus_C_plus_A")]
-    rows = []
-    for label, key in keys:
-        rows.append([label]+[f"{effect(m,key)[0]:+.2f} ± {effect(m,key)[1]:.2f}"
-                            for m in MODEL])
-    draw_table(d, ["Effect (pp)", "ViT-B/32", "ViT-L/14"], rows,
-               64, 300, [440, 350, 362], row_height=52, size=24)
-    d.text("B/32: D = 26.00% versus B = 25.07%. Combined changes do not always compound.",
-           64, 599, 23, width=1152, max_height=64)
-    d.end()
-
-    # B3. Selected references are linked. The report contains the full bibliography.
-    d.start(15)
-    refs = [
-        ("[1] Radford et al.  Learning Transferable Visual Models From Natural Language Supervision",
-         "ICML 2021", "https://proceedings.mlr.press/v139/radford21a.html"),
-        ("[2] Paiss et al.  Teaching CLIP to Count to Ten",
-         "ICCV 2023", "https://openaccess.thecvf.com/content/ICCV2023/html/Paiss_Teaching_CLIP_to_Count_to_Ten_ICCV_2023_paper.html"),
-        ("[3] OpenAI  Official CLIP implementation and pretrained checkpoints",
-         "Pinned revision a1d071733d7111c9c014f024669f959182114e33", "https://github.com/openai/CLIP/tree/a1d071733d7111c9c014f024669f959182114e33"),
-        ("[4] Yuksekgonul et al.  When and why vision-language models behave like bags-of-words",
-         "ICLR 2023", "https://arxiv.org/abs/2210.01936"),
-        ("[5] Thrush et al.  Winoground: Probing Vision and Language Models for Visio-Linguistic Compositionality",
-         "CVPR 2022", "https://openaccess.thecvf.com/content/CVPR2022/html/Thrush_Winoground_Probing_Vision_and_Language_Models_for_Visio-Linguistic_Compositionality_CVPR_2022_paper.html"),
-    ]
-    for i, (title, detail, url) in enumerate(refs):
-        y = 165+i*91
-        bottom = d.text(title, 64, y, 22, width=1152, max_height=62)
-        d.text(detail, 64, bottom+8, 17, MUTED, width=1152)
-        d.c.linkURL(url, (64, H-bottom-30, 1216, H-y), relative=0, thickness=0)
-    d.text("The final report contains 14 research papers plus the official implementation.",
-           64, 632, 19, MUTED, width=1152)
-    d.end()
-
-    # B4. Accurate disclosure, without claiming the student has already reviewed it.
-    d.start(16)
-    d.text("Existing work", 64, 176, 24, ACCENT, bold=True, width=310)
-    d.text("OpenAI CLIP encoders, tokenizer, preprocessing, and pretrained weights.",
-           390, 176, 25, width=820, max_height=82)
-    d.text("Project work", 64, 293, 24, ACCENT, bold=True, width=310)
-    d.text("The paired synthetic probe, scoring harness, controlled ablations, "
-           "audits, and count-specific failure analysis.",
-           390, 293, 25, width=820, max_height=100)
-    d.text("AI assistance", 64, 423, 24, ACCENT, bold=True, width=310)
-    d.text("ChatGPT helped scope the design and proposal. Codex and delegated agents "
-           "implemented code, ran and audited experiments, researched and drafted "
-           "the report, and created these slides.",
-           390, 423, 24, width=820, max_height=170)
-    d.text("All model scores come from recorded inference. Independent student review is not claimed.",
-           64, 620, 21, MUTED, width=1152, max_height=35)
-    d.end()
     d.c.save()
     return d.boxes
 
@@ -570,7 +490,7 @@ if __name__ == "__main__":
                for r in EFFECTS if r["comparison"] in ("layout_B_minus_A", "size_C_minus_A"))
     boxes = build()
     content = {
-        "timed_slides": 12, "backup_slides": 4, "timed_seconds": 600,
+        "timed_slides": len(CONTENT), "timed_seconds": 600,
         "slides": [{"number": i+1, "title": r[0], "seconds": r[1], "points": r[2]}
                    for i,r in enumerate(CONTENT)],
         "displayed_text": boxes,
@@ -581,7 +501,7 @@ if __name__ == "__main__":
             SNAPSHOT/"analysis/summary.csv", SNAPSHOT/"analysis/effects_summary.csv",
             SNAPSHOT/"analysis/per_count.csv", ROOT/"report/evidence.json", Path(__file__)]},
         "output_pdf_sha256": sha(OUT),
-        "policy": "12 timed slides, then 4 labeled backups. No model inference or new scientific results.",
+        "policy": "12 timed slides. No model inference or new scientific results.",
     }
     (HERE/"slide_content.json").write_text(json.dumps(content,indent=2)+"\n")
-    print(f"Created {OUT} with 12 main slides (600s) and 4 backups.")
+    print(f"Created {OUT} with 12 slides (600s).")

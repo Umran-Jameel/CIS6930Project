@@ -12,8 +12,8 @@ AI-assisted drafting and verification, not completed independent student review.
 
 The presentation PDF was prepared on November 29, 2026; see
 [the slides](../output/pdf/jameel_slides.pdf) and
-[pacing/source notes](../slides/README.md). It has 12 main slides allocated
-10 minutes plus four labeled backups. Preparation does not establish rehearsal
+[pacing/source notes](../slides/README.md). It has 12 slides allocated
+10 minutes. Preparation does not establish rehearsal
 or submission.
 
 Sources: `CIS6930_Project_Guidelines (1).pdf`, especially Sections 1.4-1.5, 3, and 4; the companion `Project-guidelines-slides (1).pdf`; and `jameel_proposal.pdf` for this experiment's particular plan. If Canvas or the instructor announces a change, update this checklist from that announcement.

@@ -1,8 +1,7 @@
 # Ten-minute presentation
 
 The submission file is [jameel_slides.pdf](../output/pdf/jameel_slides.pdf), a
-16:9 PDF with **12 main slides allocated 10 minutes** and **four labeled backups**.
-Finish the timed talk at slide 12. Use the backups for questions when relevant.
+16:9 PDF with **12 slides allocated 10 minutes**. Finish the timed talk at slide 12.
 These allocations are a rehearsal target; actual speaking time needs practice.
 
 ## Pacing and rehearsal outline
@@ -26,9 +25,10 @@ and practice explaining it independently.
 | 11. The result is limited to this synthetic probe | 0:45 | 9:30 | Discuss area/template shortcuts, narrow scope, and a fresh single-circle position experiment. |
 | 12. Aggregate losses need count-specific interpretation | 0:30 | 10:00 | State the three takeaways and invite questions. |
 
-The backups cover measured reproduction/fallback execution, area control and
-combined effects, selected references, and contributions/AI assistance. They
-are outside the 10-minute allocation.
+For questions about execution and fallback timing, see the
+[reproducibility record](../docs/REPRODUCIBILITY.md). The
+[report source](../report/jameel_report.tex) and
+[contribution record](../CONTRIBUTIONS.md) cover references and AI assistance.
 
 ## Terms to understand before presenting
 
@@ -83,7 +83,7 @@ regenerating the dataset or downloading checkpoints.
 
 ## Preparation checks completed November 29, 2026
 
-All 16 pages were rendered and visually inspected. An independent delegated
+The original deck was rendered and visually inspected. An independent delegated
 audit checked 70 numeric/provenance comparisons, including the selected image
 hashes, example scores, effect calculations, and 600-second allocation. The
 final version says 6,000 **generated** images: intentional matching controls
