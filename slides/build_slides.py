@@ -67,32 +67,31 @@ CONTENT = [
     ("Both models lose accuracy under the manipulations", 60,
      ["A is the highest-accuracy condition for each checkpoint.",
       "Means and sample SD across three dataset seeds."]),
-    ("Layout changes have the larger aggregate effect", 55,
-     ["Primary effects: B minus A for layout, C minus A for size.",
-      "Both effects are negative in every seed for each checkpoint.",
-      "SD describes paired seed differences. No significance claim."]),
-    ("Average accuracy hides different count errors", 60,
-     ["The two checkpoints fail on different counts.",
-      "L/14's single-circle accuracy falls from 98.67% to 56.67% with random placement."]),
-    ("L/14's layout drop comes from single-circle images", 65,
-     ["All counts: -6.60 +/- 3.67 percentage points.",
-      "Post hoc counts 2-5: +2.25 +/- 2.65 percentage points.",
-      "The five caption choices remain unchanged.",
-      "The restricted slice explains the aggregate result without replacing it."]),
+    ("Moving circles hurt more than mixing sizes", 55,
+     ["Compare each change to equal circles on a fixed grid.",
+      "Both changes lowered accuracy for both models in all three datasets."]),
+    ("Moving circles hurt each model on different counts", 60,
+     ["B/32 struggled when two circles moved.",
+      "L/14 struggled when one circle moved.",
+      "Moving two circles actually helped L/14."]),
+    ("One-circle pictures drove L/14's overall drop", 65,
+     ["Compare the effect of moving circles with and without one-circle pictures.",
+      "The large drop on one circle pulled down the overall average.",
+      "The counts 2-5 comparison was added after seeing the results."]),
     ("Moving the circles can change the winning caption", 50,
      ["Two-circle B/32 pair: A predicts 2, B predicts 4.",
       "One-circle L/14 pair: A predicts 1, B predicts 3.",
       "Examples illustrate errors. They do not estimate error frequency."]),
-    ("The result is limited to this synthetic probe", 45,
-     ["Foreground area increases with count.",
-      "Each count has one fixed grid template.",
-      "Only circles, counts 1-5, and one caption set.",
-      "Three seeds measure data variation, not training variation.",
-      "Next: a prespecified single-circle position sweep on fresh data."]),
-    ("Aggregate losses need count-specific interpretation", 30,
-     ["Both manipulations lower five-count accuracy in every seed.",
-      "L/14's layout effect reverses when count one is excluded.",
-      "The paired probe reveals checkpoint-specific failure patterns."]),
+    ("What this circle test can tell us", 45,
+     ["More circles covered more of the image, which CLIP could use as a clue.",
+      "Each count used the same grid pattern every time.",
+      "We tested circles, counts 1-5, and one set of captions.",
+      "We drew three datasets and kept the models the same.",
+      "Next, choose positions in advance and move one circle through them."]),
+    ("What we learned about CLIP's counting", 30,
+     ["Both changes made counting harder overall.",
+      "One-circle pictures explain L/14's drop when circles moved.",
+      "The two models struggled with different pictures."]),
 ]
 
 
@@ -194,10 +193,6 @@ class Deck:
         self.c.setFillColor(colors.HexColor(color))
         self.c.rect(x, H-top-h, w, h, stroke=0, fill=1)
 
-    def dot(self, x, top, radius=6, color=ACCENT):
-        self.c.setFillColor(colors.HexColor(color))
-        self.c.circle(x, H-top, radius, stroke=0, fill=1)
-
     def image(self, image_id, x, top, size):
         row = MANIFEST[image_id]
         target = ASSETS / (image_id+".png")
@@ -229,13 +224,25 @@ class Deck:
         self.c.showPage()
 
 
-def mean_sd(values):
-    return statistics.mean(values), statistics.stdev(values)
-
-
-def effect(model, name):
+def mean_effect(model, name):
     row = next(r for r in EFFECTS if r["model"] == model and r["comparison"] == name)
-    return 100*float(row["mean_delta"]), 100*float(row["std_delta"])
+    return 100 * float(row["mean_delta"])
+
+
+def count_accuracy(model, count, condition):
+    """Average exact-count accuracy for one model, count, and condition."""
+    return statistics.mean(
+        100 * float(row["accuracy"])
+        for row in PER_COUNT
+        if row["model"] == model and int(row["count"]) == count
+        and row["condition"] == condition
+    )
+
+
+def restricted_layout_effect(model):
+    """Average random-minus-fixed accuracy on images with two to five circles."""
+    scores = REPORT["post_hoc_counts_2_to_5_accuracy_percent_by_seed"][model]
+    return statistics.mean(random - fixed for fixed, random in zip(scores["A"], scores["B"]))
 
 
 def accuracy(model, condition):
@@ -359,78 +366,75 @@ def build():
         d.text("Accuracy (%)", x0+60, 620, 20, MUTED, width=280)
     d.end()
 
-    # 7. Paired differences: reference is the matching A condition in that seed.
-    d.start(7, "Effect in percentage points. Error bars are sample SD of paired seed differences, not a confidence interval.")
-    comparisons = [("Layout: B minus A", "layout_B_minus_A"),
-                   ("Size: C minus A", "size_C_minus_A")]
-    x0, chartw = 545, 590
-    for tick in (-20, -15, -10, -5, 0):
-        x = x0+(tick+23)/26*chartw
-        d.line(x, 220, x, 533, RULE if tick else MUTED, 1.5 if tick==0 else 1)
-        d.text(str(tick), x-18, 550, 20, MUTED, width=50)
-    for i, (label, key) in enumerate(comparisons):
-        top = 237+i*178
-        d.text(label, 64, top, 27, bold=True, width=435)
-        for j, model in enumerate(MODEL):
-            mean, spread = effect(model, key)
-            y = top+67*j
-            d.text(f"{model}  {mean:+.2f} ± {spread:.2f}", 64, y+44, 22,
-                   MODEL[model], width=445)
-            x = lambda value: x0+(value+23)/26*chartw
-            d.line(x(mean-spread), y+51, x(mean+spread), y+51, MODEL[model], 3)
-            d.dot(x(mean), y+51, 7, MODEL[model])
-    d.text("Lower accuracy than A", x0+45, 591, 22, MUTED, width=550)
-    d.text("Both primary effects are negative in every seed.", 64, 621, 25, bold=True)
+    # 7. Compare the two drops directly, with the same starting point.
+    d.start(7, "Drops are in percentage points, averaged across three generated datasets.")
+    d.text("How many percentage points did accuracy drop from the equal-circle grid?",
+           64, 133, 26, MUTED, width=1152)
+    comparisons = [
+        ("Move the circles", "layout_B_minus_A"),
+        ("Mix circle sizes", "size_C_minus_A"),
+    ]
+    rows = [
+        [label, *(f"{abs(mean_effect(model, key)):.2f}" for model in MODEL)]
+        for label, key in comparisons
+    ]
+    draw_table(d, ["What changed", "ViT-B/32", "ViT-L/14"], rows,
+               64, 222, [520, 316, 316], row_height=78, size=29)
+    fixed_b32, _ = accuracy("ViT-B/32", "A")
+    random_b32, _ = accuracy("ViT-B/32", "B")
+    d.text(f"For example, B/32 went from {fixed_b32:.2f}% to {random_b32:.2f}% correct when the circles moved.",
+           64, 493, 26, width=1152, max_height=68)
+    d.text("Both changes lowered accuracy in all three datasets for both models.",
+           64, 592, 27, ACCENT, bold=True, width=1152)
     d.end()
 
-    # 8. Two conditions per panel keep the count-specific pattern legible.
-    d.start(8, "Per-count accuracy (%), mean ± sample SD. Each count/condition has 100 images per seed.")
-    for panel, model in enumerate(MODEL):
-        left = 64+panel*600
-        d.text(model, left, 168, 29, bold=True, width=550)
-        x0, y0, cw, ch = left+64, 247, 460, 283
-        # Allow full mean +/- SD error bars to extend beyond the 0-100%
-        # accuracy range. SD is a spread estimate, not a bounded confidence band.
-        y_for = lambda value: y0+(105-value)/110*ch
-        for tick in (0, 20, 40, 60, 80, 100):
-            y = y_for(tick)
-            d.line(x0, y, x0+cw, y, RULE)
-            d.text(str(tick), left, y-12, 18, MUTED, width=56)
-        for condition in "AB":
-            coords = []
-            for n in range(1, 6):
-                rows = [r for r in PER_COUNT if r["model"] == model
-                        and r["condition"] == condition and int(r["count"]) == n]
-                mean, spread = mean_sd([100*float(r["accuracy"]) for r in rows])
-                x, y = x0+(n-1)/4*cw, y_for(mean)
-                d.line(x, y_for(mean+spread), x, y_for(mean-spread),
-                       COND[condition], 1.7)
-                coords.append((x,y))
-                d.dot(x, y, 5.5, COND[condition])
-            for a,b in zip(coords, coords[1:]):
-                d.line(*a, *b, COND[condition], 2.3)
-        for n in range(1,6):
-            d.text(str(n), x0+(n-1)/4*cw-8, 548, 22, width=40)
-        d.text("True count", left+225, 588, 23, MUTED, width=300)
-    d.text("Both plots: A = grid/equal (blue), B = random/equal (orange)",
-           64, 211, 22, width=1152)
-    d.text("L/14 at count 1: 98.67% in A, 56.67% in B", 64, 628, 24, bold=True)
+    # 8. Show the clearest drops using direct before/after labels.
+    d.start(8, "Percent of pictures counted correctly, averaged across three generated datasets.")
+    d.text("Here are two counts where changing only the positions made a big difference.",
+           64, 133, 26, MUTED, width=1152)
+    for left, model, count, count_label in (
+        (64, "ViT-B/32", 2, "two circles"),
+        (672, "ViT-L/14", 1, "one circle"),
+    ):
+        d.text(f"{model} with {count_label}", left, 242, 31, bold=True, width=544)
+        d.line(left, 293, left+544, 293)
+        for offset, condition, label in (
+            (0, "A", "Fixed positions"), (285, "B", "Random positions"),
+        ):
+            x = left+offset
+            score = count_accuracy(model, count, condition)
+            d.text(label, x, 321, 21, MUTED, width=256)
+            d.text(f"{score:.2f}%", x, 356, 46, COND[condition], bold=True, width=256)
+    two_fixed = count_accuracy("ViT-L/14", 2, "A")
+    two_random = count_accuracy("ViT-L/14", 2, "B")
+    d.text("Moving two circles actually helped L/14",
+           64, 520, 27, ACCENT, bold=True, width=1152)
+    d.text(f"Its accuracy for two circles rose from {two_fixed:.2f}% to {two_random:.2f}%.",
+           64, 568, 26, width=1152)
     d.end()
 
-    # 9. A descriptive restriction does not replace the prespecified result.
-    d.start(9, "Mean ± sample SD over three seeds. The post hoc slice retains all five caption choices.")
-    rows = []
-    for label, key, counts in [("Counts 1-5", "primary_accuracy_percent_by_seed", "main"),
-                                ("Counts 2-5", "post_hoc_counts_2_to_5_accuracy_percent_by_seed", "post hoc")]:
-        values = REPORT[key]["ViT-L/14"]
-        delta = [b-a for a,b in zip(values["A"], values["B"])]
-        mean, spread = mean_sd(delta)
-        rows.append([label, counts, f"{mean:+.2f} ± {spread:.2f} pp"])
-    draw_table(d, ["L/14 true counts", "Analysis", "Layout: B minus A"],
-               rows, 64, 190, [360, 290, 502], row_height=83, size=27)
-    d.text("Single-circle placement contributes -8.40 pp\nto the full five-count average.",
-           64, 487, 31, bold=True, width=1145, leading=45)
-    d.text("B/32 still loses 22.33 ± 1.46 pp on counts 2-5.", 64, 606, 26, width=1152)
+    # 9. Juxtapose the main result and the follow-up using plain-language labels.
+    d.start(9, "Changes are in percentage points. CLIP still chose among all five captions in the follow-up.")
+    d.text("How did moving the circles affect L/14's accuracy?",
+           64, 133, 26, MUTED, width=1152)
+    full_drop = abs(mean_effect("ViT-L/14", "layout_B_minus_A"))
+    restricted_gain = restricted_layout_effect("ViT-L/14")
+    for left, label, amount, direction, color in (
+        (64, "All counts (1 to 5)", full_drop, "lower", COND["B"]),
+        (672, "Only counts 2 to 5", restricted_gain, "higher", ACCENT),
+    ):
+        d.text(label, left, 228, 30, bold=True, width=544)
+        d.line(left, 278, left+544, 278)
+        d.text(f"{amount:.2f} points {direction}", left, 310, 41, color, bold=True, width=544)
+    d.text("Follow-up after seeing the results", 672, 371, 20, MUTED, width=544)
+    single_drop = count_accuracy("ViT-L/14", 1, "A") - count_accuracy("ViT-L/14", 1, "B")
+    d.text(f"Moving one circle cut L/14's accuracy by {single_drop:.0f} points.",
+           64, 429, 30, bold=True, width=1152)
+    d.text("One-circle pictures made up a fifth of the test, so that drop pulled the full average down.",
+           64, 481, 25, width=1152, max_height=70)
+    b32_drop = abs(restricted_layout_effect("ViT-B/32"))
+    d.text(f"B/32 still dropped {b32_drop:.2f} points on counts 2 to 5.",
+           64, 586, 24, MUTED, width=1152)
     d.end()
 
     # 10. These IDs are identical to the report's documented illustrative pairs.
@@ -449,32 +453,39 @@ def build():
                bold=True, width=262)
     d.end()
 
-    # 11. Concrete shortcuts and an experiment that could resolve one mechanism.
-    d.start(11, "Area is exact in continuous geometry and approximate after rasterization.")
-    limits = [("Area cue", "Total foreground area still increases with count."),
-              ("Template cue", "Each count has one repeated fixed grid."),
-              ("Scope", "Only circles, counts 1-5, and one caption set."),
-              ("Uncertainty", "Three seeds vary the data, not model training.")]
-    for i, (label, text) in enumerate(limits):
-        y = 177+i*89
-        d.text(label, 64, y, 24, ACCENT, bold=True, width=265)
-        d.text(text, 350, y, 27, width=860, max_height=76)
-    d.text("Next test", 64, 563, 24, ACCENT, bold=True, width=265)
-    d.text("A prespecified single-circle position sweep\nwith fresh colors and seeds.",
-           350, 563, 27, width=850, max_height=80)
+    # 11. Name the clues the models might use and a way to test placement further.
+    d.start(11)
+    limits = [
+        ("More filled space", "More circles covered more of the image. CLIP might use that as a clue."),
+        ("Repeated grids", "CLIP might use familiar patterns as clues, like four circles in a square."),
+        ("What we tested", "We tested circles, counts 1 to 5, and one set of captions. Photos might give different results."),
+        ("Three datasets", "We drew three sets of pictures and kept the models the same."),
+        ("What to test next", "Pick positions ahead of time and move one circle through them. See where L/14 gets the count wrong."),
+    ]
+    for index, (label, detail) in enumerate(limits):
+        top = 151 + index * 97
+        d.text(label, 64, top, 25, ACCENT, bold=True, width=276)
+        d.text(detail, 354, top, 27, width=862, max_height=70)
+        if index < len(limits) - 1:
+            d.line(64, top+80, 1216, top+80)
     d.end()
 
-    # 12. End the talk here and open the floor for questions.
+    # 12. End the talk with three short, concrete takeaways.
     d.start(12)
     takeaways = [
-        "Both manipulations lower five-count accuracy in every seed.",
-        "L/14's layout effect reverses when count one is excluded.",
-        "The paired probe reveals checkpoint-specific failure patterns.",
+        ("Both changes made counting harder overall",
+         "Both changes lowered accuracy for both models in all three datasets."),
+        ("One-circle pictures drove L/14's drop",
+         "When we looked only at counts 2 to 5, moving circles helped L/14 on average."),
+        ("The models struggled with different counts",
+         "B/32 struggled when two circles moved. L/14 struggled when one moved."),
     ]
-    for i, text in enumerate(takeaways):
-        d.text(str(i+1), 64, 185+i*135, 42, ACCENT, bold=True, width=80)
-        d.text(text, 170, 188+i*135, 32, width=1020, max_height=95)
-    d.text("Questions", 64, 615, 27, MUTED)
+    for index, (heading, detail) in enumerate(takeaways):
+        top = 151 + index * 144
+        d.text(str(index+1), 64, top, 37, ACCENT, bold=True, width=65)
+        d.text(heading, 142, top, 31, bold=True, width=1074)
+        d.text(detail, 142, top+48, 26, width=1050, max_height=69)
+    d.text("Questions?", 64, 615, 27, MUTED)
     d.end()
 
     d.c.save()

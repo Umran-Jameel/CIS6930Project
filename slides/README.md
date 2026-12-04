@@ -18,12 +18,12 @@ and practice explaining it independently.
 | 4. Four matched images separate layout and size | 1:05 | 3:10 | Explain A-D, what stays matched, and why B-A and C-A answer different questions. |
 | 5. 6,000 images and three dataset seeds | 0:45 | 3:55 | Explain the dataset arithmetic, two checkpoints, accuracy, and the 20% random reference. |
 | 6. Both models lose accuracy under the manipulations | 1:00 | 4:55 | Read the aggregate results and define the sample SD across generated datasets. |
-| 7. Layout changes have the larger aggregate effect | 0:55 | 5:50 | Compare paired percentage-point changes and distinguish SD from a confidence interval. |
-| 8. Average accuracy hides different count errors | 1:00 | 6:50 | Show that overall accuracy combines very different count-specific behavior. |
-| 9. L/14's layout drop comes from single-circle images | 1:05 | 7:55 | Explain the explicitly post hoc counts-2-5 slice and retain the original main result. |
+| 7. Moving circles hurt more than mixing sizes | 0:55 | 5:50 | Compare the accuracy drops and use the B/32 example to explain percentage points. |
+| 8. Moving circles hurt each model on different counts | 1:00 | 6:50 | Walk through the two large drops and point out where moving circles helped. |
+| 9. One-circle pictures drove L/14's overall drop | 1:05 | 7:55 | Explain how the one-circle pictures pulled down the overall average. Identify counts 2 to 5 as a follow-up. |
 | 10. Moving the circles can change the winning caption | 0:50 | 8:45 | Walk through two actual evaluated pairs without treating examples as an error-rate estimate. |
-| 11. The result is limited to this synthetic probe | 0:45 | 9:30 | Discuss area/template shortcuts, narrow scope, and a fresh single-circle position experiment. |
-| 12. Aggregate losses need count-specific interpretation | 0:30 | 10:00 | State the three takeaways and invite questions. |
+| 11. What this circle test can tell us | 0:45 | 9:30 | Explain the clues CLIP might use, what the test covers, and how to test one-circle placement next. |
+| 12. What we learned about CLIP's counting | 0:30 | 10:00 | State the three takeaways and invite questions. |
 
 For questions about execution and fallback timing, see the
 [reproducibility record](../docs/REPRODUCIBILITY.md). The
@@ -88,7 +88,9 @@ audit checked 70 numeric/provenance comparisons, including the selected image
 hashes, example scores, effect calculations, and 600-second allocation. The
 final version says 6,000 **generated** images: intentional matching controls
 mean not every image record has a distinct PNG hash. Per-count SD bars are
-shown in full, including endpoints that slightly extend outside 0-100%.
+available in the [archived results](../results/2026-10-22/README.md). The
+presentation uses direct comparisons on slides 7-9. The archive and the
+[report evidence](../report/evidence.json) retain the detailed results.
 
 No new model inference or changes to the scientific results were made to create
 the slides. Personal rehearsal, understanding, and Canvas submission remain
