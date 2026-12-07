@@ -4,6 +4,10 @@
 The code creates a controlled circle-counting dataset, evaluates frozen OpenAI
 CLIP models, and produces tables and figures for two ablations: layout and size.
 
+The [evaluated dataset](data/clip-counting-probe.zip) contains all 6,000 original
+images and their labels. See [Dataset download and inspection](#dataset-download-and-inspection)
+for extraction instructions.
+
 **Validated locally on October 22, 2026:** installation, all 8 tests, the
 20-image smoke pipeline, and the full experiment passed on an Apple M2. The full run
 evaluated 6,000 images with both models in **13 minutes 48 seconds**. The smoke
@@ -65,6 +69,27 @@ Uniform random prediction provides an analytic 20% reference.
 
 Read [the experiment walkthrough](docs/EXPERIMENT.md) for explanations of the
 concepts, controls, seed uncertainty, hypothesis, and limitations.
+
+## Dataset download and inspection
+
+Download [clip-counting-probe.zip](data/clip-counting-probe.zip) (19.5 MB) or
+clone this repository to get it. Extract the ZIP with your file manager or run
+this command from the repository root:
+
+```bash
+python3 -m zipfile -e data/clip-counting-probe.zip outputs/published_probe
+```
+
+The archive contains `dataset/images/`, `dataset/manifest.jsonl` with the
+ground-truth counts and image hashes, `dataset/metadata.json` with the settings,
+and a README and CC0 license notice. Image paths in the manifest are relative
+to the extraction directory. Each PNG was verified against the October 22
+evaluation manifest. The ZIP's SHA-256 is
+`5fd2c3726bc8bddeae8b6674f180a5b9d5009bc40fad6f5eda75399635761c9f`.
+
+You can inspect the pictures and labels after extracting the archive. The
+reproduction command below generates the dataset again from the recorded
+settings and downloads the official CLIP checkpoints on its first run.
 
 ## Installation
 
@@ -211,15 +236,12 @@ See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for upstream attribution and an accurat
 AI assistance declaration. Project code uses MIT; synthetic images and labels
 use CC0. Third-party libraries and weights retain their own terms.
 
-Generated data and checkpoints are excluded from Git. The documented command
-regenerates the dataset. Before final submission, publish a versioned archive of
-the final dataset/run artifacts as an accessible release or download link and
-record it here, especially for any files above 100 MB. Preserve the run records
-that produced each report number. A [compact results snapshot](results/2026-10-22/README.md)
-is versioned in this repository, including compressed per-image scores and labels.
-The full generated PNG dataset remains locally under `outputs/full/`.
+The original probe dataset is versioned in [the dataset ZIP](data/clip-counting-probe.zip).
+The [results snapshot](results/2026-10-22/README.md) contains the corresponding
+per-image scores and run records. Local run directories and model checkpoints
+are kept outside Git.
 
 The [submission checklist](docs/SUBMISSION_CHECKLIST.md) tracks the remaining
 course deliverables. The report, clean-clone verification, and reduced fallback
-are complete. Publishing the submission repository, reviewing the work
-personally, rehearsing the presentation/Q&A, and submitting the deliverables remain.
+are complete. Publish the repository with grader access and submit its URL and
+the report PDF on Canvas.

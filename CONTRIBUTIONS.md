@@ -57,6 +57,10 @@ visually checked the slides. A delegated agent independently audited the
 numeric claims and provenance. This did not involve new model inference or
 altering the saved results. See [the slide source and preparation guide](slides/README.md).
 
+For the final repository, Codex packaged the original synthetic probe images,
+manifest, and CC0 notice. It verified all 6,000 image checksums against the
+evaluation records and documented how to download and extract the archive.
+
 **Execution and verification:** see [the validation record](docs/VALIDATION.md)
 for measured runs and [the data audit](docs/DATA_AUDIT.md) for image checks.
 Recorded model scores come from actual frozen CLIP inference, not generated

@@ -66,11 +66,11 @@ The existing `jameel_proposal.pdf` is two content pages plus references and decl
 - [ ] There is no tuning on the final reported dataset. Any revised probe uses fresh evaluation seeds and retains the original run record.
 - [ ] `CONTRIBUTIONS.md` distinguishes upstream work, student work, and AI assistance accurately. Do not claim AI-assisted implementation was written unaided.
 - [ ] The repository has genuine, meaningful commits. Continue recording work as it occurs; do not fabricate a history across weeks.
-- [ ] Generated datasets and model checkpoints above 100 MB are excluded from Git. Provide generation commands or precise download instructions instead.
-- [ ] Generated outputs needed to audit report numbers are preserved or linked somewhere accessible, even if excluded from Git.
+- [x] The original 6,000-image probe is included with the code as a 19.5 MB ZIP. The README explains how to extract it and regenerate it. Model checkpoints remain outside Git.
+- [x] Saved predictions, metrics, and run records needed to audit the report are included in the repository.
 - [ ] Include GAIVI/Slurm job scripts **if** the cluster was actually used; otherwise do not imply it was.
 - [ ] Code, configuration, and documentation are organized with clear names and no unused root notebooks or dead code.
-- [ ] Repository link or ZIP works for the grader, including any access permissions.
+- [ ] Push the local repository to GitHub or GitLab, confirm grader access, and submit its URL and the report PDF on Canvas.
 
 ## Experimental evidence for CIS6930
 
